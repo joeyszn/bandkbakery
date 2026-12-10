@@ -1,122 +1,67 @@
-import { createClient } from '@supabase/supabase-js';
+import { getAdminClient, getAuthClient, getBearerToken, getUserFromRequest, applyCors, notConfigured } from './_lib/supabase.js';
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
-
-if (!supabaseUrl || !supabaseKey) {
-  console.error('FATAL: Missing Supabase environment variables. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_ANON_KEY) in Vercel.');
+function publicUser(user){
+  return user ? {
+    id: user.id,
+    email: user.email,
+    name: user.user_metadata?.name || ''
+  } : null;
 }
 
-const supabase = supabaseUrl && supabaseKey
-  ? createClient(supabaseUrl, supabaseKey)
-  : null;
-
-function getAuthHeader(req){
-  const header = req.headers['authorization'] || req.headers['Authorization'] || '';
-  const match = header.match(/^Bearer\s+(.+)$/i);
-  return match ? match[1].trim() : null;
-}
-
-async function getUserFromToken(token){
-  if(!supabase || !token) return null;
-  try {
-    const { data, error } = await supabase.auth.getUser(token);
-    if(error || !data?.user) return null;
-    return data.user;
-  } catch(e){
-    return null;
-  }
+function publicSession(session){
+  return session ? {
+    access_token: session.access_token,
+    refresh_token: session.refresh_token
+  } : null;
 }
 
 export default async function handler(req, res){
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
-
-  if (req.method === 'OPTIONS') {
-    return res.status(200).json({});
-  }
-
-  if (!supabase) {
-    return res.status(500).json({ error: 'Supabase not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ANON_KEY in Vercel.' });
-  }
+  applyCors(req, res, 'GET, POST');
+  if (req.method === 'OPTIONS') return res.status(204).end();
 
   try {
     if (req.method === 'POST') {
-      const { action, email, password, name } = req.body || {};
+      const { action, email, password, name, newsletter } = req.body || {};
 
-      if (action === 'signup') {
+      if (action === 'signup' || action === 'login') {
         if (!email || !password) {
           return res.status(400).json({ error: 'Email and password are required' });
         }
+        // A fresh client per request, so one person's session is never kept on a shared client.
+        const supabase = getAuthClient();
+        if (!supabase) return notConfigured(res);
 
-        const { data, error } = await supabase.auth.signUp({
-          email,
-          password,
-          options: {
-            data: {
-              name: name || ''
-            }
-          }
-        });
+        const { data, error } = action === 'signup'
+          ? await supabase.auth.signUp({
+              email: String(email),
+              password: String(password),
+              options: { data: { name: String(name || '').slice(0, 120), newsletter: newsletter === true } }
+            })
+          : await supabase.auth.signInWithPassword({ email: String(email), password: String(password) });
 
         if (error) {
-          return res.status(400).json({ error: error.message || 'Sign up failed' });
+          return res.status(400).json({ error: action === 'signup' ? (error.message || 'Sign up failed') : 'Incorrect email or password' });
         }
 
         return res.status(200).json({
           success: true,
-          user: data.user ? {
-            id: data.user.id,
-            email: data.user.email,
-            name: data.user.user_metadata?.name || ''
-          } : null,
-          session: data.session ? {
-            access_token: data.session.access_token,
-            refresh_token: data.session.refresh_token
-          } : null
-        });
-      }
-
-      if (action === 'login') {
-        if (!email || !password) {
-          return res.status(400).json({ error: 'Email and password are required' });
-        }
-
-        const { data, error } = await supabase.auth.signInWithPassword({
-          email,
-          password
-        });
-
-        if (error) {
-          return res.status(400).json({ error: error.message || 'Login failed' });
-        }
-
-        return res.status(200).json({
-          success: true,
-          user: data.user ? {
-            id: data.user.id,
-            email: data.user.email,
-            name: data.user.user_metadata?.name || ''
-          } : null,
-          session: data.session ? {
-            access_token: data.session.access_token,
-            refresh_token: data.session.refresh_token
-          } : null
+          user: publicUser(data.user),
+          session: publicSession(data.session)
         });
       }
 
       if (action === 'logout') {
-        const token = getAuthHeader(req);
-        const user = await getUserFromToken(token);
+        const user = await getUserFromRequest(req);
         if (!user) {
           return res.status(401).json({ error: 'Not authenticated' });
         }
 
-        const { error } = await supabase.auth.admin.signOut(token);
-        if (error) {
-          return res.status(400).json({ error: error.message || 'Logout failed' });
+        const admin = getAdminClient();
+        if (admin) {
+          const { error } = await admin.auth.admin.signOut(getBearerToken(req));
+          if (error) {
+            return res.status(400).json({ error: 'Logout failed' });
+          }
         }
 
         return res.status(200).json({ success: true });
@@ -126,25 +71,17 @@ export default async function handler(req, res){
     }
 
     if (req.method === 'GET') {
-      const token = getAuthHeader(req);
-      const user = await getUserFromToken(token);
+      const user = await getUserFromRequest(req);
       if (!user) {
         return res.status(401).json({ error: 'Not authenticated' });
       }
 
-      return res.status(200).json({
-        success: true,
-        user: {
-          id: user.id,
-          email: user.email,
-          name: user.user_metadata?.name || ''
-        }
-      });
+      return res.status(200).json({ success: true, user: publicUser(user) });
     }
 
     return res.status(405).json({ error: 'Method not allowed' });
   } catch (error) {
     console.error('Auth error:', error?.message || error);
-    return res.status(500).json({ error: 'Failed to process auth request', details: error?.message || 'Unknown error' });
+    return res.status(500).json({ error: 'Failed to process auth request' });
   }
 }

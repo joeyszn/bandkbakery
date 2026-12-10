@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sign In | The B&amp;KERY</title>
+<meta name="description" content="Sign in or create your B&KERY account to check out faster and track your bakery orders.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Autour+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bk.css">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<script src="js/auth.js" defer></script>
+</head>
+<body data-page="signin">
+<header id="site-header"></header>
+<script src="js/layout.js"></script>
+
+<main id="main" class="container">
+  <div class="auth-page">
+    <aside class="benefits" aria-label="Account benefits">
+      <p class="eyebrow">Your bakery account</p>
+      <h2 class="t-h2">Order faster, stay in the loop</h2>
+      <div class="benefit"><img src="assets/ui/icon-zap.svg" alt=""><div><p class="t-h4">Quicker checkout</p><p class="t-sm">We remember your name, phone and address.</p></div></div>
+      <div class="benefit"><img src="assets/ui/icon-bag-28.svg" alt=""><div><p class="t-h4">Track every order</p><p class="t-sm">See your order history and live status.</p></div></div>
+      <div class="benefit"><img src="assets/ui/icon-bell.svg" alt=""><div><p class="t-h4">Fresh news by email</p><p class="t-sm">Hear about seasonal bakes and holiday order dates.</p></div></div>
+    </aside>
+
+    <section class="auth-card" aria-label="Sign in or create an account">
+      <div class="auth-tabs" role="tablist" aria-label="Account">
+        <button type="button" class="auth-tab" role="tab" id="tab-signin" aria-controls="pane-signin" aria-selected="true">Sign in</button>
+        <button type="button" class="auth-tab" role="tab" id="tab-signup" aria-controls="pane-signup" aria-selected="false" tabindex="-1">Sign up</button>
+      </div>
+
+      <form class="auth-pane" id="pane-signin" role="tabpanel" aria-labelledby="tab-signin" novalidate>
+        <h1 class="t-h3">Welcome back!</h1>
+        <p class="t-body">Sign in to your B&amp;KERY account.</p>
+        <div class="field"><label for="si-email">Email</label><input class="input" id="si-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="si-password">Password</label><input class="input" id="si-password" type="password" autocomplete="current-password" placeholder="Enter your password" required></div>
+        <div class="auth-error" id="si-error" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="si-submit">Sign in</button>
+        <p class="auth-switch">Don't have an account? <button type="button" class="link-btn" data-go="signup">Sign Up</button></p>
+      </form>
+
+      <form class="auth-pane" id="pane-signup" role="tabpanel" aria-labelledby="tab-signup" hidden novalidate>
+        <h1 class="t-h3">Create account</h1>
+        <p class="t-body">Create your B&amp;KERY account.</p>
+        <div class="field"><label for="su-name">Full Name</label><input class="input" id="su-name" type="text" autocomplete="name" placeholder="Your name" required></div>
+        <div class="field"><label for="su-email">Email</label><input class="input" id="su-email" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+        <div class="field"><label for="su-password">Password</label><input class="input" id="su-password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required></div>
+        <label class="checkbox"><input type="checkbox" id="su-news"> Email me bakery news and order reminders</label>
+        <div class="auth-error" id="su-error" role="alert"></div>
+        <button type="submit" class="btn btn-primary btn-block" id="su-submit">Create account</button>
+        <p class="auth-switch">Already have an account? <button type="button" class="link-btn" data-go="signin">Sign In</button></p>
+      </form>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+
+<script>
+(function(){
+  // Only allow redirects back to a page on this site.
+  function safeNext(){
+    const raw = new URLSearchParams(location.search).get('next') || '';
+    if(!raw.startsWith('/') || raw.startsWith('//') || raw.startsWith('/\\')) return 'orders.html';
+    if(/^\/signin(\.html)?/.test(raw)) return 'orders.html';
+    return raw;
+  }
+
+  const tabs = { signin: document.getElementById('tab-signin'), signup: document.getElementById('tab-signup') };
+  const panes = { signin: document.getElementById('pane-signin'), signup: document.getElementById('pane-signup') };
+
+  function show(which, focus){
+    Object.keys(tabs).forEach(k => {
+      const on = k === which;
+      tabs[k].setAttribute('aria-selected', String(on));
+      tabs[k].tabIndex = on ? 0 : -1;
+      panes[k].hidden = !on;
+    });
+    document.querySelectorAll('.auth-error').forEach(el => { el.textContent = ''; el.classList.remove('visible'); });
+    if(focus) panes[which].querySelector('input')?.focus();
+    history.replaceState(null, '', location.pathname + location.search + (which === 'signup' ? '#signup' : ''));
+  }
+  tabs.signin.addEventListener('click', () => show('signin', true));
+  tabs.signup.addEventListener('click', () => show('signup', true));
+  document.querySelector('.auth-tabs').addEventListener('keydown', (e) => {
+    if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+      const next = tabs.signin.getAttribute('aria-selected') === 'true' ? 'signup' : 'signin';
+      show(next, false); tabs[next].focus();
+    }
+  });
+  document.querySelectorAll('[data-go]').forEach(b => b.addEventListener('click', () => show(b.dataset.go, true)));
+  if(location.hash === '#signup') show('signup', false);
+
+  function fail(id, message){
+    const el = document.getElementById(id);
+    el.textContent = message; el.classList.add('visible');
+  }
+
+  async function run(btn, label, task){
+    btn.disabled = true; btn.textContent = 'Please wait…';
+    try{ return await task(); }
+    finally{ btn.disabled = false; btn.textContent = label; }
+  }
+
+  panes.signin.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const email = document.getElementById('si-email').value.trim();
+    const password = document.getElementById('si-password').value;
+    if(!email || !password) return fail('si-error', 'Email and password are required.');
+    await run(document.getElementById('si-submit'), 'Sign in', async () => {
+      try{
+        const ok = await window.BK_signIn(email, password);
+        if(ok) setTimeout(() => { location.href = safeNext(); }, 600);
+        else fail('si-error', 'Sign in failed. Please try again.');
+      }catch(err){ fail('si-error', err.message || 'Sign in failed. Please try again.'); }
+    });
+  });
+
+  panes.signup.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const name = document.getElementById('su-name').value.trim();
+    const email = document.getElementById('su-email').value.trim();
+    const password = document.getElementById('su-password').value;
+    const news = document.getElementById('su-news').checked;
+    if(!name || !email || !password) return fail('su-error', 'Please fill in your name, email and password.');
+    if(password.length < 8) return fail('su-error', 'Please use a password of at least 8 characters.');
+    await run(document.getElementById('su-submit'), 'Create account', async () => {
+      try{
+        const ok = await window.BK_signUp(name, email, password, news);
+        if(ok) setTimeout(() => { location.href = safeNext(); }, 600);
+        else fail('su-error', 'Account created. Please check your email to confirm it, then sign in.');
+      }catch(err){ fail('su-error', err.message || 'Sign up failed. Please try again.'); }
+    });
+  });
+
+  // Already signed in? Go straight on.
+  document.addEventListener('DOMContentLoaded', () => {
+    if(window.BK_getAuthUser && window.BK_getAuthUser()) location.replace(safeNext());
+  });
+})();
+</script>
+</body>
+</html>

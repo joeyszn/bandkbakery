@@ -22,7 +22,7 @@ create table if not exists orders (
   total numeric default 0,
   paypal_transaction_id text,
   payment_status text default 'COMPLETED',
-  admin_status text default 'pending',
+  admin_status text default 'pending', -- pending | preparing | ready | completed | cancelled
   captured_at timestamp with time zone,
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
@@ -64,8 +64,8 @@ drop policy if exists "Service role full access carts" on carts;
 drop policy if exists "Service role full access pending_orders" on pending_orders;
 
 -- Orders table policies
-create policy "Allow public read" on orders for select using (true);
-create policy "Allow public insert" on orders for insert with check (true);
+drop policy if exists "Users see own orders" on orders;
+create policy "Users see own orders" on orders for select using (auth.uid() = user_id);
 create policy "Service role full access orders" on orders for all using (auth.role() = 'service_role');
 
 -- Cart policies

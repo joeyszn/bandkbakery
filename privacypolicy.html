@@ -1,355 +1,31 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy | The B&KERY</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Alan+Sans&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-    <script src="js/auth.js" defer></script>
-    <style>
-        /* Privacy Policy specific styles */
-        .privacy-hero {
-            background: var(--brown);
-            padding: 165px 50px 80px;
-            text-align: center;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 380px;
-        }
-
-        .privacy-hero h1 {
-            font-family: "Alan Sans", sans-serif;
-            font-size: clamp(32px, 5vw, 52px);
-            font-weight: 700;
-            color: #fff;
-            line-height: 1.2;
-            margin: 0;
-        }
-
-        .privacy-hero p {
-            font-size: 18px;
-            color: rgba(255, 255, 255, 0.9);
-            margin-top: 16px;
-            max-width: 600px;
-            line-height: 1.6;
-        }
-
-        .privacy-content {
-            background: var(--beige);
-            padding: 80px 50px;
-            /* max-width: 900px; */
-            margin: 0 auto;
-        }
-
-        .policy-section {
-            margin-bottom: 80px;
-        }
-
-        .policy-section:last-child {
-            margin-bottom: 40px;
-        }
-
-        .policy-section h2 {
-            font-family: "Alan Sans", sans-serif;
-            font-size: 32px;
-            font-weight: 700;
-            color: var(--brown);
-            margin-bottom: 24px;
-            padding-bottom: 16px;
-            border-bottom: 3px solid var(--yellow);
-        }
-
-        .policy-section h3 {
-            font-family: "Alan Sans", sans-serif;
-            font-size: 19px;
-            font-weight: 600;
-            color: var(--brown);
-            margin-top: 28px;
-            margin-bottom: 14px;
-        }
-
-        .policy-section p {
-            font-size: 15px;
-            line-height: 1.75;
-            color: var(--black);
-            margin-bottom: 16px;
-        }
-
-        .policy-section ul,
-        .policy-section ol {
-            margin-bottom: 16px;
-            margin-left: 24px;
-        }
-
-        .policy-section li {
-            font-size: 15px;
-            line-height: 1.75;
-            color: var(--black);
-            margin-bottom: 10px;
-        }
-
-        .policy-section strong {
-            color: var(--brown);
-            font-weight: 600;
-        }
-
-        .info-card {
-            background: var(--cream);
-            border-left: 4px solid var(--yellow);
-            padding: 20px;
-            border-radius: 12px;
-            margin: 28px 0;
-        }
-
-        .info-card p {
-            margin: 0;
-            color: var(--brown);
-            font-weight: 500;
-            font-size: 15px;
-            line-height: 1.7;
-        }
-
-        .toc-container {
-            display: grid;
-            grid-template-columns: 280px 1fr;
-            gap: 60px;
-            align-items: start;
-        }
-
-        .toc {
-            background: #fff;
-            padding: 24px;
-            border-radius: 12px;
-            height: fit-content;
-            position: sticky;
-            top: 100px;
-            border-left: 4px solid var(--yellow);
-            box-shadow: 0 2px 8px rgba(82, 47, 28, 0.08);
-        }
-
-        .toc h3 {
-            font-family: "Alan Sans", sans-serif;
-            font-size: 14px;
-            font-weight: 600;
-            color: var(--brown);
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            margin-bottom: 18px;
-        }
-
-        .toc ul {
-            list-style: none;
-        }
-
-        .toc li {
-            margin-bottom: 12px;
-        }
-
-        .toc a {
-            color: var(--black);
-            text-decoration: none;
-            font-size: 14px;
-            transition: color 200ms ease;
-            display: block;
-            padding: 6px 0;
-        }
-
-        .toc a:hover {
-            color: var(--brown);
-            font-weight: 600;
-        }
-
-        .back-to-top {
-            display: inline-block;
-            color: var(--brown);
-            text-decoration: none;
-            margin-top: 40px;
-            padding: 10px 20px;
-            border: 2px solid var(--brown);
-            border-radius: 12px;
-            transition: 200ms ease;
-            font-weight: 600;
-            font-size: 14px;
-        }
-
-        .back-to-top:hover {
-            background-color: var(--brown);
-            color: #fff;
-        }
-
-        @media (max-width: 1024px) {
-            .toc-container {
-                grid-template-columns: 1fr;
-                gap: 40px;
-            }
-
-            .toc {
-                position: static;
-                display: grid;
-                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-                height: auto;
-                border-left: none;
-                border-top: 4px solid var(--yellow);
-                padding: 18px;
-                margin-bottom: 40px;
-            }
-
-            .toc h3 {
-                grid-column: 1 / -1;
-                margin-bottom: 14px;
-            }
-
-            .toc a {
-                font-size: 13px;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .privacy-hero {
-                padding: 80px 20px 60px;
-            }
-
-            .privacy-content {
-                padding: 50px 20px;
-            }
-
-            .policy-section h2 {
-                font-size: 26px;
-            }
-
-            .policy-section h3 {
-                font-size: 17px;
-            }
-
-            .toc {
-                display: none;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .privacy-hero {
-                padding: 135px 16px 50px;
-                min-height: 320px;
-            }
-
-            .privacy-hero h1 {
-                font-size: 28px;
-            }
-
-            .privacy-hero p {
-                font-size: 14px;
-            }
-
-            .privacy-content {
-                padding: 40px 16px;
-            }
-
-            .policy-section {
-                margin-bottom: 60px;
-            }
-
-            .policy-section h2 {
-                font-size: 22px;
-            }
-
-            .policy-section h3 {
-                font-size: 16px;
-            }
-
-            .policy-section p,
-            .policy-section li {
-                font-size: 14px;
-            }
-        }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacy Policy | The B&KERY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Autour+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bk.css">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<script src="js/auth.js" defer></script>
 </head>
-<body>
-    <!-- Header -->
-        <header id="header" aria-label="Site header">
-        <nav aria-label="Main navigation">
-                <div class="logo" aria-label="B&KERY Home">
-                <a href="/"><img src="Logo.png" width="140" alt="The B&KERY logo"></a>
-                </div>
-                <div class="nav-actions">
-                    <button class="search-toggle" id="search-toggle" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.35-4.35"></path>
-                        </svg>
-                    </button>
-                    <div class="search-container" id="search-container" aria-hidden="true">
-                        <div class="search-input-wrapper">
-                            <input
-                                type="text"
-                                id="search-input"
-                                class="search-input"
-                                placeholder="Search treats..."
-                                autocomplete="off"
-                                aria-label="Search bakery products"
-                                aria-describedby="search-hint"
-                                aria-autocomplete="list"
-                                aria-controls="search-results"
-                            />
-                            <button class="search-clear" id="search-clear" aria-label="Clear search" type="button">×</button>
-                        </div>
-                        <div class="search-hint" id="search-hint">Type to find your favorite treats</div>
-                        <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
-                    </div>
-                        <a href="index.html#menu" class="btn btn-ghost">Menu</a>
-                        <a href="index.html#our-process" class="btn btn-ghost">Our Process</a>
-                        <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-                        <a href="cart.html" id="cart-link" class="btn btn-ghost" aria-label="View cart">Cart (<span id="cart-count" class="cart-count">0</span>)</a>
-                        <a href="aboutus" class="btn btn-ghost">About Us</a>
-                        <button class="btn btn-ghost" id="auth-toggle-btn">Sign In</button>
-                </div>
-                <div class="mobile-nav">
-                    <button class="search-toggle mobile-search-toggle" id="search-toggle-mobile" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                            <circle cx="11" cy="11" r="8"></circle>
-                            <path d="m21 21-4.35-4.35"></path>
-                        </svg>
-                    </button>
-                    <button class="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu-panel">
-                        <span class="hamburger-line"></span>
-                        <span class="hamburger-line"></span>
-                        <span class="hamburger-line"></span>
-                    </button>
-                </div>
-        </nav>
-        <div class="mobile-menu-panel" id="mobile-menu-panel" aria-hidden="true">
-                <button class="mobile-menu-close" aria-label="Close navigation">×</button>
-                <a href="index.html#menu" class="btn btn-ghost">Menu</a>
-                <a href="index.html#our-process" class="btn btn-ghost">Our Process</a>
-                <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-                <a href="cart.html" class="btn btn-ghost">Cart (<span class="cart-count">0</span>)</a>
-                <a href="aboutus" class="btn btn-ghost">About Us</a>
-                <button class="btn btn-ghost" id="auth-toggle-btn-mobile">Sign In</button>
-        </div>
-        <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
-        </header>
+<body data-page="privacy">
+<header id="site-header"></header>
+<script src="js/layout.js"></script>
 
-    <div id="progress-bar"></div>
-
-
-    <!-- Hero Section -->
-    <section class="privacy-hero">
-        <div>
-            <h1>Privacy Policy</h1>
-            <p>Your privacy and trust are important to us. Learn how we handle your information.</p>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <main class="privacy-content">
-        <div class="toc-container">
+<main id="main">
+  <div class="page-head">
+    <p class="eyebrow">Your privacy</p>
+    <h1 class="t-hero">Privacy Policy</h1>
+    <p class="t-lg" style="max-width:640px;margin:0">Your privacy and trust are important to us. Learn how we handle your information.</p>
+  </div>
+  <div class="container">
+        <div class="legal">
             <!-- Table of Contents -->
-            <aside class="toc">
-                <h3>Contents</h3>
+            <aside class="legal-toc" aria-label="Contents">
+                <p class="eyebrow" style="margin:0">Contents</p>
                 <ul>
                     <li><a href="#information-collected">Information Collected</a></li>
                     <li><a href="#how-we-use">How We Use Your Data</a></li>
@@ -364,9 +40,9 @@
             </aside>
 
             <!-- Content -->
-            <div>
+            <div class="legal-body">
                 <!-- Information Collected -->
-                <section class="policy-section" id="information-collected">
+                <section class="legal-section" id="information-collected">
                     <h2>Information We Collect</h2>
                     
                     <p>At The B & K Bakery, we are committed to being transparent about how we collect and use information. Here are the types of information we gather:</p>
@@ -400,7 +76,7 @@
                     </ul>
                     <p>These will be communicated through your email address</p>
 
-                    <div class="info-card">
+                    <div class="legal-note">
                         <p>💡 <strong>Important Note:</strong> We only collect information necessary to serve you better. We never require unnecessary personal data to browse our website or view our menu.</p>
                     </div>
 
@@ -420,7 +96,7 @@
                 </section>
 
                 <!-- How We Use Your Data -->
-                <section class="policy-section" id="how-we-use">
+                <section class="legal-section" id="how-we-use">
                     <h2>How We Use Your Information</h2>
 
                     <p>Your information is used exclusively to enhance your experience with The B & K Bakery and ensure we serve you delicious, customized baked goods. Here's how we use the data you provide:</p>
@@ -466,13 +142,13 @@
                         <li>We <strong>do not</strong> retain payment card information on our servers</li>
                     </ul>
 
-                    <div class="info-card">
+                    <div class="legal-note">
                         <p><strong>Our Commitment:</strong> Your information helps us craft handmade baked goods with care and precision. Every detail you share helps us create the perfect order for you.</p>
                     </div>
                 </section>
 
                 <!-- Order & Contact Forms -->
-                <section class="policy-section" id="order-handling">
+                <section class="legal-section" id="order-handling">
                     <h2>Order & Contact Form Handling</h2>
 
                     <p>Our order and contact forms are designed to be simple and secure. Here's how we handle the information you submit:</p>
@@ -505,13 +181,13 @@
                     <h3>Service Area Limitation</h3>
                     <p>The B & K Bakery currently operates within California only. When placing orders, delivery addresses must be within California state boundaries. If you provide a non-California address, we will contact you to clarify or cancel the order.</p>
 
-                    <div class="info-card">
+                    <div class="legal-note">
                         <p><strong>Verification:</strong> We may verify your phone number and address to ensure accurate delivery of your order.</p>
                     </div>
                 </section>
 
                 <!-- Email Communications -->
-                <section class="policy-section" id="email-communication">
+                <section class="legal-section" id="email-communication">
                     <h2>Email Communications</h2>
 
                     <p>Email is one of our primary ways to keep you updated about your orders and maintain connection with The B & K Bakery.</p>
@@ -541,7 +217,7 @@
                 </section>
 
                 <!-- Cookies & Sessions -->
-                <!-- <section class="policy-section" id="cookies">
+                <!-- <section class="legal-section" id="cookies">
                     <h2>Cookies & Session Management</h2>
 
                     <p>Our website uses cookies and session data to provide you with a better browsing experience. We keep this minimal and transparent.</p>
@@ -580,7 +256,7 @@
                 </section> -->
 
                 <!-- Third-Party Services -->
-                <section class="policy-section" id="third-party">
+                <section class="legal-section" id="third-party">
                     <h2>Third-Party Services & Partners</h2>
 
                     <p>To serve you better, we work with trusted partners and service providers. Here's how your information is handled:</p>
@@ -626,13 +302,13 @@
                         <li>We never sell customer information to unrelated businesses</li>
                     </ul>
 
-                    <div class="info-card">
+                    <div class="legal-note">
                         <p><strong>Partner Vetting:</strong> We carefully vet all service partners to ensure they meet our privacy and security standards.</p>
                     </div>
                 </section>
 
                 <!-- Data Protection -->
-                <section class="policy-section" id="data-protection">
+                <section class="legal-section" id="data-protection">
                     <h2>Data Protection & Security</h2>
 
                     <p>Your privacy and security are paramount to us. We implement comprehensive measures to protect your information.</p>
@@ -676,13 +352,13 @@
                     <h3>International Data Transfer</h3>
                     <p>As a California-based bakery, The B & K Bakery complies with U.S. data protection laws and California's consumer privacy regulations. Your information is not transferred internationally.</p>
 
-                    <div class="info-card">
+                    <div class="legal-note">
                         <p>🛡️ <strong>Continuous Improvement:</strong> We regularly review and update our security practices to stay ahead of emerging threats.</p>
                     </div>
                 </section>
 
                 <!-- Your Rights -->
-                <section class="policy-section" id="your-rights">
+                <section class="legal-section" id="your-rights">
                     <h2>Your Privacy Rights</h2>
 
                     <p>We believe data privacy is a fundamental right. Here are the rights you have regarding your personal information:</p>
@@ -737,20 +413,20 @@
 
                     <h3>How to Exercise Your Rights</h3>
                     <p>To exercise any of these rights, simply reach out to us with your request:</p>
-                    <div class="info-card">
+                    <div class="legal-note">
                         <p><strong>Email:</strong> bronxkaren1@gmail.com<br><strong>Include:</strong> Your name, order number (if applicable), and specific request</p>
                     </div>
                     <p>We will respond to your request within 30 days in accordance with applicable law.</p>
                 </section>
 
                 <!-- Contact Information -->
-                <section class="policy-section" id="contact">
+                <section class="legal-section" id="contact">
                     <h2>Contact & Privacy Questions</h2>
 
                     <p>We're happy to answer any questions about our privacy practices or help you manage your personal information.</p>
 
                     <h3>Get In Touch</h3>
-                    <div class="info-card">
+                    <div class="legal-note">
                         <p>
                             <strong>Email:</strong> bronxkaren1@gmail.com<br>
                             <strong>Business Location:</strong> Santa Clara, CA (Community Clubhouse)<br>
@@ -782,7 +458,7 @@
                     <h3>Last Updated</h3>
                     <p>This Privacy Policy was last updated on May 20, 2026. We regularly review and refine our practices to ensure your information remains protected.</p>
 
-                    <div class="info-card">
+                    <div class="legal-note">
                         <p>🤝 <strong>Thank you</strong> for trusting The B & K Bakery with your information. Your privacy is as important to us as the quality ingredients that go into every batch of our handmade baked goods!</p>
                     </div>
                 </section>
@@ -790,274 +466,21 @@
                 <a href="#information-collected" class="back-to-top">↑ Back to Top</a>
             </div>
         </div>
-    </main>
+  </div>
+</main>
 
-    <!-- Footer -->
-    <footer id="footer" aria-label="Site footer">
-    <div class="footer-top">
-        <div class="footer-info">
-        <div class="footer-logo logo" aria-label="B&KERY">
-            <a href="/"><img src="Logo.png" width="140" alt="The B&KERY logo"></a>
-        </div>
-        <p class="footer-tagline">Homemade Bakery in Santa Clara</p>
-
-        <div class="footer-detail-block">
-            <p class="footer-label">Opening hours:</p>
-            <div class="footer-text">
-            <p>Tuesday - Sunday: 11:00 AM - 4:00 PM</p>
-            </div>
-        </div>
-
-        <div class="footer-detail-block">
-            <p class="footer-label">Phone:</p>
-            <p class="footer-text"><a href="tel:4088571968" style="color:inherit;text-decoration:none">(408) 857-1968</a></p>
-        </div>
-
-        <div class="footer-detail-block">
-            <p class="footer-label">Location:</p>
-            <div class="footer-text">
-            <p>The B&amp;K Bakery</p>
-            <p>Community Clubhouse</p>
-            <p>WOODBRIDGE MOBILE HOME PARK</p>
-            <p>3051 Towers Lane&comma; San Jose&comma; CA 95121</p>
-            </div>
-        </div>
-        </div>
-
-        <!-- Interactive Map -->
-        <div class="footer-map" aria-label="Map showing bakery location in San Jose, California">
-        <iframe
-            title="B&KERY Location Map"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3165.8000000!2d-121.8180063!3d37.3066031!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1sWoodbridge+Mobile+Homes!2s0x808e328115011a4f%3A0xe65d52bbbcc88e3!5e0!3m2!1sen!2sus!4v1716048000000!5m2!1sen!2sus"
-            allowfullscreen
-            loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-        </iframe>
-        </div>
-    </div>
-
-    <p style="max-width:980px;margin:18px auto 0;text-align:center;line-height:1.7;color:var(--brown);font-weight:500;font-size:14px;">The B&K Bakery, Bruce Klein as the Veteran CFO, and Karen Klein are registered and operate under Cottage Permit Class B issued by the County of Santa Clara under Permit # PT0505378.</p>
-
-    <div class="footer-bottom">
-        <p class="footer-copy">©2026. The B&KERY | The B and K Bakery.</p>
-        <p class="footer-designer">Designed by <a href="https://www.linkedin.com/company/redanaagency/" target="_blank" rel="noopener">Redana</a></p>
-        <div class="footer-links">
-        <a href="privacypolicy">Privacy Policy</a>
-        <span>|</span>
-        <a href="termsandconditions">Terms &amp; Conditions</a>
-        </div>
-    </div>
-    </footer>
-
-    <script>
-        // Mobile menu functionality
-        function initMobileMenu() {
-            const toggle = document.querySelector('.mobile-menu-toggle');
-            const panel = document.getElementById('mobile-menu-panel');
-            const backdrop = document.getElementById('mobile-menu-backdrop');
-            const closeBtn = document.querySelector('.mobile-menu-close');
-
-            if (!toggle || !panel || !backdrop || !closeBtn) return;
-
-            const setOpen = open => {
-                panel.classList.toggle('open', open);
-                backdrop.classList.toggle('open', open);
-                toggle.setAttribute('aria-expanded', String(open));
-                panel.setAttribute('aria-hidden', String(!open));
-            };
-
-            const closeMenu = () => setOpen(false);
-            const toggleMenu = () => setOpen(!panel.classList.contains('open'));
-
-            toggle.addEventListener('click', toggleMenu);
-            closeBtn.addEventListener('click', closeMenu);
-            backdrop.addEventListener('click', closeMenu);
-            panel.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-        }
-
-        // Progress bar
-        window.addEventListener('scroll', () => {
-            const scrollTop = window.scrollY;
-            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-            const scrollPercent = (scrollTop / docHeight) * 100;
-            document.getElementById('progress-bar').style.width = scrollPercent + '%';
-        });
-
-        // Smooth scroll for TOC
-        document.querySelectorAll('.toc a').forEach(link => {
-            link.addEventListener('click', (e) => {
-                e.preventDefault();
-                const target = document.querySelector(link.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
-
-        // Initialize on load
-        document.addEventListener('DOMContentLoaded', initMobileMenu);
-    </script>
-    <script>
-document.addEventListener('DOMContentLoaded', ()=>{
-         try{
-             const orders = JSON.parse(localStorage.getItem('bk_orders') || '[]').filter(order => {
-                 const status = `${order.status || ''} ${order.paymentStatus || ''}`.toLowerCase();
-                 return !(status.includes('pending') || status.includes('draft') || status.includes('incomplete'));
-             });
-             document.querySelectorAll('.orders-count').forEach(el=>el.textContent = orders.length);
-         }catch(e){}
-         try{
-             const cart = JSON.parse(localStorage.getItem('bk_cart')||'[]');
-             const count = cart.reduce((s,i)=>s+(i.quantity||0),0);
-             document.querySelectorAll('.cart-count').forEach(el=>el.textContent = count);
-         }catch(e){}
-     });
-     </script>
- <script>
- (function initProductSearch(){
-   const searchToggles = Array.from(document.querySelectorAll('#search-toggle, #search-toggle-mobile'));
-   const searchContainer = document.getElementById('search-container');
-   const searchInput = document.getElementById('search-input');
-   const searchClear = document.getElementById('search-clear');
-   const searchResults = document.getElementById('search-results');
-   const searchHint = document.getElementById('search-hint');
-
-   if(searchToggles.length === 0 || !searchContainer || !searchInput || !searchResults) return;
-
-   const bakeryProducts = [
-     { name: 'Babka', id: 'babka' },
-     { name: 'Challah', id: 'challah' },
-     { name: 'Bagels', id: 'bagels' },
-     { name: 'Bialys', id: 'bialys' },
-     { name: 'Rugelach', id: 'rugelach' },
-     { name: 'Almond Thumbprint Cookies', id: 'almond-cookies' },
-     { name: 'Mandelbrot', id: 'mandelbrot' },
-     { name: 'Macarons', id: 'macarons' },
-     { name: 'Greater-Crumb Coffee Cake', id: 'coffee-cake' }
-   ];
-
-   let selectedIndex = -1;
-   let currentResults = [];
-
-   const toggleSearch = () => {
-     const isOpen = searchContainer.getAttribute('aria-hidden') === 'false';
-     if(isOpen){ closeSearch(); } else { openSearch(); }
-   };
-
-   const openSearch = () => {
-     positionSearchContainer();
-     searchContainer.setAttribute('aria-hidden', 'false');
-     searchToggles.forEach(toggle => toggle.setAttribute('aria-expanded', 'true'));
-     searchInput.focus();
-   };
-
-   const getVisibleSearchToggle = () => searchToggles.find(toggle => {
-     const style = getComputedStyle(toggle);
-     return style.display !== 'none' && style.visibility !== 'hidden' && toggle.getClientRects().length > 0;
-   }) || searchToggles[0];
-
-   const positionSearchContainer = () => {
-     const toggle = getVisibleSearchToggle();
-     if(!toggle) return;
-     const toggleRect = toggle.getBoundingClientRect();
-     const width = Math.min(320, Math.max(260, window.innerWidth - 16));
-     const left = Math.max(8, toggleRect.right - width);
-     searchContainer.style.position = 'fixed';
-     searchContainer.style.top = toggleRect.bottom + 8 + 'px';
-     searchContainer.style.width = width + 'px';
-     searchContainer.style.left = left + 'px';
-     searchContainer.style.right = 'auto';
-   };
-
-   const closeSearch = () => {
-     searchContainer.setAttribute('aria-hidden', 'true');
-     searchToggles.forEach(toggle => toggle.setAttribute('aria-expanded', 'false'));
-     searchResults.innerHTML = '';
-     selectedIndex = -1;
-   };
-
-   const filterProducts = (query) => {
-     if(!query.trim()){
-       searchResults.innerHTML = '';
-       searchHint.style.display = 'block';
-       selectedIndex = -1;
-       return;
-     }
-     const lowerQuery = query.toLowerCase().trim();
-     currentResults = bakeryProducts.filter(product => product.name.toLowerCase().includes(lowerQuery));
-     selectedIndex = -1;
-     renderResults();
-   };
-
-   const renderResults = () => {
-     searchHint.style.display = 'none';
-     searchResults.innerHTML = '';
-     if(currentResults.length === 0){
-       const emptyMsg = document.createElement('div');
-       emptyMsg.className = 'search-empty';
-       emptyMsg.textContent = 'No matching treats found.';
-       searchResults.appendChild(emptyMsg);
-       return;
-     }
-     currentResults.forEach((product, index) => {
-       const item = document.createElement('button');
-       item.type = 'button';
-       item.className = 'search-result-item';
-       item.textContent = product.name;
-       item.setAttribute('data-index', index);
-       item.addEventListener('click', () => selectResult(index));
-       searchResults.appendChild(item);
-     });
-   };
-
-   const selectResult = (index) => {
-     if(index < 0 || index >= currentResults.length) return;
-     window.location.href = 'index.html#menu';
-     closeSearch();
-     searchInput.value = '';
-   };
-
-   const updateSelection = (newIndex) => {
-     if(currentResults.length === 0) return;
-     if(newIndex < 0) newIndex = currentResults.length - 1;
-     if(newIndex >= currentResults.length) newIndex = 0;
-     selectedIndex = newIndex;
-     document.querySelectorAll('.search-result-item[data-selected]').forEach(item => {
-       item.removeAttribute('data-selected');
-     });
-     const selected = document.querySelector(`.search-result-item[data-index="${selectedIndex}"]`);
-     if(selected){
-       selected.setAttribute('data-selected', '');
-       selected.scrollIntoView({ block: 'nearest' });
-     }
-   };
-
-   searchToggles.forEach(toggle => toggle.addEventListener('click', toggleSearch));
-   window.addEventListener('resize', positionSearchContainer);
-   searchInput.addEventListener('input', (e) => filterProducts(e.target.value));
-   searchClear.addEventListener('click', (e) => {
-     e.preventDefault();
-     searchInput.value = '';
-     searchResults.innerHTML = '';
-     searchHint.style.display = 'block';
-     selectedIndex = -1;
-     searchInput.focus();
-   });
-   searchInput.addEventListener('keydown', (e) => {
-     if(e.key === 'Escape'){ closeSearch(); return; }
-     if(e.key === 'ArrowDown'){ e.preventDefault(); updateSelection(selectedIndex + 1); return; }
-     if(e.key === 'ArrowUp'){ e.preventDefault(); updateSelection(selectedIndex - 1); return; }
-     if(e.key === 'Enter'){ e.preventDefault(); if(selectedIndex >= 0) selectResult(selectedIndex); return; }
-   });
-   document.addEventListener('click', (e) => {
-     if(!searchContainer.contains(e.target) && !searchToggles.some(toggle => toggle.contains(e.target))){
-       if(searchContainer.getAttribute('aria-hidden') === 'false'){ closeSearch(); }
-     }
-   });
-   document.addEventListener('keydown', (e) => {
-     if(e.key === 'Escape' && searchContainer.getAttribute('aria-hidden') === 'false'){ closeSearch(); }
-   });
- })();
- </script>
+<footer id="site-footer"></footer>
+<script>
+// Highlight the contents link for the section in view.
+(function(){
+  const links=[...document.querySelectorAll('.legal-toc a[href^="#"]')];
+  if(!('IntersectionObserver' in window)||!links.length) return;
+  const byId=new Map(links.map(a=>[a.getAttribute('href').slice(1),a]));
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ links.forEach(a=>a.classList.remove('is-active')); byId.get(e.target.id)?.classList.add('is-active'); } });
+  },{rootMargin:'-120px 0px -60% 0px'});
+  byId.forEach((_,id)=>{ const s=document.getElementById(id); if(s) io.observe(s); });
+})();
+</script>
 </body>
 </html>

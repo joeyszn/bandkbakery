@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>Admin | The B&KERY</title>
-<link rel="stylesheet" href="styles.css" />
+<title>Admin | The B&amp;KERY</title>
+<meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Autour+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bk.css" />
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <!-- Supabase client -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -17,171 +18,147 @@
     'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlxd2hqcXB3aG13aXBndGZyem9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMzYzNzIsImV4cCI6MjA5NjYxMjM3Mn0.Qb3xv38v0LcGolhh87PrKMn7SJY4E-0MV-pij8IxYys'
   );
 </script>
-<style>
-  .admin-shell{max-width:1400px;margin:106px auto;padding:20px}
-  .admin-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
-  .admin-title{margin:0;font-size:32px;color:var(--brown)}
-  .admin-sub{margin:6px 0 0;color:var(--lighter-black)}
-  .admin-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-  .admin-search{padding:10px 14px;border-radius:12px;border:1px solid rgba(82,47,28,.12);min-width:220px;font-size:14px}
-  .admin-filters{display:flex;gap:8px;flex-wrap:wrap}
-  .filter-btn{padding:8px 14px;border-radius:999px;border:1px solid rgba(82,47,28,.08);background:transparent;color:var(--brown);cursor:pointer;font-size:13px;font-weight:600;transition:all .15s}
-  .filter-btn:hover{background:rgba(82,47,28,.04)}
-  .filter-btn.active{background:var(--yellow);border-color:rgba(82,47,28,.1)}
-  .filter-divider{width:1px;height:24px;background:rgba(82,47,28,.12);margin:0 4px;flex-shrink:0}
-
-  .orders-table-wrap{overflow-x:auto;background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(82,47,28,0.08);margin-top:18px}
-  .orders-table-wrap::-webkit-scrollbar{height:10px}
-  .orders-table-wrap::-webkit-scrollbar-thumb{background:rgba(82,47,28,.18);border-radius:999px}
-  .orders-table{width:100%;border-collapse:collapse;font-size:14px;min-width:1500px}
-  table.orders-table thead{background:var(--cream)}
-  table.orders-table th{padding:14px 16px;text-align:left;font-weight:700;color:var(--brown);font-size:13px;text-transform:uppercase;letter-spacing:.3px;border-bottom:2px solid rgba(82,47,28,.08);white-space:nowrap}
-  table.orders-table td{padding:14px 16px;border-bottom:1px solid rgba(82,47,28,.05);vertical-align:top;color:var(--black)}
-  table.orders-table tbody tr{cursor:pointer;transition:background .12s}
-  table.orders-table tbody tr:hover{background:rgba(249,199,95,0.08)}
-  table.orders-table .order-id{font-weight:800;color:var(--brown);font-size:13px}
-  table.orders-table .order-total{font-weight:800;color:var(--brown);font-size:14px}
-  .status-pill{padding:4px 10px;border-radius:999px;font-size:11px;font-weight:700;display:inline-block;white-space:nowrap}
-  .status-order-received{background:#fef3c7;color:#92400e}
-  .status-preparing{background:#d6a58a;color:#fff}
-  .status-ready{background:#fde68a;color:#92400e}
-  .status-completed{background:#6ee7b7;color:#065f46}
-  .status-paid{background:#a7f3d0;color:#065f46}
-  .status-failed{background:#fecaca;color:#991b1b}
-  .status-pending{background:#fef3c7;color:#92400e}
-
-  .empty-state{display:flex;flex-direction:column;align-items:center;gap:18px;padding:60px;text-align:center}
-  .empty-ill{width:160px;height:130px;background:linear-gradient(180deg,#fff,rgba(249,199,95,0.06));border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:56px}
-
-  .detail-panel{border-top:1px solid rgba(82,47,28,.08);padding:18px 20px;background:linear-gradient(180deg,rgba(249,199,95,0.03),#fff)}
-  .detail-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .detail-section{margin-bottom:14px}
-  .detail-section h4{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.4px;color:var(--brown)}
-  .detail-row{display:flex;justify-content:space-between;gap:12px;padding:5px 0;font-size:13px;border-bottom:1px solid rgba(82,47,28,.04)}
-  .detail-row .label{color:var(--lighter-black);font-weight:500}
-  .detail-row .value{color:var(--black);font-weight:600;text-align:right;max-width:60%}
-  .items-table{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}
-  .items-table th{background:rgba(249,199,95,0.15);padding:8px 10px;text-align:left;font-weight:700;color:var(--brown)}
-  .items-table td{padding:8px 10px;border-bottom:1px solid rgba(82,47,28,.04)}
-  .notes-box{background:rgba(249,199,95,0.08);border-radius:10px;padding:10px 14px;font-size:13px;color:var(--brown);font-style:italic;margin-top:4px}
-
-  .pwd-screen{max-width:460px;margin:120px auto;padding:40px;background:#fff;border-radius:18px;box-shadow:0 12px 30px rgba(82,47,28,0.1);text-align:center}
-  .pwd-screen h2{color:var(--brown);margin-bottom:8px}
-  .pwd-screen p{color:var(--lighter-black);margin-bottom:20px;font-size:14px}
-  .pwd-input{padding:12px 14px;border-radius:10px;border:1px solid rgba(82,47,28,.15);width:100%;font-size:14px;margin-bottom:12px;font-family:inherit}
-  .pwd-row{display:flex;align-items:center;margin-bottom:14px;font-size:13px;color:var(--lighter-black)}
-  .pwd-row label{display:inline-flex;align-items:center;gap:4px;cursor:pointer}
-  .pwd-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--brown);flex-shrink:0}
-  .pwd-error{color:#dc2626;font-size:13px;margin-bottom:10px;display:none}
-  .btn{padding:10px 20px;border-radius:999px;font-weight:700;cursor:pointer;border:none;font-family:inherit;font-size:14px;transition:all .15s}
-  .btn-brown{background:var(--brown);color:#fff}
-  .btn-brown:hover{opacity:.9}
-  .btn-ghost{background:transparent;color:var(--brown);text-decoration:none}
-  .btn-ghost:hover{opacity:.75}
-  .btn-green{background:#065f46;color:#fff}
-  .btn-green:hover{opacity:.9}
-  .btn-sm{padding:6px 14px;font-size:12px}
-
-  .admin-meta-bar{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-bottom:16px;font-size:13px;color:var(--lighter-black)}
-  .admin-meta-bar strong{color:var(--brown)}
-
-  .action-btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;border:none;transition:all .15s;white-space:nowrap}
-  .action-complete{background:#6ee7b7;color:#065f46}
-  .action-complete:hover{background:#34d399}
-  .action-pending{background:#fef3c7;color:#92400e}
-  .action-pending:hover{background:#fde68a}
-
-  @media(max-width:900px){
-    .detail-grid{grid-template-columns:1fr}
-    .admin-shell{margin-top:96px}
-  }
-</style>
 </head>
-<body class="alan-sans">
+<body>
 
-<div id="pwd-gate" class="pwd-screen">
-  <div style="font-size:48px;margin-bottom:12px">🔒</div>
-  <h2>Admin Access</h2>
-  <p>Enter the admin password to view orders.</p>
-  <div class="pwd-error" id="pwd-error">Incorrect password</div>
-  <input type="password" id="admin-password" class="pwd-input" placeholder="Password" autocomplete="current-password" />
-  <div class="pwd-row">
-    <label><input type="checkbox" id="keep-session" /> Keep me logged in</label>
-  </div>
-  <button class="btn btn-brown" style="width:100%" onclick="checkPassword()">Sign In</button>
-  <p style="margin-top:14px;font-size:12px;color:var(--gray)">Tip: ask Karen for the password.</p>
+<div id="pwd-gate">
+  <header class="admin-header"><div class="admin-header-inner" style="padding-inline:var(--pad-x)"><a class="nav-logo" href="index.html"><img src="Logo.png" width="128" alt="The B&amp;KERY"></a></div></header>
+  <main class="admin-login">
+    <div class="admin-login-card">
+      <div class="lock-badge"><img src="assets/ui/icon-lock-32.svg" alt=""></div>
+      <h1 class="t-h3">Admin Access</h1>
+      <p class="t-body muted">Sign in with your admin account to view orders.</p>
+      <form id="admin-login-form" novalidate>
+        <div class="field"><label for="admin-email">Email</label><input type="email" id="admin-email" class="input" placeholder="you@example.com" autocomplete="username" required /></div>
+        <div class="field"><label for="admin-password">Password</label><input type="password" id="admin-password" class="input" placeholder="Enter your password" autocomplete="current-password" required /></div>
+        <div class="auth-error" id="pwd-error" role="alert">Incorrect email or password</div>
+        <button type="submit" class="btn btn-primary btn-block" id="admin-signin-btn">Sign In</button>
+      </form>
+      <p class="admin-note">Only accounts on the bakery's admin list can open this page.</p>
+    </div>
+  </main>
 </div>
 
 <div id="admin-panel" style="display:none">
-<header id="header" aria-label="Site header">
-  <nav aria-label="Main navigation">
-    <div class="logo" aria-label="B&KERY Home">
-      <a href="index.html"><img src="Logo.png" width="140" alt="The B&KERY logo"></a>
+  <header class="admin-header">
+    <div class="admin-header-inner">
+      <a class="nav-logo" href="index.html"><img src="Logo.png" width="128" alt="The B&amp;KERY"></a>
+      <button type="button" class="btn btn-secondary btn-s" onclick="logout()">Logout</button>
     </div>
-    <div class="nav-actions">
-      <button class="btn btn-ghost" onclick="logout()" style="font-size:13px">Logout</button>
-    </div>
-  </nav>
-</header>
+  </header>
 
-<main class="admin-shell" id="admin-main">
-  <div class="admin-header">
-    <div>
-      <h1 class="admin-title">📦 Order Management</h1>
-      <p class="admin-sub">All orders made by customers. New orders appear as <strong>Pending</strong> — mark them as Completed when fulfilled.</p>
+  <main class="admin-body" id="admin-main">
+    <div class="admin-title">
+      <div class="pkg-badge"><img src="assets/ui/icon-package.svg" alt=""></div>
+      <h1 class="t-h2">Order Management</h1>
     </div>
+    <p class="t-lg">All orders made by customers. New orders arrive as <strong>Pending</strong>. Move each one through Preparing, Ready and Completed, or cancel it if needed.</p>
+
     <div class="admin-toolbar">
-      <input id="admin-search" class="admin-search" placeholder="Search by ID, name, email, or item…" oninput="renderAdmin()" />
-      <div class="admin-filters">
-        <button class="filter-btn active" data-filter="all" onclick="setFilter(this,'all')">All</button>
-        <button class="filter-btn" data-filter="Pending" onclick="setFilter(this,'Pending')">Pending</button>
-        <button class="filter-btn" data-filter="Completed" onclick="setFilter(this,'Completed')">Completed</button>
-        <div class="filter-divider"></div>
-        <button class="filter-btn" data-filter="Pickup" onclick="setFilter(this,'Pickup')">Pickup</button>
-        <button class="filter-btn" data-filter="Delivery" onclick="setFilter(this,'Delivery')">Delivery</button>
+      <label class="admin-search">
+        <img src="assets/ui/icon-search-admin.svg" alt="">
+        <span class="visually-hidden">Search orders</span>
+        <input id="admin-search" type="search" placeholder="Search by ID, name, email, or item…" oninput="renderAdmin()" autocomplete="off" />
+      </label>
+      <div class="chips admin-filters" role="group" aria-label="Filter orders">
+        <button type="button" class="chip filter-btn active" data-filter="all" onclick="setFilter(this,'all')">All</button>
+        <button type="button" class="chip filter-btn" data-filter="pending" onclick="setFilter(this,'pending')">Pending</button>
+        <button type="button" class="chip filter-btn" data-filter="preparing" onclick="setFilter(this,'preparing')">Preparing</button>
+        <button type="button" class="chip filter-btn" data-filter="ready" onclick="setFilter(this,'ready')">Ready</button>
+        <button type="button" class="chip filter-btn" data-filter="completed" onclick="setFilter(this,'completed')">Completed</button>
+        <button type="button" class="chip filter-btn" data-filter="cancelled" onclick="setFilter(this,'cancelled')">Cancelled</button>
+        <span class="chip-divider" aria-hidden="true"></span>
+        <button type="button" class="chip filter-btn" data-filter="Pickup" onclick="setFilter(this,'Pickup')">Pickup</button>
+        <button type="button" class="chip filter-btn" data-filter="Delivery" onclick="setFilter(this,'Delivery')">Delivery</button>
       </div>
     </div>
-  </div>
-
-  <div class="admin-meta-bar" id="admin-meta"></div>
-  <div id="admin-content"></div>
-</main>
+    <p class="admin-meta" id="admin-meta" aria-live="polite"></p>
+    <div id="admin-content"></div>
+  </main>
 </div>
 
 <script>
-const ADMIN_PASSWORD = 'bake';
+// Admin access is checked on the server: /api/orders-admin only answers for signed-in
+// accounts listed in the ADMIN_EMAILS setting on Vercel. Nothing secret lives in this page.
 
-function checkPassword(){
-  const val = document.getElementById('admin-password').value;
-  const keepLogged = document.getElementById('keep-session').checked;
-  if(!val){ return; }
-  if(val === ADMIN_PASSWORD){
-    document.getElementById('pwd-gate').style.display = 'none';
-    document.getElementById('admin-panel').style.display = 'block';
-    if(keepLogged){
-      try { sessionStorage.setItem('bk_admin_session', '1'); } catch(e){}
-    } else {
-      try { sessionStorage.removeItem('bk_admin_session'); } catch(e){}
-    }
-    renderAdmin();
-  } else {
-    const err = document.getElementById('pwd-error');
-    err.style.display = 'block';
+function showGateError(message){
+  const err = document.getElementById('pwd-error');
+  err.textContent = message;
+  err.style.display = 'block';
+  setTimeout(()=> err.style.display='none', 4000);
+}
+
+function showPanel(){
+  document.getElementById('pwd-gate').style.display = 'none';
+  document.getElementById('admin-panel').style.display = '';
+}
+
+function showGate(){
+  document.getElementById('admin-panel').style.display = 'none';
+  document.getElementById('pwd-gate').style.display = '';
+  document.getElementById('admin-password').value = '';
+}
+
+async function getAccessToken(){
+  const { data } = await _supabase.auth.getSession();
+  return data?.session?.access_token || null;
+}
+
+async function adminFetch(method, body){
+  const token = await getAccessToken();
+  if(!token) throw Object.assign(new Error('Not signed in'), { status: 401 });
+  const resp = await fetch('/api/orders-admin', {
+    method,
+    headers: { 'Authorization': `Bearer ${token}`, ...(body ? { 'Content-Type': 'application/json' } : {}) },
+    body: body ? JSON.stringify(body) : undefined
+  });
+  const json = await resp.json().catch(() => ({}));
+  if(!resp.ok) throw Object.assign(new Error(json.error || `Request failed (${resp.status})`), { status: resp.status });
+  return json;
+}
+
+async function checkPassword(){
+  const email = document.getElementById('admin-email').value.trim();
+  const password = document.getElementById('admin-password').value;
+  if(!email || !password) return;
+  const btn = document.getElementById('admin-signin-btn');
+  btn.disabled = true;
+  try {
+    const { error } = await _supabase.auth.signInWithPassword({ email, password });
+    if(error){ showGateError('Incorrect email or password'); return; }
+    await openAdmin();
+  } finally {
+    btn.disabled = false;
     document.getElementById('admin-password').value = '';
-    setTimeout(()=> err.style.display='none', 3000);
   }
 }
-document.getElementById('admin-password')?.addEventListener('keydown', e=>{ if(e.key==='Enter') checkPassword(); });
+document.getElementById('admin-login-form')?.addEventListener('submit', e=>{ e.preventDefault(); checkPassword(); });
 
-function logout(){
-  document.getElementById('admin-panel').style.display = 'none';
-  document.getElementById('pwd-gate').style.display = 'block';
-  document.getElementById('admin-password').value = '';
-  try { sessionStorage.removeItem('bk_admin_session'); } catch(e){}
+// Confirms with the server that this account is an admin before showing anything.
+async function openAdmin(){
+  try {
+    const orders = await adminFetch('GET');
+    showPanel();
+    renderAdmin(orders);
+  } catch(e){
+    if(e.status === 403){
+      await _supabase.auth.signOut();
+      showGateError('This account is not an admin.');
+    } else if(e.status === 401){
+      showGate();
+    } else {
+      showGateError('Could not load orders. Please try again.');
+    }
+  }
 }
 
-(function restoreSession(){
-  try { if(sessionStorage.getItem('bk_admin_session') === '1'){ document.getElementById('pwd-gate').style.display = 'none'; document.getElementById('admin-panel').style.display = 'block'; renderAdmin(); } } catch(e){}
+async function logout(){
+  try { await _supabase.auth.signOut(); } catch(e){}
+  showGate();
+}
+
+(async function restoreSession(){
+  if(await getAccessToken()) openAdmin();
 })();
 
 let activeFilter = 'all';
@@ -196,6 +173,7 @@ function setFilter(btn, filter){
 function statusBadge(status){
   const s = (status||'').toLowerCase();
   const map = {
+    'unverified': 'status-failed',
     'completed': 'status-completed',
     'delivered': 'status-completed',
     'ready': 'status-ready',
@@ -210,12 +188,12 @@ function statusBadge(status){
   };
   let cls = 'status-order-received';
   for(const [k,v] of Object.entries(map)){ if(s.includes(k)){ cls=v; break; } }
-  return `<span class="status-pill ${cls}">${escapeHtml(status||'—')}</span>`;
+  return `<span class="badge ${cls}">${escapeHtml(status||'—')}</span>`;
 }
 
 function escapeHtml(str){
   if(!str) return '';
-  return String(str).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
 }
 
 function formatCurrency(n){
@@ -248,7 +226,7 @@ function formatDate(iso){
 }
 
 function getItemsHtml(items){
-  if(!items || !items.length) return '<div style="color:var(--gray);font-style:italic">No items</div>';
+  if(!items || !items.length) return '<p class="t-sm muted">No items</p>';
   let rows = items.map(it=>{
     const qty = Number(it.quantity || it.qty || 1);
     const name = escapeHtml(it.name || it.productName || 'Item');
@@ -261,75 +239,95 @@ function getItemsHtml(items){
 
 async function updateOrderStatus(orderId, newStatus){
   try {
-    const { error } = await _supabase
-      .from('orders')
-      .update({ admin_status: newStatus })
-      .eq('order_id', orderId);
-    if(error){
-      alert('Failed to update order: ' + error.message);
-      return false;
-    }
+    await adminFetch('PATCH', { order_id: orderId, admin_status: newStatus });
     return true;
   } catch(e){
     console.error('Error updating order status:', e);
-    alert('Network error updating order status');
+    if(e.status === 401) { showGate(); return false; }
+    alert('Failed to update order: ' + e.message);
     return false;
   }
 }
 
-async function handleMarkCompleted(orderId, event){
-  event.stopPropagation();
-  if(!confirm('Mark this order as Completed?')) return;
-  const success = await updateOrderStatus(orderId, 'completed');
-  if(success) renderAdmin();
+// ── Order stages ────────────────────────────────────────────────────────────
+// pending → preparing → ready → completed. "cancelled" can be chosen at any point,
+// and any stage can be picked from the menu to undo a mistake.
+const ORDER_STAGES = [
+  { key: 'pending',   label: 'Pending' },
+  { key: 'preparing', label: 'Preparing' },
+  { key: 'ready',     label: 'Ready' },
+  { key: 'completed', label: 'Completed' },
+  { key: 'cancelled', label: 'Cancelled' }
+];
+const NEXT_STAGE = {
+  pending:   { key: 'preparing', label: 'Start preparing' },
+  preparing: { key: 'ready',     label: 'Mark ready' },
+  ready:     { key: 'completed', label: 'Mark completed' }
+};
+const stageLabel = (key) => (ORDER_STAGES.find(s => s.key === key) || ORDER_STAGES[0]).label;
+
+function stageOf(order){
+  const s = String(order.adminStatus || 'pending').toLowerCase();
+  if(s === 'delivered') return 'completed';
+  if(s === 'canceled') return 'cancelled';
+  return ORDER_STAGES.some(st => st.key === s) ? s : 'pending';
 }
 
-async function handleMarkPending(orderId, event){
+function stageBadge(stage){
+  return `<span class="badge badge-${stage}">${stageLabel(stage)}</span>`;
+}
+
+function statusControls(orderId, stage){
+  const next = NEXT_STAGE[stage];
+  const nextBtn = next
+    ? `<button type="button" class="btn btn-primary btn-s" data-order="${orderId}" data-status="${next.key}" onclick="changeStatus(this, event)">${next.label}</button>`
+    : '';
+  const options = ORDER_STAGES.map(s => `<option value="${s.key}"${s.key === stage ? ' selected' : ''}>${s.label}</option>`).join('');
+  return `<div class="status-control" onclick="event.stopPropagation()" onkeydown="event.stopPropagation()">
+      ${nextBtn}
+      <label class="select-wrap"><span class="visually-hidden">Change status of order ${orderId}</span>
+        <select class="input" data-order="${orderId}" data-current="${stage}" onchange="changeStatus(this, event)">${options}</select>
+      </label>
+    </div>`;
+}
+
+async function changeStatus(el, event){
   event.stopPropagation();
-  if(!confirm('Move this order back to Pending?')) return;
-  const success = await updateOrderStatus(orderId, 'pending');
-  if(success) renderAdmin();
+  const orderId = el.dataset.order;
+  const newStatus = el.tagName === 'SELECT' ? el.value : el.dataset.status;
+  const select = el.tagName === 'SELECT' ? el : null;
+  const current = select ? select.dataset.current : null;
+  if(select && newStatus === current) return;
+  const question = newStatus === 'cancelled'
+    ? `Cancel order ${orderId}? The customer will see it as Cancelled. Refunds still need to be issued in PayPal.`
+    : `Change order ${orderId} to ${stageLabel(newStatus)}?`;
+  if(!confirm(question)){ if(select) select.value = current; return; }
+  const box = el.closest('.status-control');
+  box?.classList.add('is-busy');
+  const success = await updateOrderStatus(orderId, newStatus);
+  if(success){ renderAdmin('refresh'); }
+  else { box?.classList.remove('is-busy'); if(select) select.value = current; }
 }
 
 async function fetchGlobalOrders(){
   try {
-    const { data, error } = await _supabase
-      .from('orders')
-      .select('*')
-      .order('created_at', { ascending: false });
-    if(error){ console.error('Supabase fetch error:', error); return []; }
-    return (data || []).map(o => ({
-      ...o,
-      orderId:             o.order_id,
-      orderNumber:         o.order_id,
-      name:                o.name,
-      email:               o.email,
-      phone:               o.phone,
-      method:              o.method,
-      address:             o.address,
-      pickupLocation:      o.pickup_location,
-      city:                o.city,
-      state:               o.state,
-      zip:                 o.zip,
-      notes:               o.notes,
-      items:               typeof o.items === 'string' ? JSON.parse(o.items) : (o.items || []),
-      subtotal:            o.subtotal,
-      deliveryFee:         o.delivery_fee,
-      total:               o.total,
-      paypalTransactionId: o.paypal_transaction_id,
-      paymentStatus:       o.payment_status,
-      adminStatus:         o.admin_status,
-      capturedAt:          o.captured_at,
-      createdAt:           o.created_at
-    }));
+    const orders = await adminFetch('GET');
+    return (orders || []).map(o => ({ ...o, orderNumber: o.orderId }));
   } catch(e){
     console.error('Error fetching orders:', e);
+    if(e.status === 401 || e.status === 403) showGate();
     return [];
   }
 }
 
-async function renderAdmin(){
-   const orders = await fetchGlobalOrders();
+let cachedOrders = null;
+
+// Pass `orders` to render a list you already have; otherwise it is fetched from the server.
+// Search and filter changes reuse the last fetched list instead of hitting the server again.
+async function renderAdmin(orders){
+  if(Array.isArray(orders)) cachedOrders = orders.map(o => ({ ...o, orderNumber: o.orderId }));
+  else if(!cachedOrders || orders === 'refresh') cachedOrders = await fetchGlobalOrders();
+  orders = cachedOrders.slice();
   orders.sort((a, b) => {
    const da = new Date(b.createdAt || b.capturedAt || b.dateOrdered || 0);
    const db = new Date(a.createdAt || a.capturedAt || a.dateOrdered || 0);
@@ -349,16 +347,8 @@ async function renderAdmin(){
    filtered = orders.filter(o => (o.method||'').toLowerCase() === 'pickup');
   } else if(activeFilter === 'Delivery'){
    filtered = orders.filter(o => (o.method||'').toLowerCase() === 'delivery');
-  } else if(activeFilter === 'Pending'){
-   filtered = orders.filter(o => {
-    const s = (o.adminStatus||'').toLowerCase();
-    return s === 'pending' || s === '' || s === null || s === undefined;
-   });
-  } else if(activeFilter === 'Completed'){
-   filtered = orders.filter(o => {
-    const s = (o.adminStatus||'').toLowerCase();
-    return s === 'completed' || s === 'delivered';
-   });
+  } else if(ORDER_STAGES.some(s => s.key === activeFilter)){
+   filtered = orders.filter(o => stageOf(o) === activeFilter);
   }
 
   if(searchQ){
@@ -381,117 +371,102 @@ async function renderAdmin(){
   }
 
 const rows = filtered.map((o, idx) => {
-     const orderNum = o.orderNumber ? `#${o.orderNumber}` : (o.orderId || `#${idx+1}`);
-   const customer = escapeHtml(o.name||'—');
-   const emailRaw = o.email||'—';
-   const emailDisplay = escapeHtml(emailRaw);
-   const firstName = String(o.name||'there').trim().split(/\s+/)[0] || 'there';
-   const emailBody = encodeURIComponent(`Hello ${firstName}`);
-   const emailLink = emailRaw && emailRaw !== '—' ? `<a href="mailto:${escapeHtml(emailRaw)}?body=${emailBody}" style="color:var(--brown)">${emailDisplay}</a>` : emailDisplay;
-   const phone = escapeHtml(o.phone||o.customerPhone||'—');
-   const method = escapeHtml(o.method||'Pickup');
-   const address = [o.address, o.city, o.state, o.zip].filter(Boolean).map(escapeHtml).join(', ') || '—';
-   const schedule = escapeHtml(o.schedule||'—');
-   const notes = escapeHtml(o.notes||'');
+    const orderNum = escapeHtml(o.orderNumber ? `#${o.orderNumber}` : (o.orderId || `#${idx+1}`));
+    const customer = escapeHtml(o.name||'—');
+    const emailRaw = o.email||'';
+    const firstName = String(o.name||'there').trim().split(/\s+/)[0] || 'there';
+    const emailLink = emailRaw ? `<a href="mailto:${escapeHtml(emailRaw)}?body=${encodeURIComponent('Hello ' + firstName)}">${escapeHtml(emailRaw)}</a>` : '—';
+    const phone = escapeHtml(o.phone||o.customerPhone||'—');
+    const method = escapeHtml(o.method||'Pickup');
+    const address = [o.address, o.city, o.state, o.zip].filter(Boolean).map(escapeHtml).join(', ');
+    const place = address || escapeHtml(o.pickupLocation||'') || '—';
+    const schedule = escapeHtml(o.schedule||'—');
+    const notes = escapeHtml(o.notes||'');
     const { subtotal, deliveryFee, total } = getOrderTotals(o);
-    const sub = formatCurrency(subtotal);
-    const fee = formatCurrency(deliveryFee);
-    const tot = formatCurrency(total);
-   const payPalId = escapeHtml(o.paypalTransactionId||o.paymentId||o.transactionId||'—');
-   const payStatus = escapeHtml(o.paymentStatus||o.status||'—');
-   const created = formatDate(o.createdAt||o.dateOrdered||o.capturedAt);
+    const payPalId = escapeHtml(o.paypalTransactionId||o.paymentId||o.transactionId||'—');
+    const payStatus = o.paymentStatus||o.status||'—';
+    const created = formatDate(o.createdAt||o.dateOrdered||o.capturedAt);
+    const items = (o.items||o.purchasedItems||[]);
+    const itemNames = escapeHtml(items.map(it => `${Number(it.quantity||it.qty||1)} × ${it.name||it.productName||'Item'}`).join(', '));
 
-   // Admin status display
-   const adminStatus = (o.adminStatus||'pending').toLowerCase();
-   const isPending = adminStatus === 'pending' || adminStatus === '' || adminStatus === null || adminStatus === undefined;
-   const adminStatusLabel = isPending ? 'Pending' : 'Completed';
-   const adminStatusClass = isPending ? 'status-pending' : 'status-completed';
+    const stage = stageOf(o);
+    const badge = stageBadge(stage);
+    const actionButton = o.orderId ? statusControls(escapeHtml(o.orderId), stage) : '—';
 
-   const actionButton = isPending
-     ? `<button class="action-btn action-complete" onclick="handleMarkCompleted('${escapeHtml(o.orderId)}', event)">✓ Mark Completed</button>`
-     : `<button class="action-btn action-pending" onclick="handleMarkPending('${escapeHtml(o.orderId)}', event)">↩ Move to Pending</button>`;
+    const details = `
+      <div class="detail-grid">
+        <div class="detail-section"><h4>Order</h4>
+          <div class="detail-row"><span class="label">Method:</span><span>${method}</span></div>
+          <div class="detail-row"><span class="label">${address ? 'Address' : 'Pickup'}:</span><span>${place}</span></div>
+          <div class="detail-row"><span class="label">Schedule:</span><span>${schedule}</span></div>
+          ${notes ? `<div class="detail-row" style="display:block"><span class="label">Special instructions</span><div class="notes-box">${notes}</div></div>` : ''}
+        </div>
+        <div class="detail-section"><h4>Payment</h4>
+          <div class="detail-row"><span class="label">Status:</span>${statusBadge(payStatus)}</div>
+          <div class="detail-row"><span class="label">PayPal ID:</span><span style="word-break:break-all">${payPalId}</span></div>
+          <div class="detail-row"><span class="label">Created:</span><span>${created}</span></div>
+        </div>
+        <div class="detail-section"><h4>Items</h4>
+          ${getItemsHtml(items)}
+          <div class="detail-row" style="margin-top:8px"><span class="label">Subtotal:</span><span>${formatCurrency(subtotal)}</span></div>
+          ${o.deliveryFee ? `<div class="detail-row"><span class="label">Delivery fee:</span><span>${formatCurrency(deliveryFee)}</span></div>` : ''}
+          <div class="detail-row"><span class="label">Total:</span><strong>${formatCurrency(total)}</strong></div>
+        </div>
+      </div>`;
 
-   const details = `
-     <div class="detail-grid">
-       <div>
-         <div class="detail-section"><h4>Customer</h4>
-           <div class="detail-row"><span class="label">Name</span><span class="value">${customer}</span></div>
-           <div class="detail-row"><span class="label">Email</span><span class="value">${emailLink}</span></div>
-           <div class="detail-row"><span class="label">Phone</span><span class="value">${phone}</span></div>
-         </div>
-         <div class="detail-section"><h4>Order</h4>
-           <div class="detail-row"><span class="label">Method</span><span class="value">${method}</span></div>
-           ${o.pickupLocation && !o.address ? `<div class="detail-row"><span class="label">Pickup Location</span><span class="value">${escapeHtml(o.pickupLocation)}</span></div>` : ''}
-           ${address!=='—'?`<div class="detail-row"><span class="label">${o.pickupLocation && !o.address ? 'Location' : 'Address'}</span><span class="value">${address}</span></div>`:''}
-           <div class="detail-row"><span class="label">Schedule</span><span class="value">${schedule}</span></div>
-           ${notes?`<div class="detail-row" style="display:block"><span class="label">Special Instructions</span><div class="notes-box">${notes}</div></div>`:''}
-         </div>
-         <div class="detail-section"><h4>Payment</h4>
-           <div class="detail-row"><span class="label">Status</span><span class="value">${statusBadge(payStatus)}</span></div>
-           <div class="detail-row"><span class="label">PayPal ID</span><span class="value" style="font-size:11px;word-break:break-all">${payPalId}</span></div>
-           <div class="detail-row"><span class="label">Created</span><span class="value">${created}</span></div>
-         </div>
-       </div>
-       <div>
-         <div class="detail-section"><h4>Items</h4>
-           ${getItemsHtml(o.items||o.purchasedItems)}
-           <div class="detail-row" style="margin-top:10px"><span class="label">Subtotal</span><span class="value">${sub}</span></div>
-           ${o.deliveryFee?`<div class="detail-row"><span class="label">Delivery Fee</span><span class="value">${fee}</span></div>`:''}
-           <div class="detail-row"><span class="label" style="font-weight:800">Total</span><span class="value" style="font-weight:800;font-size:15px">${tot}</span></div>
-         </div>
-         <div class="detail-section" style="margin-top:16px">
-           <h4>Admin Action</h4>
-           <div style="display:flex;gap:8px;align-items:center;padding:8px 0">
-             ${actionButton}
-           </div>
-         </div>
-       </div>
-     </div>`;
+    const row = `<tr class="admin-row" onclick="toggleDetails(this)" aria-expanded="false" tabindex="0" onkeydown="if(event.key==='Enter'){toggleDetails(this)}">
+        <td>${idx+1}</td>
+        <td class="order-id">${orderNum}</td>
+        <td>${customer}</td>
+        <td class="email">${emailLink}</td>
+        <td style="white-space:nowrap">${phone}</td>
+        <td>${method}</td>
+        <td>${schedule}</td>
+        <td>${place}<div class="items">${itemNames}</div></td>
+        <td>${badge}</td>
+        <td>${actionButton}</td>
+      </tr><tr class="detail-row-wrapper" hidden><td colspan="10" style="padding:0 24px 20px;border-top:0"><div class="detail-panel">${details}</div></td></tr>`;
 
-return `<tr onclick="toggleDetails(this)" aria-expanded="false">
-      <td>${idx+1}</td>
-      <td class="order-id">${orderNum}</td>
-      <td>${customer}</td>
-      <td>${emailLink}</td>
-      <td>${phone}</td>
-      <td>${method}</td>
-      <td style="white-space:nowrap">${schedule}</td>
-      <td style="white-space:nowrap">${escapeHtml(o.pickupLocation||'')}</td>
-      <td style="max-width:180px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis" title="${escapeHtml(o.notes||'')}">${notes||''}</td>
-      <td class="order-total">${tot}</td>
-      <td>${statusBadge(payStatus)}</td>
-      <td><span class="status-pill ${adminStatusClass}">${adminStatusLabel}</span></td>
-      <td style="text-align:right;font-size:16px;color:var(--brown)">▼</td>
-    </tr><tr class="detail-row-wrapper"><td colspan="13" style="padding:0"><div class="detail-panel" style="display:none">${details}</div></td></tr>`;
-  }).join('');
+    const card = `<article class="admin-card">
+        <div class="admin-card-head"><div><p class="eyebrow muted">#${idx+1}</p><p class="t-h5">${orderNum}</p></div>${badge}</div>
+        <dl>
+          <dt>Customer</dt><dd>${customer}</dd>
+          <dt>Email</dt><dd>${emailLink}</dd>
+          <dt>Phone</dt><dd>${phone}</dd>
+          <dt>Method</dt><dd>${method}</dd>
+          <dt>Schedule</dt><dd>${schedule}</dd>
+          <dt>${address ? 'Address' : 'Pickup'}</dt><dd>${place}</dd>
+          <dt>Items</dt><dd>${itemNames || '—'}</dd>
+          <dt>Total</dt><dd><strong>${formatCurrency(total)}</strong></dd>
+        </dl>
+        <details><summary class="link-btn" style="cursor:pointer;list-style:none">View details</summary><div style="margin-top:12px">${details}</div></details>
+        ${actionButton}
+      </article>`;
+    return { row, card };
+  });
 
   document.getElementById('admin-content').innerHTML = `
-    <div class="orders-table-wrap">
-      <table class="orders-table">
-<thead><tr>
-           <th>#</th><th>Order ID</th><th>Customer</th><th>Email</th><th>Phone</th><th>Method</th><th>Schedule</th><th>Pickup/Address</th><th>Notes</th><th>Total</th><th>Payment</th><th>Status</th><th style="text-align:right"></th>
-         </tr></thead>
-        <tbody>${rows}</tbody>
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead><tr>
+          <th style="width:32px">#</th><th style="width:132px">Order ID</th><th style="width:100px">Customer</th><th style="width:180px">Email</th><th style="width:116px">Phone</th><th style="width:84px">Method</th><th style="width:92px">Schedule</th><th style="width:178px">Pickup/Address</th><th style="width:100px">Status</th><th style="width:170px">Action</th>
+        </tr></thead>
+        <tbody>${rows.map(r => r.row).join('')}</tbody>
       </table>
-    </div>`;
+    </div>
+    <div class="admin-cards">${rows.map(r => r.card).join('')}</div>`;
 }
 
 function toggleDetails(row){
   const wrapper = row.nextElementSibling;
-  const panel = wrapper?.querySelector('.detail-panel');
-  if(!panel) return;
+  if(!wrapper || !wrapper.classList.contains('detail-row-wrapper')) return;
   const expanded = row.getAttribute('aria-expanded') === 'true';
   row.setAttribute('aria-expanded', String(!expanded));
-  panel.style.display = expanded ? 'none' : 'block';
-  const chevron = row.querySelector('td:last-child');
-  if(chevron) chevron.textContent = expanded ? '▼' : '▲';
+  wrapper.hidden = expanded;
 }
 
 function renderEmpty(msg){
-  return `<div class="empty-state" style="margin-top:24px">
-    <div class="empty-ill">📭</div>
-    <h3 style="margin:0;color:var(--brown)">${escapeHtml(msg)}</h3>
-  </div>`;
+  return `<div class="admin-empty"><p class="t-h4">${escapeHtml(msg)}</p></div>`;
 }
 
 </script>

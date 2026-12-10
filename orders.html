@@ -1,199 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8" />
-<meta name="viewport" content="width=device-width,initial-scale=1" />
-<title>My Orders | The B&KERY</title>
-<link rel="stylesheet" href="styles.css" />
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1.0" />
+<title>My Orders | The B&amp;KERY</title>
+<meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <script src="js/auth.js"></script>
-  <style>
-  /* Orders page specific styles — follow B&KERY theme */
-  .orders-shell{max-width:1100px;margin:106px auto;padding:20px}
-  .orders-header{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap}
-  .orders-title{margin:0;font-size:32px;color:var(--brown)}
-  .orders-sub{margin:6px 0 0;color:var(--lighter-black)}
-  .orders-toolbar{display:flex;gap:12px;align-items:center}
-  .orders-search{padding:10px 12px;border-radius:12px;border:1px solid rgba(82,47,28,.08);min-width:260px}
-  .orders-filters{display:flex;gap:8px}
-  .filter-btn{padding:8px 12px;border-radius:999px;border:1px solid rgba(82,47,28,.06);background:transparent;color:var(--brown);cursor:pointer}
-  .filter-btn.active{background:var(--yellow);border-color:rgba(82,47,28,.06)}
-
-  .orders-list{margin-top:18px;display:grid;gap:18px}
-  .order-card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 12px 30px rgba(82,47,28,0.08);display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start}
-  .order-summary{display:flex;flex-direction:column;gap:8px}
-  .order-meta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-  .order-number{font-weight:800;color:var(--brown)}
-  .order-date{color:#6d4a2d}
-  .order-total{font-weight:900;color:var(--brown)}
-  .order-method{color:rgba(0,0,0,.7)}
-
-  .status-badge{padding:8px 12px;border-radius:999px;font-weight:800}
-  .status-order-received{background:var(--yellow);color:#3d2113}
-  .status-preparing{background:#8b5e46;color:#fff}
-  .status-ready{background:#f6c85a;color:#3d2113}
-  .status-completed{background:#4caf50;color:#fff}
-  .status-pending{background:#ff9800;color:#fff}
-
-.order-actions{display:flex;flex-direction:column;gap:8px;align-items:flex-end}
-   .order-actions .btn{font-size:12px;padding:6px 12px;border-radius:999px;font-weight:600}
-   .btn-view{background:var(--yellow);color:#3d2113;border:none}
-   .btn-complete{background:#4caf50;color:#fff;border:none}
-   .btn-delete{background:#f44336;color:#fff;border:none}
-   .details-panel{margin-top:12px;border-radius:12px;padding:12px;background:linear-gradient(180deg,rgba(249,199,95,0.04),#fff);display:none}
-   .details-panel.active{display:block}
-  .items-list{display:grid;gap:8px}
-  .item-row{display:flex;justify-content:space-between;gap:12px}
-  .item-left{color:var(--brown);font-weight:700}
-  .item-right{color:#6d4a2d; font-weight: 700;}
-
-  .notice{margin-top:8px;color:var(--brown);font-weight:700}
-  .empty-state{display:flex;flex-direction:column;align-items:center;gap:18px;padding:48px;border-radius:18px;background:linear-gradient(180deg,rgba(249,199,95,0.06),#fff);box-shadow:0 10px 28px rgba(82,47,28,0.06)}
-  .empty-ill{width:180px;height:140px;background:linear-gradient(180deg,#fff,rgba(249,199,95,0.06));border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--brown);font-weight:900}
-
-  @media(max-width:900px){
-    .order-card{grid-template-columns:1fr;}
-    .order-actions{align-items:flex-start}
-  }
-
-  @media(max-width:600px){
-    .orders-toolbar{align-items:stretch;flex-direction:column; width:100%;}
-    .orders-search{width:100%;min-width:0}
-    .orders-filters{width:100%;flex-direction:column}
-    .filter-btn{width:100%}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Autour+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bk.css" />
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<script src="js/auth.js"></script>
 </head>
-<body class="alan-sans">
-  <header id="header" aria-label="Site header">
-    <nav aria-label="Main navigation">
-      <div class="logo" aria-label="B&KERY Home">
-        <a href="/"><img src="Logo.png" width="140" alt="The B&KERY logo"></a>
+<body data-page="orders">
+<header id="site-header"></header>
+<script src="js/layout.js"></script>
+
+<main id="main">
+  <div class="page-head">
+    <div class="page-head-row">
+      <div class="stack" style="gap:12px">
+        <p class="eyebrow">Your account</p>
+        <h1 class="t-hero">My Orders</h1>
+        <p class="t-lg muted">View your bakery orders and order history.</p>
       </div>
-      <div class="nav-actions">
-        <button class="search-toggle" id="search-toggle" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-        </button>
-<div class="search-container" id="search-container" aria-hidden="true">
-           <div class="search-input-wrapper">
-             <input type="text" id="search-input" class="search-input" placeholder="Search treats..." autocomplete="off" aria-label="Search bakery products" aria-describedby="search-hint" aria-autocomplete="list" aria-controls="search-results" />
-             <button class="search-clear" id="search-clear" aria-label="Clear search" type="button">×</button>
-           </div>
-           <div class="search-hint" id="search-hint">Type to find your favorite treats</div>
-           <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
-         </div>
-        <a href="index.html#menu" class="btn btn-ghost">Menu</a>
-        <a href="index.html#our-process" class="btn btn-ghost">Our Process</a>
-        <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-        <a href="cart.html" id="cart-link" class="btn btn-ghost" aria-label="View cart">Cart (<span class="cart-count">0</span>)</a>
-        <a href="aboutus" class="btn btn-ghost">About Us</a>
-        <button class="btn btn-ghost" id="orders-auth-btn">Sign In</button>
-      </div>
-      <div class="mobile-nav">
-        <button class="search-toggle mobile-search-toggle" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-        </button>
-        <button class="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu-panel">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-      </div>
-    </nav>
-    <div class="mobile-menu-panel" id="mobile-menu-panel" aria-hidden="true">
-      <button class="mobile-menu-close" aria-label="Close navigation">×</button>
-      <a href="index.html#menu" class="btn btn-ghost">Menu</a>
-      <a href="index.html#our-process" class="btn btn-ghost">Our Process</a>
-      <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-      <a href="cart.html" class="btn btn-ghost">Cart (<span class="cart-count">0</span>)</a>
-      <a href="aboutus" class="btn btn-ghost">About Us</a>
-      <a href="cart.html#auth" class="btn btn-ghost">Sign In</a>
-    </div>
-    <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
-  </header>
-
-  <script>
-    (function initMobileMenu(){
-      const toggle = document.querySelector('.mobile-menu-toggle');
-      const panel = document.getElementById('mobile-menu-panel');
-      const backdrop = document.getElementById('mobile-menu-backdrop');
-      const closeButton = document.querySelector('.mobile-menu-close');
-      if(!toggle || !panel || !backdrop || !closeButton) return;
-
-      const setOpen = open => {
-        panel.classList.toggle('open', open);
-        backdrop.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        panel.setAttribute('aria-hidden', String(!open));
-      };
-
-      const closeMenu = () => setOpen(false);
-      const toggleMenu = () => setOpen(!panel.classList.contains('open'));
-
-      toggle.addEventListener('click', toggleMenu);
-      closeButton.addEventListener('click', closeMenu);
-      backdrop.addEventListener('click', closeMenu);
-      panel.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-    })();
-  </script>
-
-<main class="orders-shell" id="orders-main">
-    <div class="orders-header">
-      <div>
-        <h1 class="orders-title">My Orders</h1>
-        <p class="orders-sub">View your bakery orders and order history.</p>
-      </div>
-      <div class="orders-toolbar">
-        <input id="orders-search" class="orders-search" placeholder="Search by order number or product" aria-label="Search orders" />
-        <div class="orders-filters" role="tablist" aria-label="Filter orders">
-          <button class="filter-btn active" data-filter="all">All Orders</button>
-          <button class="filter-btn" data-filter="active">Active Orders</button>
-          <button class="filter-btn" data-filter="completed">Completed Orders</button>
-          <button class="filter-btn" data-filter="pending">Pending Orders</button>
-        </div>
-      </div>
-    </div>
-
-    <div id="orders-list" class="orders-list" aria-live="polite"></div>
-
-  </main>
-
-  <div class="bk-modal-overlay" id="profile-modal-overlay" aria-hidden="true">
-    <div class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" tabindex="-1" style="max-width:360px">
-      <button type="button" class="bk-modal-close" id="profile-modal-close" aria-label="Close dialog">×</button>
-      <div class="auth-modal-inner">
-        <div class="auth-header">
-          <div class="auth-header-icon">👤</div>
-          <h2 id="profile-modal-title">My Account</h2>
-          <p id="profile-modal-subtitle"></p>
-        </div>
-        <div style="text-align:center;margin-bottom:16px">
-          <p id="profile-user-name" style="font-weight:700;color:#522f1c;margin:0 0 4px"></p>
-          <p id="profile-user-email" style="margin:0;color:#6b4a38;font-size:0.92rem"></p>
-        </div>
-        <button type="button" class="auth-submit" id="profile-logout-btn" style="background:#c53030">Sign Out</button>
+      <div class="head-actions" style="display:flex;gap:12px;flex-wrap:wrap">
+        <button type="button" class="btn btn-secondary" id="orders-account-btn">My Account</button>
+        <button type="button" class="btn btn-primary" id="orders-auth-btn">Sign In</button>
       </div>
     </div>
   </div>
 
-  <footer id="footer" aria-label="Site footer">
-    <div class="footer-content">
-      <p>&copy; 2026. The B&KERY. Baked to Be Shared. 💛</p>
-      <div class="footer-links">
-        <a href="privacypolicy.html">Privacy Policy</a>
-        <a href="termsandconditions.html">Terms & Conditions</a>
+  <div class="container">
+    <div class="orders-tools">
+      <div class="chips orders-filters" role="group" aria-label="Filter orders">
+        <button type="button" class="chip filter-btn active" data-filter="all">All Orders</button>
+        <button type="button" class="chip filter-btn" data-filter="active">Active Orders</button>
+        <button type="button" class="chip filter-btn" data-filter="completed">Completed Orders</button>
+        <button type="button" class="chip filter-btn" data-filter="pending">Pending Orders</button>
       </div>
+      <label class="search-pill">
+        <img src="assets/ui/icon-search.svg" alt="">
+        <span class="visually-hidden">Search orders</span>
+        <input id="orders-search" type="search" placeholder="Search by order number or product" autocomplete="off">
+      </label>
     </div>
-  </footer>
+    <div id="orders-list" class="orders-list" aria-live="polite"></div>
+  </div>
+</main>
+
+<div class="bk-modal-overlay" id="profile-modal-overlay" aria-hidden="true">
+  <div class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" tabindex="-1">
+    <button type="button" class="bk-modal-close" id="profile-modal-close" aria-label="Close dialog">&times;</button>
+    <div class="auth-modal-inner">
+      <div class="auth-header">
+        <div class="auth-header-icon" aria-hidden="true">B</div>
+        <h2 id="profile-modal-title">My Account</h2>
+        <p id="profile-modal-subtitle">Signed in to your B&amp;KERY account.</p>
+      </div>
+      <div>
+        <p id="profile-user-name" class="profile-name"></p>
+        <p id="profile-user-email" class="profile-email"></p>
+      </div>
+      <button type="button" class="auth-submit" id="profile-logout-btn">Sign Out</button>
+    </div>
+  </div>
+</div>
+
+<footer id="site-footer"></footer>
 
 <script>
   // Orders page script — reads bk_orders from localStorage and renders cards
@@ -248,67 +122,22 @@
       } catch(e){ console.error('Failed to load pending orders from API:', e); }
     }
 
-    async function readAllGlobalOrders(){
-      try {
-        const resp = await fetch('/api/orders');
-        if (resp.ok) {
-          const data = await resp.json();
-          return Array.isArray(data) ? data : [];
-        }
-        const errText = await resp.text().catch(() => 'Unknown error');
-        console.error('Failed to fetch global orders:', resp.status, errText);
-      } catch(e) {
-        console.error('Error fetching global orders:', e);
-      }
-      return [];
-    }
-
+    // The server only returns the signed-in customer's own orders.
     async function readGlobalOrdersForLastCustomer(){
+      const token = localStorage.getItem('bk_auth_token');
+      if(!token) return [];
       try{
-        const token = localStorage.getItem('bk_auth_token');
-        const headers = {};
-        if(token) headers['Authorization'] = `Bearer ${token}`;
-
-        const lastOrder = JSON.parse(localStorage.getItem('bk_last_order') || 'null');
-        const email = lastOrder?.email;
-        if(email && !token){
-          const resp = await fetch(`/api/orders?email=${encodeURIComponent(email)}`, { headers });
-          if(!resp.ok){
-            const errText = await resp.text().catch(() => '');
-            console.error('Failed to fetch orders by email:', resp.status, errText);
-            return await readAllGlobalOrders(headers);
-          }
-          const globalOrders = await resp.json();
-          return Array.isArray(globalOrders) ? globalOrders : [];
-        }
-
-        const resp = await fetch('/api/orders', { headers });
+        const resp = await fetch('/api/orders', { headers: { 'Authorization': `Bearer ${token}` } });
         if(!resp.ok){
-          const errText = await resp.text().catch(() => 'Unknown error');
-          console.error('Failed to fetch global orders:', resp.status, errText);
+          console.error('Failed to fetch orders:', resp.status);
           return [];
         }
-        const globalOrders = await resp.json();
-        return Array.isArray(globalOrders) ? globalOrders : [];
+        const orders = await resp.json();
+        return Array.isArray(orders) ? orders : [];
       }catch(e){
-        console.error('Error fetching global orders:', e);
+        console.error('Error fetching orders:', e);
         return [];
       }
-    }
-
-    async function readAllGlobalOrders(headers = {}){
-      try {
-        const resp = await fetch('/api/orders', { headers });
-        if (resp.ok) {
-          const data = await resp.json();
-          return Array.isArray(data) ? data : [];
-        }
-        const errText = await resp.text().catch(() => 'Unknown error');
-        console.error('Failed to fetch global orders:', resp.status, errText);
-      } catch(e) {
-        console.error('Error fetching global orders:', e);
-      }
-      return [];
     }
 
     async function readAllOrders(){
@@ -316,10 +145,10 @@
        const pendingOrders = readPendingOrders();
        const globalOrders = await readGlobalOrdersForLastCustomer();
        const byId = new Map();
-       // Merge all orders: global -> local -> pending
-       for(const order of [...globalOrders, ...localOrders, ...pendingOrders]){
+       // Merge all orders: local -> pending -> server, so the server's status (set by the bakery) wins.
+       for(const order of [...localOrders, ...pendingOrders, ...globalOrders]){
          const id = order.orderId || order.orderNumber || order.id || `${order.email || ''}-${order.createdAt || order.savedAt || ''}`;
-         byId.set(id, order);
+         byId.set(id, { ...(byId.get(id) || {}), ...order });
        }
        return Array.from(byId.values());
      }
@@ -402,7 +231,7 @@
 
     function escapeHtml(str){
       if(!str) return '';
-      return String(str).replace(/&/g,'&').replace(/</g,'<').replace(/>/g,'>').replace(/"/g,'"');
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
     }
 
     function getFirstName(name){
@@ -418,6 +247,19 @@ function emailLink(email, name){
        const gmailLink = `https://mail.google.com/mail/?view=cm&to=${encodeURIComponent(emailValue)}&su=${encodeURIComponent("Your B&KERY Order")}&body=${encodeURIComponent(body)}`;
        return `<a href="${gmailLink}" target="_blank" style="color:var(--brown)">${escapeHtml(emailValue)}</a>`;
      }
+
+ // The bakery's five order stages, set from the admin page (orders.admin_status).
+      const ORDER_STAGES = { pending: 'Pending', preparing: 'Preparing', ready: 'Ready', completed: 'Completed', cancelled: 'Cancelled' };
+      function orderStage(order){
+        if(isPendingOrder(order)) return 'pending'; // saved but not paid yet
+        const admin = String(order.adminStatus || '').toLowerCase();
+        if(ORDER_STAGES[admin]) return admin;
+        const s = String(order.status || '').toLowerCase();
+        if(s === 'delivered') return 'completed';
+        if(s.startsWith('ready')) return 'ready';
+        if(s === 'canceled') return 'cancelled';
+        return ORDER_STAGES[s] ? s : 'pending'; // paid, not started yet
+      }
 
  function statusClass(status){
         switch((status||'').toLowerCase()){
@@ -446,23 +288,21 @@ function emailLink(email, name){
         if(paymentStatus.includes('pending') || paymentStatus.includes('draft') || paymentStatus.includes('incomplete') || paymentStatus.includes('failed')){
           return false;
         }
-        // Exclude completed/delivered orders (check both status and paymentStatus)
-        if(status === 'completed' || status === 'delivered' || paymentStatus === 'completed' || paymentStatus === 'delivered' || paymentStatus.includes('completed')){
+        // Exclude unfinished drafts
+        if(status.includes('draft') || status.includes('incomplete')){
           return false;
         }
-        // Exclude orders with pending/draft/incomplete status
-        if(status.includes('pending') || status.includes('draft') || status.includes('incomplete')){
-          return false;
-        }
-        return true;
+        // Active = paid and still with the bakery (pending, preparing or ready)
+        return ['pending', 'preparing', 'ready'].includes(orderStage(order));
       }
 
       function renderEmpty(msg){
        const container = document.getElementById('orders-list');
        if(container){
          container.innerHTML = `<div class="empty-state">
-           <div class="empty-ill">📭</div>
-           <h3 style="margin:0;color:var(--brown)">${escapeHtml(msg || 'No orders found')}</h3>
+           <img src="assets/ui/icon-bag-36.svg" alt="">
+           <p class="t-h4">${escapeHtml(msg || 'No more orders to show')}</p>
+           <a class="btn btn-primary" href="menu.html">Browse the menu</a>
          </div>`;
        }
      }
@@ -484,39 +324,39 @@ function renderOrders(list, isPending = false){
          const items = getOrderItems(order);
          const itemNames = items.map(it => it.name || it.productName).join(', ') || '—';
 
-         const status = order.status || order.paymentStatus || (isPending ? 'Pending' : 'Pending Order');
-         const statusCls = statusClass(status);
+         const stage = isPending ? 'pending' : orderStage(order);
+         const status = ORDER_STAGES[stage];
+         const statusCls = 'badge-' + stage;
 
          // Build action buttons based on order type
-         let actionButtons = `<span class="status-badge ${statusCls}">${escapeHtml(status)}</span>`;
+         let actionButtons = '';
 
          if(isPending){
            // Pending orders: View Details, Complete Order, Delete
            actionButtons = `
-             <button class="btn btn-view" data-action="view" data-idx="${idx}">View Details</button>
-             <button class="btn btn-complete" data-action="complete" data-idx="${idx}">Complete Order</button>
-             <button class="btn btn-delete" data-action="delete" data-idx="${idx}">Delete</button>
+             <button type="button" class="btn btn-secondary btn-s btn-view" data-action="view" data-idx="${idx}">View details</button>
+             <button type="button" class="btn btn-primary btn-s btn-complete" data-action="complete" data-idx="${idx}">Complete order</button>
+             <button type="button" class="btn btn-secondary btn-s btn-delete" data-action="delete" data-idx="${idx}">Delete</button>
            `;
          } else {
            // Active/other orders: View Details button
            actionButtons = `
-             <button class="btn btn-view" data-action="view" data-idx="${idx}">View Details</button>
-             <span class="status-badge ${statusCls}">${escapeHtml(status)}</span>
+             <button type="button" class="btn btn-secondary btn-s btn-view" data-action="view" data-idx="${idx}">View details</button>
            `;
          }
 
+         const orderLabel = order.orderId || order.id ? `Order ${escapeHtml(orderNum)}` : escapeHtml(orderNum);
          card.innerHTML = `
-           <div class="order-summary">
-             <div class="order-meta">
-               <span class="order-number">${escapeHtml(orderNum)}</span>
-               <span class="order-date">${formatOrderDateTime(order.createdAt || order.date || order.savedAt)}</span>
-               <span class="order-total">${formatCurrency(total)}</span>
-               <span class="order-method">${escapeHtml(order.method || order.pickupOrDelivery || '—')}</span>
-             </div>
-             <div class="item-name">${escapeHtml(itemNames)}</div>
+           <div class="order-main">
+             <div class="order-title-row"><h2 class="t-h4 order-number">${orderLabel}</h2><span class="badge status-badge ${statusCls}">${escapeHtml(status)}</span></div>
+             <p class="t-sm order-date">${formatOrderDateTime(order.createdAt || order.date || order.savedAt)} | Pickup or delivery: ${escapeHtml(order.method || order.pickupOrDelivery || '—')}</p>
+             <p class="t-body item-name">${escapeHtml(itemNames)}</p>
            </div>
-           <div class="order-actions">${actionButtons}</div>
-           <div class="details-panel" id="details-${order.orderId || order.id || idx}"></div>
+           <div class="order-side">
+             <p class="price-m order-total">${formatCurrency(total)}</p>
+             <div class="order-side-actions order-actions">${actionButtons}</div>
+           </div>
+           <div class="details-panel" id="details-${escapeHtml(String(order.orderId || order.id || idx))}"></div>
          `;
 
          fragment.appendChild(card);
@@ -676,11 +516,7 @@ container.appendChild(fragment);
            count = orders.filter(o => isActiveOrder(o)).length;
          } else if(filter === 'completed'){
            count = orders.filter(o => {
-             const status = (o.status||'').toLowerCase();
-             const paymentStatus = (o.paymentStatus||'').toLowerCase();
-             return status === 'completed' || status === 'delivered' || 
-                    paymentStatus === 'completed' || paymentStatus === 'delivered' ||
-                    paymentStatus.includes('completed');
+             return orderStage(o) === 'completed';
            }).length;
          } else if(filter === 'pending'){
            const localPending = readPendingOrders();
@@ -719,6 +555,7 @@ container.appendChild(fragment);
       }
 
       function updateOrdersAuthUI(){
+        return; // header buttons are handled below and by js/auth.js
         const user = getAuthUser();
         const btn = document.getElementById('orders-auth-btn');
         if(!btn) return;
@@ -766,11 +603,7 @@ container.appendChild(fragment);
           list = list.filter(o => isActiveOrder(o));
         } else if(filter === 'completed'){
           list = list.filter(o => {
-            const status = (o.status||'').toLowerCase();
-            const paymentStatus = (o.paymentStatus||'').toLowerCase();
-            return status === 'completed' || status === 'delivered' || 
-                   paymentStatus === 'completed' || paymentStatus === 'delivered' ||
-                   paymentStatus.includes('completed');
+            return orderStage(o) === 'completed';
           });
         } else if(filter === 'pending'){
           // Merge local draft orders with API orders that have pending status
@@ -857,15 +690,6 @@ async function init(){
           applySearchAndFilter(updated);
         }));
 
-        document.getElementById('orders-auth-btn')?.addEventListener('click', () => {
-          const user = getAuthUser();
-          if(user){
-            openProfileModal();
-          } else {
-            window.BK_openAuthModal();
-          }
-        });
-
         document.getElementById('profile-modal-close')?.addEventListener('click', closeProfileModal);
         document.getElementById('profile-modal-overlay')?.addEventListener('click', (e) => {
           if(e.target === e.currentTarget) closeProfileModal();
@@ -901,151 +725,24 @@ async function init(){
 document.addEventListener('DOMContentLoaded', () => init());
    })();
  </script>
- <script>
- (function initProductSearch(){
-   const searchToggles = Array.from(document.querySelectorAll('#search-toggle, #search-toggle-mobile'));
-   const searchContainer = document.getElementById('search-container');
-   const searchInput = document.getElementById('search-input');
-   const searchClear = document.getElementById('search-clear');
-   const searchResults = document.getElementById('search-results');
-   const searchHint = document.getElementById('search-hint');
-
-   if(searchToggles.length === 0 || !searchContainer || !searchInput || !searchResults) return;
-
-   const bakeryProducts = [
-     { name: 'Babka', id: 'babka' },
-     { name: 'Challah', id: 'challah' },
-     { name: 'Bagels', id: 'bagels' },
-     { name: 'Bialys', id: 'bialys' },
-     { name: 'Rugelach', id: 'rugelach' },
-     { name: 'Almond Thumbprint Cookies', id: 'almond-cookies' },
-     { name: 'Mandelbrot', id: 'mandelbrot' },
-     { name: 'Macarons', id: 'macarons' },
-     { name: 'Greater-Crumb Coffee Cake', id: 'coffee-cake' }
-   ];
-
-   let selectedIndex = -1;
-   let currentResults = [];
-
-   const toggleSearch = () => {
-     const isOpen = searchContainer.getAttribute('aria-hidden') === 'false';
-     if(isOpen){ closeSearch(); } else { openSearch(); }
-   };
-
-   const openSearch = () => {
-     positionSearchContainer();
-     searchContainer.setAttribute('aria-hidden', 'false');
-     searchToggles.forEach(toggle => toggle.setAttribute('aria-expanded', 'true'));
-     searchInput.focus();
-   };
-
-   const getVisibleSearchToggle = () => searchToggles.find(toggle => {
-     const style = getComputedStyle(toggle);
-     return style.display !== 'none' && style.visibility !== 'hidden' && toggle.getClientRects().length > 0;
-   }) || searchToggles[0];
-
-   const positionSearchContainer = () => {
-     const toggle = getVisibleSearchToggle();
-     if(!toggle) return;
-     const toggleRect = toggle.getBoundingClientRect();
-     const width = Math.min(320, Math.max(260, window.innerWidth - 16));
-     const left = Math.max(8, toggleRect.right - width);
-     searchContainer.style.position = 'fixed';
-     searchContainer.style.top = toggleRect.bottom + 8 + 'px';
-     searchContainer.style.width = width + 'px';
-     searchContainer.style.left = left + 'px';
-     searchContainer.style.right = 'auto';
-   };
-
-   const closeSearch = () => {
-     searchContainer.setAttribute('aria-hidden', 'true');
-     searchToggles.forEach(toggle => toggle.setAttribute('aria-expanded', 'false'));
-     searchResults.innerHTML = '';
-     selectedIndex = -1;
-   };
-
-   const filterProducts = (query) => {
-     if(!query.trim()){
-       searchResults.innerHTML = '';
-       searchHint.style.display = 'block';
-       selectedIndex = -1;
-       return;
-     }
-     const lowerQuery = query.toLowerCase().trim();
-     currentResults = bakeryProducts.filter(product => product.name.toLowerCase().includes(lowerQuery));
-     selectedIndex = -1;
-     renderResults();
-   };
-
-   const renderResults = () => {
-     searchHint.style.display = 'none';
-     searchResults.innerHTML = '';
-     if(currentResults.length === 0){
-       const emptyMsg = document.createElement('div');
-       emptyMsg.className = 'search-empty';
-       emptyMsg.textContent = 'No matching treats found.';
-       searchResults.appendChild(emptyMsg);
-       return;
-     }
-     currentResults.forEach((product, index) => {
-       const item = document.createElement('button');
-       item.type = 'button';
-       item.className = 'search-result-item';
-       item.textContent = product.name;
-       item.setAttribute('data-index', index);
-       item.addEventListener('click', () => selectResult(index));
-       searchResults.appendChild(item);
-     });
-   };
-
-   const selectResult = (index) => {
-     if(index < 0 || index >= currentResults.length) return;
-     window.location.href = 'index.html#menu';
-     closeSearch();
-     searchInput.value = '';
-   };
-
-   const updateSelection = (newIndex) => {
-     if(currentResults.length === 0) return;
-     if(newIndex < 0) newIndex = currentResults.length - 1;
-     if(newIndex >= currentResults.length) newIndex = 0;
-     selectedIndex = newIndex;
-     document.querySelectorAll('.search-result-item[data-selected]').forEach(item => {
-       item.removeAttribute('data-selected');
-     });
-     const selected = document.querySelector(`.search-result-item[data-index="${selectedIndex}"]`);
-     if(selected){
-       selected.setAttribute('data-selected', '');
-       selected.scrollIntoView({ block: 'nearest' });
-     }
-   };
-
-   searchToggles.forEach(toggle => toggle.addEventListener('click', toggleSearch));
-   window.addEventListener('resize', positionSearchContainer);
-   searchInput.addEventListener('input', (e) => filterProducts(e.target.value));
-   searchClear.addEventListener('click', (e) => {
-     e.preventDefault();
-     searchInput.value = '';
-     searchResults.innerHTML = '';
-     searchHint.style.display = 'block';
-     selectedIndex = -1;
-     searchInput.focus();
-   });
-   searchInput.addEventListener('keydown', (e) => {
-     if(e.key === 'Escape'){ closeSearch(); return; }
-     if(e.key === 'ArrowDown'){ e.preventDefault(); updateSelection(selectedIndex + 1); return; }
-     if(e.key === 'ArrowUp'){ e.preventDefault(); updateSelection(selectedIndex - 1); return; }
-     if(e.key === 'Enter'){ e.preventDefault(); if(selectedIndex >= 0) selectResult(selectedIndex); return; }
-   });
-   document.addEventListener('click', (e) => {
-     if(!searchContainer.contains(e.target) && !searchToggles.some(toggle => toggle.contains(e.target))){
-       if(searchContainer.getAttribute('aria-hidden') === 'false'){ closeSearch(); }
-     }
-   });
-   document.addEventListener('keydown', (e) => {
-     if(e.key === 'Escape' && searchContainer.getAttribute('aria-hidden') === 'false'){ closeSearch(); }
-   });
- })();
- </script>
- </body>
+<script>
+// Header buttons: "My Account" opens the account dialog (or the sign-in page), "Sign In"/"Sign Out" toggles.
+(function(){
+  const acct = document.getElementById('orders-account-btn');
+  const authBtn = document.getElementById('orders-auth-btn');
+  const paint = () => {
+    const user = window.BK_getAuthUser && window.BK_getAuthUser();
+    acct.onclick = () => user ? window.BK_openProfileModal() : window.BK_goToSignIn();
+    authBtn.className = 'btn btn-primary';
+    authBtn.textContent = user ? 'Sign Out' : 'Sign In';
+    authBtn.removeAttribute('aria-label');
+    authBtn.onclick = user
+      ? async () => { await window.BK_signOut(); window.location.reload(); }
+      : () => window.BK_goToSignIn();
+  };
+  document.addEventListener('DOMContentLoaded', () => setTimeout(paint, 0));
+  window.addEventListener('pageshow', paint);
+})();
+</script>
+</body>
 </html>

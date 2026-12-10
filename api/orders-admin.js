@@ -1,42 +1,19 @@
-import { createClient } from '@supabase/supabase-js';
+import { getAdminClient, getUserFromRequest, isAdmin, applyCors, notConfigured } from './_lib/supabase.js';
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+// The five order stages, in the order the bakery moves through them (cancelled can be set at any time).
+const ADMIN_STATUSES = ['pending', 'preparing', 'ready', 'completed', 'cancelled'];
 
-if (!supabaseUrl || !supabaseKey) {
-  console.error('FATAL: Missing Supabase environment variables. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_ANON_KEY) in Vercel.');
-}
-
-const supabase = supabaseUrl && supabaseKey
-  ? createClient(supabaseUrl, supabaseKey)
-  : null;
-
-function toNumber(value, fallback = 0){
-  const n = Number(value);
-  return Number.isFinite(n) ? n : fallback;
-}
-
-function getItems(order){
-  return Array.isArray(order?.items)
-    ? order.items
-    : Array.isArray(order?.purchasedItems)
-      ? order.purchasedItems
-      : [];
-}
-
-function calculateTotals(order){
-  const items = getItems(order);
-  const itemSubtotal = items.reduce((sum, item) => sum + toNumber(item?.price || item?.unitPrice) * toNumber(item?.quantity || item?.qty || 1), 0);
-  const subtotal = items.length ? itemSubtotal : toNumber(order?.subtotal ?? order?.subTotal, 0);
-  const deliveryFee = String(order?.method || order?.pickupOrDelivery || '').toLowerCase() === 'delivery' ? 10 : 0;
-  const total = items.length ? subtotal + deliveryFee : toNumber(order?.total ?? order?.totalPaid ?? order?.amount, subtotal + deliveryFee);
-  return { subtotal, deliveryFee, total };
+function parseItems(items){
+  if (Array.isArray(items)) return items;
+  if (typeof items === 'string') {
+    try { const parsed = JSON.parse(items); return Array.isArray(parsed) ? parsed : []; } catch (e) { return []; }
+  }
+  return [];
 }
 
 function normalizeFromSupabase(row = {}){
   return {
     orderId: row.order_id || null,
-    orderNumber: row.order_number || null,
     name: row.name || null,
     email: row.email || null,
     phone: row.phone || null,
@@ -48,32 +25,29 @@ function normalizeFromSupabase(row = {}){
     zip: row.zip || null,
     schedule: row.schedule || null,
     notes: row.notes || null,
-    items: row.items || [],
-    subtotal: row.subtotal || 0,
-    deliveryFee: row.delivery_fee || 0,
-    total: row.total || 0,
+    items: parseItems(row.items),
+    subtotal: Number(row.subtotal) || 0,
+    deliveryFee: Number(row.delivery_fee) || 0,
+    total: Number(row.total) || 0,
     paypalTransactionId: row.paypal_transaction_id || null,
-    paymentStatus: row.payment_status || 'COMPLETED',
+    paymentStatus: row.payment_status || null,
     adminStatus: row.admin_status || 'pending',
     capturedAt: row.captured_at || null,
-    createdAt: row.created_at || null,
-    user_id: row.user_id || null
+    createdAt: row.created_at || null
   };
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, PATCH, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+  applyCors(req, res, 'GET, PATCH');
+  if (req.method === 'OPTIONS') return res.status(204).end();
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).json({});
-  }
+  const supabase = getAdminClient();
+  if (!supabase) return notConfigured(res);
 
-  if (!supabase) {
-    return res.status(500).json({ error: 'Supabase not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ANON_KEY in Vercel.' });
-  }
+  // Only signed-in users whose email is listed in ADMIN_EMAILS may use this endpoint.
+  const user = await getUserFromRequest(req);
+  if (!user) return res.status(401).json({ error: 'Please sign in.' });
+  if (!isAdmin(user)) return res.status(403).json({ error: 'This account is not an admin.' });
 
   try {
     if (req.method === 'GET') {
@@ -89,31 +63,28 @@ export default async function handler(req, res) {
     if (req.method === 'PATCH') {
       const { order_id, admin_status } = req.body || {};
 
-      if (!order_id) {
+      if (!order_id || typeof order_id !== 'string') {
         return res.status(400).json({ error: 'order_id is required' });
       }
 
-      if (!admin_status || !['pending', 'completed'].includes(admin_status)) {
-        return res.status(400).json({ error: 'admin_status must be "pending" or "completed"' });
+      if (!ADMIN_STATUSES.includes(admin_status)) {
+        return res.status(400).json({ error: `admin_status must be one of: ${ADMIN_STATUSES.join(', ')}` });
       }
 
       const { data, error } = await supabase
         .from('orders')
-        .update({ admin_status, updated_at: new Date().toISOString() })
+        .update({ admin_status })
         .eq('order_id', order_id)
-        .select()
-        .single();
+        .select();
 
       if (error) throw error;
-      return res.status(200).json({
-        success: true,
-        data: normalizeFromSupabase(data || {})
-      });
+      if (!data?.length) return res.status(404).json({ error: 'Order not found' });
+      return res.status(200).json({ success: true, data: normalizeFromSupabase(data[0]) });
     }
 
     return res.status(405).json({ error: 'Method not allowed' });
   } catch (error) {
     console.error('Admin orders error:', error?.message || error);
-    return res.status(500).json({ error: 'Failed to process orders', details: error?.message || 'Unknown error' });
+    return res.status(500).json({ error: 'Failed to process orders' });
   }
 }
