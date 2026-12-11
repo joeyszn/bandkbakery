@@ -14,6 +14,13 @@ export function escapeHtml(value){
 
 const money = n => `$${Number(n || 0).toFixed(2)}`;
 
+// The basket sends the full "street, city, state zip" as `address`, so only add parts it doesn't already contain.
+function deliveryAddress(order){
+  const street = String(order.address || '');
+  const extra = [order.city, order.state, order.zip].filter(p => p && !street.includes(String(p)));
+  return [street, ...extra].filter(Boolean).join(', ');
+}
+
 function itemsRows(items){
   return items.map(item => `
     <tr style="border-bottom: 1px solid #e8e8e8;">
@@ -46,7 +53,7 @@ function customerEmailHTML(order){
     Total: <strong>${money(order.total)}</strong></p>
     <h2 style="font-size: 18px;">${isDelivery ? 'Delivery' : 'Pickup'} Details</h2>
     ${isDelivery
-      ? `<p><strong>Delivery Address:</strong> ${escapeHtml([order.address, order.city, order.state, order.zip].filter(Boolean).join(', '))}</p>`
+      ? `<p><strong>Delivery Address:</strong> ${escapeHtml(deliveryAddress(order))}</p>`
       : `<p><strong>Pickup:</strong> Karen &amp; Bruce's bakery</p>`}
     <p><strong>Requested Date/Time:</strong> ${order.schedule ? escapeHtml(order.schedule) : 'N/A — not specified'}</p>
     <div style="background: rgba(249, 199, 95, 0.1); padding: 15px; border-radius: 10px; margin: 20px 0;">
@@ -79,7 +86,7 @@ function bakeryEmailHTML(order){
     </table>
     <p><strong>Total paid:</strong> ${money(order.total)}<br>
        <strong>Method:</strong> ${escapeHtml(order.method)}<br>
-       ${order.method === 'Delivery' ? `<strong>Delivery Address:</strong> ${escapeHtml([order.address, order.city, order.state, order.zip].filter(Boolean).join(', '))}<br>` : ''}
+       ${order.method === 'Delivery' ? `<strong>Delivery Address:</strong> ${escapeHtml(deliveryAddress(order))}<br>` : ''}
        <strong>Requested Date/Time:</strong> ${order.schedule ? escapeHtml(order.schedule) : 'N/A — not specified'}<br>
        <strong>Special Instructions:</strong> ${order.notes ? escapeHtml(order.notes) : 'N/A — not provided'}</p>
   </div>

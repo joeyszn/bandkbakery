@@ -102,6 +102,13 @@ document.addEventListener('DOMContentLoaded', () => {
   $('payment-id').textContent = transactionId;
   $('order-total').textContent = money(order.total || order.totalPaid || order.amount);
   $('order-status').textContent = 'Payment completed';
+  // Set by the basket page when the order couldn't be sent to the bakery after payment.
+  if (order.saveStatus === 'failed') {
+    $('order-status').textContent = 'Payment completed — not yet received by the bakery';
+    $('success-lead').textContent = 'Your payment went through, but we could not send your order to the bakery automatically. Please call or text (408) 857-1968 with your order number so we can start baking.';
+  } else if (order.saveStatus === 'unverified') {
+    $('success-lead').textContent = 'We received your order. The bakery will confirm your payment shortly.';
+  }
 
   const list = $('order-items');
   (order.items || []).forEach(item => {

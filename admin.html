@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="css/bk.css" />
 <link rel="icon" type="image/x-icon" href="favicon.ico">
 <!-- Supabase client -->
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.108.2/dist/umd/supabase.js"></script>
 <script>
   const _supabase = supabase.createClient(
     'https://iqwhjqpwhmwipgtfrzoe.supabase.co',
@@ -378,8 +378,14 @@ const rows = filtered.map((o, idx) => {
     const emailLink = emailRaw ? `<a href="mailto:${escapeHtml(emailRaw)}?body=${encodeURIComponent('Hello ' + firstName)}">${escapeHtml(emailRaw)}</a>` : '—';
     const phone = escapeHtml(o.phone||o.customerPhone||'—');
     const method = escapeHtml(o.method||'Pickup');
-    const address = [o.address, o.city, o.state, o.zip].filter(Boolean).map(escapeHtml).join(', ');
-    const place = address || escapeHtml(o.pickupLocation||'') || '—';
+    // Delivery `address` already holds "street, city, state zip"; add only the parts it lacks.
+    // Pickup orders show the pickup location (older ones carried stray city/state/ZIP values).
+    const isDelivery = (o.method||'').toLowerCase() === 'delivery';
+    const street = String(o.address||'');
+    const address = isDelivery
+      ? escapeHtml([street, ...[o.city, o.state, o.zip].filter(p => p && !street.includes(String(p)))].filter(Boolean).join(', '))
+      : '';
+    const place = address || escapeHtml(o.pickupLocation || o.address || '') || '—';
     const schedule = escapeHtml(o.schedule||'—');
     const notes = escapeHtml(o.notes||'');
     const { subtotal, deliveryFee, total } = getOrderTotals(o);

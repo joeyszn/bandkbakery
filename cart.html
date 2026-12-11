@@ -72,7 +72,7 @@
             <div class="form-grid-3">
               <div class="field"><label for="cust-city">City <span class="req">*</span></label><input id="cust-city" class="input order-input" autocomplete="address-level2"></div>
               <div class="field"><label for="cust-state">State <span class="req">*</span></label><input id="cust-state" class="input order-input" autocomplete="address-level1" placeholder="CA"></div>
-              <div class="field"><label for="cust-zip">ZIP Code</label><input id="cust-zip" class="input order-input" autocomplete="postal-code" inputmode="numeric"></div>
+              <div class="field"><label for="cust-zip">ZIP Code <span class="req">*</span></label><input id="cust-zip" class="input order-input" autocomplete="postal-code" inputmode="numeric"></div>
             </div>
           </section>
 
@@ -275,6 +275,8 @@
           }
         } catch(e){ console.error('Failed to load cart from API:', e); }
       }
+      // js/auth.js calls this after a sign-in.
+      window.BK_loadCartFromApi = loadCartFromApi;
       function saveLastOrder(order){ localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order)); }
       function getSubmittedOrderCount(){
         try {
@@ -299,10 +301,10 @@
         }
 
         // Send to the server, which re-prices the order, confirms the payment with PayPal,
-        // saves it and emails the confirmation.
-          try {
+        // saves it and emails the confirmation. Returns 'saved', 'unverified' or 'failed'.
+          const post = () => {
             const token = typeof window.BK_getAuthToken === 'function' ? window.BK_getAuthToken() : null;
-            const resp = await fetch('/api/orders', {
+            return fetch('/api/orders', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
@@ -310,22 +312,24 @@
               },
               body: JSON.stringify(orderRecord)
             });
+          };
+          try {
+            let resp = await post();
+            // The sign-in may have expired while the PayPal window was open: refresh it and retry once.
+            if (resp.status === 401 && typeof window.BK_refreshSession === 'function' && (await window.BK_refreshSession()) === 'ok') {
+              resp = await post();
+            }
 
             if (!resp.ok) {
               console.error('Order save failed:', resp.status);
-              showMiniToast('⚠️ Order saved locally. Contact the bakery to confirm.');
-              return false;
+              return 'failed';
             }
 
             const result = await resp.json().catch(() => ({}));
-            if (result && result.verified === false) {
-              showMiniToast('⚠️ We received your order. The bakery will confirm your payment shortly.');
-            }
-            return true;
+            return result && result.verified === false ? 'unverified' : 'saved';
           } catch (e) {
             console.error('Order save failed:', e);
-            showMiniToast('⚠️ Connection issue. Order saved locally. Please contact the bakery to confirm.');
-            return false;
+            return 'failed';
           }
         }
        
@@ -364,28 +368,6 @@
       function getAuthUser(){ try { return JSON.parse(localStorage.getItem(AUTH_USER_KEY) || 'null'); } catch(e){ return null; } }
       function setAuthUser(user){ localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user)); }
       function clearAuth(){ localStorage.removeItem(AUTH_TOKEN_KEY); localStorage.removeItem(AUTH_USER_KEY); }
-
-      async function apiAuth(action, body = {}){
-        const resp = await fetch('/api/auth', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action, ...body })
-        });
-        const json = await resp.json();
-        if(!resp.ok) throw new Error(json.error || 'Auth request failed');
-        return json;
-      }
-
-      async function apiGetMe(){
-        const token = getAuthToken();
-        if(!token) return null;
-        const resp = await fetch('/api/auth/me', {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        if(!resp.ok) return null;
-        const json = await resp.json();
-        return json.user || null;
-      }
 
       function updateAuthUI(){
         if(typeof window.BK_updateAllAuthUI === 'function') return window.BK_updateAllAuthUI();
@@ -442,15 +424,9 @@
         const name = document.getElementById('auth-name').value.trim();
         if(!email || !password){ showAuthError('signup', 'Email and password are required'); return; }
         try {
-          const result = await apiAuth('signup', { email, password, name });
-          if(result.session?.access_token){
-            localStorage.setItem(AUTH_TOKEN_KEY, result.session.access_token);
-            setAuthUser(result.user);
-            updateAuthUI();
-            closeAuthModal();
-            await loadCartFromApi();
-            showMiniToast('Account created! Welcome to B&KERY.');
-          }
+          // js/auth.js stores the session (including the refresh token) and reloads the saved cart.
+          const ok = await window.BK_signUp(name, email, password);
+          if(!ok) showAuthError('signup', 'Account created. Please check your email to confirm it, then sign in.');
         } catch(e){
           showAuthError('signup', e.message || 'Sign up failed');
         }
@@ -462,31 +438,17 @@
         const password = document.getElementById('auth-password').value;
         if(!email || !password){ showAuthError('signin', 'Email and password are required'); return; }
         try {
-          const result = await apiAuth('login', { email, password });
-          if(result.session?.access_token){
-            localStorage.setItem(AUTH_TOKEN_KEY, result.session.access_token);
-            setAuthUser(result.user);
-            updateAuthUI();
-            closeAuthModal();
-            await loadCartFromApi();
-            showMiniToast(`Welcome back, ${result.user?.name || result.user?.email || 'friend'}!`);
-          }
+          const ok = await window.BK_signIn(email, password);
+          if(!ok) showAuthError('signin', 'Sign in failed. Please try again.');
         } catch(e){
           showAuthError('signin', e.message || 'Login failed');
         }
       }
 
       async function signOut(){
-        const token = getAuthToken();
-        if(token){
-          try { await apiAuth('logout'); } catch(e){}
-        }
-        clearAuth();
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem('bk_pending_orders');
-        updateAuthUI();
+        // Ends the session on the server, clears the cart and drafts, and updates the header.
+        await window.BK_signOut();
         renderCart();
-        showMiniToast('You have been signed out.');
       }
 
       function openAuthModal(){
@@ -558,11 +520,17 @@
         } catch (e) {}
       }
 
-      function updateSummary(cart,deliveryFee=0){
+      // Always taken from the selected method, so re-rendering the cart can't drop the fee.
+      function currentDeliveryFee(){
+        const checked = document.querySelector('#customer-form input[name="method"]:checked');
+        return checked && checked.value === 'Delivery' ? DELIVERY_FEE : 0;
+      }
+
+      function updateSummary(cart){
         cart = cart || loadCart();
         const items = cart.reduce((s,i)=>s+(i.quantity||0),0);
         const subtotal = cart.reduce((s,i)=>s + (i.price||0)*(i.quantity||0),0);
-        const delivery = deliveryFee || 0;
+        const delivery = items > 0 ? currentDeliveryFee() : 0;
         const total = subtotal + delivery;
         summaryItems.textContent = items;
         summarySubtotal.textContent = formatMoney(subtotal);
@@ -673,9 +641,10 @@
                method,
                address: method === 'Delivery' ? document.getElementById('cust-address').value.trim() : '',
                pickupLocation: method === 'Pickup' ? document.getElementById('cust-pickup-location').value.trim() : '',
-               city: document.getElementById('cust-city').value.trim(),
-               state: document.getElementById('cust-state').value.trim(),
-               zip: document.getElementById('cust-zip').value.trim(),
+               // Only delivery orders have a city/state/ZIP; pickup orders used to carry stray values.
+               city: method === 'Delivery' ? document.getElementById('cust-city').value.trim() : '',
+               state: method === 'Delivery' ? document.getElementById('cust-state').value.trim() : '',
+               zip: method === 'Delivery' ? document.getElementById('cust-zip').value.trim() : '',
                notes: document.getElementById('cust-notes').value.trim(),
                bagelType: bagelType,
                macaronType: macaronType
@@ -1004,6 +973,26 @@ function savePendingOrder(checkout){
          } catch(e) { console.error('Failed to save pending order', e); }
        }
 
+      // Once paid, the saved draft for this checkout must not linger under "Pending" on the Orders page.
+      function clearPendingDrafts(email){
+        if(saveTimeout){ clearTimeout(saveTimeout); saveTimeout = null; }
+        try {
+          const existing = JSON.parse(localStorage.getItem('bk_pending_orders') || '[]');
+          const kept = existing.filter(o => o.customerEmail !== email);
+          if(kept.length === existing.length) return;
+          localStorage.setItem('bk_pending_orders', JSON.stringify(kept));
+          const token = getAuthToken();
+          if(token){
+            fetch('/api/pending-orders', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+              body: JSON.stringify({ orders: kept }),
+              keepalive: true
+            }).catch(() => {});
+          }
+        } catch(e){ console.error('Failed to clear saved draft', e); }
+      }
+
 function areRequiredFieldsValid(){
           const v = getCheckoutValues();
           if(!v.name) return false;
@@ -1044,7 +1033,7 @@ function setDeliveryVisibility(){
            const isDelivery = form.querySelector('input[name="method"]:checked').value === 'Delivery';
            document.getElementById('pickup-location-block').style.display = isDelivery ? 'none' : '';
            document.getElementById('delivery-address-block').style.display = isDelivery ? '' : 'none';
-           updateSummary(null, isDelivery ? 10 : 0);
+           updateSummary(null);
             setBagelTypeVisibility();
             setMacaronTypeVisibility();
           }
@@ -1221,7 +1210,8 @@ if(bc){
           // ── Validate before opening PayPal popup ──────────────────────────────
           onClick: async (data, actions) => {
             // Require authentication for payment
-            if(!window.BK_getAuthUser()){
+            // Also check the sign-in is still valid: an expired one would make the server reject the paid order.
+            if(!window.BK_getAuthUser() || !(await window.BK_ensureSession())){
               await showWarning('Sign In Required', 'Please sign in to your B&KERY account before completing your order.\n\nSigning in saves your order history and helps us process your order.');
               window.BK_openAuthModal();
               return actions.reject();
@@ -1295,7 +1285,10 @@ if(bc){
               const checkout = JSON.parse(localStorage.getItem('bk_checkout') || 'null') || {};
               const orderRecord = await buildOrderRecord(captureDetails, cart, checkout);
               saveLastOrder(orderRecord);
-              await saveOrderToOrders(orderRecord);
+              const saveStatus = await saveOrderToOrders(orderRecord);
+              // The success page tells the customer if the bakery didn't receive the order automatically.
+              saveLastOrder({ ...orderRecord, saveStatus });
+              clearPendingDrafts(checkout.email);
               saveCart([]);
               window.location.href = `success.html?orderId=${encodeURIComponent(orderRecord.orderId)}`;
             } catch(err) {
@@ -1491,21 +1484,38 @@ if(bc){
         }
       } catch (e) {}
 
+      // "Complete order" on the Orders page hands over the saved draft's details here.
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('bk_checkout') || 'null');
+        if (saved) {
+          sessionStorage.removeItem('bk_checkout');
+          const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+          set('cust-name', saved.name);
+          set('cust-phone', saved.phone);
+          set('cust-email', saved.email);
+          set('cust-notes', saved.notes);
+          if (saved.method === 'Delivery') {
+            const radio = form.querySelector('input[name="method"][value="Delivery"]');
+            if (radio) radio.checked = true;
+            // Drafts store the full "street, city, state zip"; the street field only wants the first part.
+            let street = saved.address || '';
+            const cut = saved.city ? street.indexOf(', ' + saved.city) : -1;
+            if (cut > 0) street = street.slice(0, cut);
+            set('cust-address', street);
+            set('cust-city', saved.city);
+            set('cust-state', saved.state);
+            set('cust-zip', saved.zip);
+          }
+          setDeliveryVisibility();
+          validateAndTogglePayPal();
+        }
+      } catch (e) {}
+
       loadPayPalSdk();
 
       // ─── Auth Init ─────────────────────────────────────────────────────────
+      // js/auth.js checks (and refreshes) the stored sign-in on load.
       updateAuthUI();
-      (async function refreshAuthSession(){
-        try {
-          const user = await apiGetMe();
-          if(user){
-            setAuthUser(user);
-            updateAuthUI();
-          }
-        } catch(e){
-          console.error('Auth session refresh failed:', e);
-        }
-      })();
 
       if(window.location.hash === '#auth' && !getAuthUser()){
         openAuthModal();

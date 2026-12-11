@@ -15,8 +15,17 @@ alter table orders enable row level security;
 drop policy if exists "Users see own orders" on orders;
 create policy "Users see own orders" on orders for select using (auth.uid() = user_id);
 
--- Speeds up the duplicate-payment check in /api/orders.
-create index if not exists idx_orders_paypal_transaction_id on orders (paypal_transaction_id);
+-- One order per PayPal payment. This also speeds up the duplicate-payment check in /api/orders,
+-- so the older plain index is no longer needed. Orders without a PayPal id are not affected.
+--
+-- If this step fails with "could not create unique index", some payment is already saved twice.
+-- List them with the query below, delete the extra copies by hand, then run this file again:
+--   select paypal_transaction_id, array_agg(order_id order by created_at) as orders
+--   from orders where paypal_transaction_id is not null
+--   group by paypal_transaction_id having count(*) > 1;
+create unique index if not exists orders_paypal_transaction_id_unique
+  on orders (paypal_transaction_id) where paypal_transaction_id is not null;
+drop index if exists idx_orders_paypal_transaction_id;
 
 -- Order stages the admin page can set. NOT VALID skips checking rows that already exist,
 -- so this can't fail on old data; every new insert/update must use one of the five values.

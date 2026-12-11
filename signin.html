@@ -138,7 +138,9 @@
   });
 
   // Already signed in? Go straight on.
-  document.addEventListener('DOMContentLoaded', () => {
+  // Wait for js/auth.js to check the stored sign-in, so an expired one doesn't bounce you off this page.
+  document.addEventListener('DOMContentLoaded', async () => {
+    if(window.BK_authReady) await window.BK_authReady;
     if(window.BK_getAuthUser && window.BK_getAuthUser()) location.replace(safeNext());
   });
 })();

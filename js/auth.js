@@ -8,11 +8,17 @@
 
   const AUTH_TOKEN_KEY = 'bk_auth_token';
   const AUTH_USER_KEY = 'bk_auth_user';
+  const AUTH_REFRESH_KEY = 'bk_auth_refresh';
 
   // ─── Token / User Helpers ───────────────────────────────────────
   window.BK_getAuthToken = function(){
     return localStorage.getItem(AUTH_TOKEN_KEY) || null;
   };
+
+  function storeSession(session){
+    localStorage.setItem(AUTH_TOKEN_KEY, session.access_token);
+    if(session.refresh_token) localStorage.setItem(AUTH_REFRESH_KEY, session.refresh_token);
+  }
 
   window.BK_getAuthUser = function(){
     try { return JSON.parse(localStorage.getItem(AUTH_USER_KEY) || 'null'); } catch(e){ return null; }
@@ -25,40 +31,92 @@
   window.BK_clearAuth = function(){
     localStorage.removeItem(AUTH_TOKEN_KEY);
     localStorage.removeItem(AUTH_USER_KEY);
+    localStorage.removeItem(AUTH_REFRESH_KEY);
   };
 
   // ─── API Calls ──────────────────────────────────────────────────
   window.BK_apiAuth = async function(action, body = {}){
+    const token = window.BK_getAuthToken();
     const resp = await fetch('/api/auth', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: {
+        'Content-Type': 'application/json',
+        // Logout needs to say which session to end.
+        ...(action === 'logout' && token ? { 'Authorization': `Bearer ${token}` } : {})
+      },
       body: JSON.stringify({ action, ...body })
     });
-    const json = await resp.json();
+    const json = await resp.json().catch(() => ({}));
     if(!resp.ok) throw new Error(json.error || 'Auth request failed');
     return json;
   };
 
+  // Swaps the stored refresh token for a fresh access token.
+  // Returns 'ok', 'invalid' (must sign in again) or 'error' (network/server problem; try later).
+  window.BK_refreshSession = async function(){
+    const refreshToken = localStorage.getItem(AUTH_REFRESH_KEY);
+    if(!refreshToken) return 'invalid';
+    try {
+      const resp = await fetch('/api/auth', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'refresh', refresh_token: refreshToken })
+      });
+      if(resp.status === 400 || resp.status === 401) return 'invalid';
+      if(!resp.ok) return 'error';
+      const json = await resp.json();
+      if(!json.session?.access_token) return 'invalid';
+      storeSession(json.session);
+      if(json.user) window.BK_setAuthUser(json.user);
+      return 'ok';
+    } catch(e){
+      return 'error';
+    }
+  };
+
+  async function fetchMe(token){
+    const resp = await fetch('/api/auth', { headers: { 'Authorization': `Bearer ${token}` } });
+    if(resp.status === 401) return 'expired';
+    if(!resp.ok) return null;
+    const json = await resp.json();
+    return json.user || null;
+  }
+
+  // Returns the signed-in user, refreshing an expired token if possible.
+  // Clears the stored sign-in when the session can no longer be used.
   window.BK_apiGetMe = async function(){
     const token = window.BK_getAuthToken();
     if(!token) return null;
     try {
-      const resp = await fetch('/api/auth/me', {
-        headers: { 'Authorization': `Bearer ${token}` }
-      });
-      if(!resp.ok) return null;
-      const json = await resp.json();
-      return json.user || null;
+      let me = await fetchMe(token);
+      if(me === 'expired'){
+        const refreshed = await window.BK_refreshSession();
+        if(refreshed === 'invalid'){ window.BK_clearAuth(); return null; }
+        if(refreshed !== 'ok') return null;
+        me = await fetchMe(window.BK_getAuthToken());
+        if(me === 'expired'){ window.BK_clearAuth(); return null; }
+      }
+      return me;
     } catch(e){
       return null;
     }
+  };
+
+  // True when the stored sign-in is still usable (refreshing it if needed).
+  // On a network error it gives the benefit of the doubt and lets the server decide.
+  window.BK_ensureSession = async function(){
+    if(!window.BK_getAuthToken()) return false;
+    const user = await window.BK_apiGetMe();
+    if(user){ window.BK_setAuthUser(user); return true; }
+    if(!window.BK_getAuthToken()){ window.BK_updateAllAuthUI(); return false; }
+    return true;
   };
 
   // ─── Sign In / Sign Up / Sign Out ───────────────────────────────
   window.BK_signIn = async function(email, password){
     const result = await window.BK_apiAuth('login', { email, password });
     if(result.session?.access_token){
-      localStorage.setItem(AUTH_TOKEN_KEY, result.session.access_token);
+      storeSession(result.session);
       window.BK_setAuthUser(result.user);
       window.BK_updateAllAuthUI();
       window.BK_closeAuthModal();
@@ -72,7 +130,7 @@
   window.BK_signUp = async function(name, email, password, newsletter){
     const result = await window.BK_apiAuth('signup', { email, password, name, newsletter: newsletter === true });
     if(result.session?.access_token){
-      localStorage.setItem(AUTH_TOKEN_KEY, result.session.access_token);
+      storeSession(result.session);
       window.BK_setAuthUser(result.user);
       window.BK_updateAllAuthUI();
       window.BK_closeAuthModal();
@@ -421,8 +479,12 @@
   };
 
   // ─── Init on page load ──────────────────────────────────────────
+  // Resolves once the stored sign-in has been checked with the server (pages can await it).
+  let markAuthReady;
+  window.BK_authReady = new Promise(resolve => { markAuthReady = resolve; });
+
   window.BK_initAuth = async function(){
-    // Refresh session from server
+    // Refresh session from server (clears a sign-in that has expired for good)
     try {
       const user = await window.BK_apiGetMe();
       if(user){
@@ -430,6 +492,8 @@
       }
     } catch(e){
       console.error('Auth session refresh failed:', e);
+    } finally {
+      markAuthReady();
     }
 
     // Update UI

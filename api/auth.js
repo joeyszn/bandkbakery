@@ -21,7 +21,25 @@ export default async function handler(req, res){
 
   try {
     if (req.method === 'POST') {
-      const { action, email, password, name, newsletter } = req.body || {};
+      const { action, email, password, name, newsletter, refresh_token } = req.body || {};
+
+      // Access tokens expire after about an hour; the browser trades its refresh token for a new pair.
+      if (action === 'refresh') {
+        if (!refresh_token || typeof refresh_token !== 'string') {
+          return res.status(400).json({ error: 'refresh_token is required' });
+        }
+        const supabase = getAuthClient();
+        if (!supabase) return notConfigured(res);
+        const { data, error } = await supabase.auth.refreshSession({ refresh_token });
+        if (error || !data?.session) {
+          return res.status(401).json({ error: 'Session expired. Please sign in again.' });
+        }
+        return res.status(200).json({
+          success: true,
+          user: publicUser(data.user),
+          session: publicSession(data.session)
+        });
+      }
 
       if (action === 'signup' || action === 'login') {
         if (!email || !password) {
@@ -67,7 +85,7 @@ export default async function handler(req, res){
         return res.status(200).json({ success: true });
       }
 
-      return res.status(400).json({ error: 'Invalid action. Use signup, login, or logout.' });
+      return res.status(400).json({ error: 'Invalid action. Use signup, login, refresh, or logout.' });
     }
 
     if (req.method === 'GET') {

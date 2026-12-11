@@ -696,10 +696,9 @@ async function init(){
         });
         document.getElementById('profile-logout-btn')?.addEventListener('click', async () => {
           closeProfileModal();
-          clearAuth();
-          localStorage.removeItem('bk_cart');
-          localStorage.removeItem('bk_pending_orders');
-          updateOrdersAuthUI();
+          // Ends the session on the server too, then clears the cart and drafts.
+          if(typeof window.BK_signOut === 'function') await window.BK_signOut();
+          else { clearAuth(); localStorage.removeItem('bk_cart'); localStorage.removeItem('bk_pending_orders'); }
           // Refresh orders list after logout
           const updated = await readAllOrders();
           applySearchAndFilter(updated);

@@ -27,6 +27,10 @@ create table if not exists orders (
   created_at timestamp with time zone default timezone('utc'::text, now()) not null
 );
 
+-- One order per PayPal payment (stops a retried request from saving the same payment twice).
+create unique index if not exists orders_paypal_transaction_id_unique
+  on orders (paypal_transaction_id) where paypal_transaction_id is not null;
+
 -- User carts table
 create table if not exists carts (
   id uuid default gen_random_uuid() primary key,

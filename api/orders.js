@@ -82,17 +82,20 @@ export default async function handler(req, res) {
       const method = String(body.method || '').toLowerCase() === 'delivery' ? 'Delivery' : 'Pickup';
 
       // Same PayPal payment submitted twice (e.g. a retry or a replay): return the existing order.
-      if (captureId) {
+      // Returns true when a response was sent.
+      const answerWithExisting = async () => {
         const { data: existing, error: findError } = await supabase
           .from('orders').select('*').eq('paypal_transaction_id', captureId).limit(1);
         if (findError) throw findError;
-        if (existing?.length) {
-          if (existing[0].user_id && existing[0].user_id !== user.id) {
-            return res.status(409).json({ error: 'This payment is already attached to another order.' });
-          }
-          return res.status(200).json({ success: true, data: toClient(existing[0]) });
+        if (!existing?.length) return false;
+        if (existing[0].user_id && existing[0].user_id !== user.id) {
+          res.status(409).json({ error: 'This payment is already attached to another order.' });
+        } else {
+          res.status(200).json({ success: true, data: toClient(existing[0]) });
         }
-      }
+        return true;
+      };
+      if (captureId && await answerWithExisting()) return;
 
       // Prices come from the server's catalog, never from the browser.
       const priced = priceOrder(body.items, method);
@@ -133,6 +136,9 @@ export default async function handler(req, res) {
       };
 
       const { data, error } = await supabase.from('orders').insert(row).select();
+      // 23505 = unique violation: a simultaneous request saved this payment first (see the unique
+      // index in supabase_security.sql). Answer with that order instead of failing.
+      if (error?.code === '23505' && captureId && await answerWithExisting()) return;
       if (error) throw error;
       const saved = Array.isArray(data) ? data[0] : data;
 
