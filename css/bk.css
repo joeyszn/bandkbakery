@@ -242,6 +242,8 @@ textarea.input{resize:vertical;min-height:56px}
 .auth-submit[disabled]{opacity:.6;cursor:wait}
 .auth-error{display:none;margin-top:10px;background:var(--error-bg);color:var(--error);border-radius:var(--r-12);padding:10px 14px;font-size:14px;line-height:22px;text-align:left}
 .auth-error.visible{display:block}
+.forgot-link{align-self:flex-end;font-size:14px;line-height:22px;font-weight:600;color:var(--brown);text-decoration:underline}
+.reset-page .auth-card{margin-inline:auto}
 .auth-footer{margin-top:14px;font-size:14px;line-height:22px;color:var(--lighter-black);text-align:center}
 .auth-footer a{color:var(--brown);font-weight:600;text-decoration:underline;cursor:pointer}
 .profile-name{font-weight:700;font-size:16px;line-height:24px}
