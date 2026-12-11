@@ -96,7 +96,13 @@
         </div>
         <div class="summary-divider"></div>
         <div class="summary-total"><span class="t-h4">Total</span><span class="price-l" id="summary-total">$0.00</span></div>
-        <div class="paypal-section stack" style="gap:12px">
+        <div class="signin-gate stack" id="signin-gate" hidden>
+          <p class="signin-gate-title t-h4">Sign in to continue</p>
+          <p class="summary-note">Please sign in to your B&amp;KERY account to pay. It lets us keep track of your order and send you updates.</p>
+          <button type="button" class="btn btn-primary signin-gate-btn" id="signin-gate-btn">Sign in to continue</button>
+          <p class="signin-gate-alt">New here? <a href="#" id="signin-gate-signup">Create an account</a></p>
+        </div>
+        <div class="paypal-section stack" id="paypal-section" style="gap:12px">
           <p class="summary-note">When your order details are complete, pay securely.</p>
           <div id="paypal-wrapper" class="paypal-wrapper paypal-disabled">
             <div id="paypal-button-container"></div>
@@ -1007,7 +1013,21 @@ function areRequiredFieldsValid(){
           return true;
         }
 
+// Payment needs a signed-in account, so signed-out visitors see a sign-in box instead of PayPal.
+function updateCheckoutGate(){
+         const signedIn = !!window.BK_getAuthUser?.();
+         const gate = document.getElementById('signin-gate');
+         const section = document.getElementById('paypal-section');
+         if(gate) gate.hidden = signedIn;
+         if(section) section.hidden = !signedIn;
+         if(signedIn && paypalSdkReady && !paypalRendered) renderPayPalButtons();
+         return signedIn;
+       }
+       // js/auth.js calls this whenever someone signs in or out.
+       window.BK_onAuthChange = () => validateAndTogglePayPal();
+
 function validateAndTogglePayPal(){
+         if(!updateCheckoutGate()) return;
          const valid = areRequiredFieldsValid();
          const wrapper = document.getElementById('paypal-wrapper');
          const overlay = document.getElementById('paypal-overlay');
@@ -1173,12 +1193,15 @@ if(bc){
       }
 
       // ─── PayPal SDK ───────────────────────────────────────────────────────────
+      // `var` so these exist (as undefined) even if the gate runs before this line does.
+      var paypalSdkReady = false;
+      var paypalRendered = false;
       function loadPayPalSdk(){
         const clientId = 'ATzef8sJ5N4X2yHuwSdZtzHwwhNCwaQPxZjowLGfNA-0dUp2W5h8--rQFloDLJxqxXa0kptB35fSCw3X';
         const script = document.createElement('script');
         script.src = `https://www.paypal.com/sdk/js?client-id=${clientId}&currency=USD&intent=capture&components=buttons`;
         script.async = true;
-        script.onload = () => renderPayPalButtons();
+        script.onload = () => { paypalSdkReady = true; updateCheckoutGate(); };
         script.onerror = () => {};
         document.head.appendChild(script);
       }
@@ -1195,8 +1218,12 @@ if(bc){
         return message.includes('associated with the merchant') || message.includes('different account');
       }
 
+      // The buttons are only drawn once the customer is signed in (see updateCheckoutGate),
+      // so they never render into a hidden box.
       function renderPayPalButtons(){
         if(!window.paypal) return setTimeout(renderPayPalButtons, 100);
+        if(paypalRendered) return;
+        paypalRendered = true;
 
         paypal.Buttons({
           style: {
@@ -1537,6 +1564,12 @@ if(bc){
 
        document.getElementById('auth-signin-btn')?.addEventListener('click', signIn);
        document.getElementById('auth-signup-btn')?.addEventListener('click', signUp);
+       document.getElementById('signin-gate-btn')?.addEventListener('click', () => openAuthModal());
+       document.getElementById('signin-gate-signup')?.addEventListener('click', (e) => {
+         e.preventDefault();
+         openAuthModal();
+         document.getElementById('auth-show-signup')?.click();
+       });
        document.getElementById('auth-show-signup')?.addEventListener('click', (e) => {
          e.preventDefault();
          hideAuthError('signin');
