@@ -1,1348 +1,267 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>The B&KERY | New York-Style Bakery in San Jose, CA | Babka, Challah & More</title>
-<!-- Core Meta Description Tag -->
-  <meta name="description" content="Handcrafted New York-style bakery in San Jose, CA specializing in Babka, Challah, Bialys, Mandelbrot, Crumb Cake, Bagels, and artisan baked goods. Baked to Be Shared.">
-<link rel="stylesheet" href="styles.css"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>The B&amp;KERY | New York-Style Bakery in San Jose, CA | Babka, Challah &amp; More</title>
+<meta name="description" content="Handcrafted New York-style bakery in San Jose, CA specializing in Babka, Challah, Bialys, Mandelbrot, Crumb Cake, Bagels, and artisan baked goods. Baked to Be Shared.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <script src="js/auth.js" defer></script>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Autour+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bk.css">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<script src="js/auth.js" defer></script>
+<script src="js/menu.js" defer></script>
 </head>
-<body class="alan-sans">
+<body data-page="home">
+<header id="site-header"></header>
+<script src="js/layout.js"></script>
 
-<!-- Progress Bar -->
-<div id="progress-bar" role="progressbar" aria-label="Page scroll progress"></div>
-
-<!-- ── Toast Notifications ─────────────────────────────────────── -->
-<div id="toasts" role="status" aria-live="polite">
-  <div id="toast-1" class="toast brown" role="alert">
-    <span>NOTICE: Every order is freshly prepared for you. Depending on availability and current orders, preparation may take anywhere from 3 to 4 hours.</span>
-    <button class="toast-close" aria-label="Dismiss notification" onclick="dismissToast('toast-1')">
-      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-  </div>
-  <div id="toast-2" class="toast yellow" role="alert">
-    <span>Currently serving customers within California only.</span>
-    <button class="toast-close" aria-label="Dismiss notification" onclick="dismissToast('toast-2')">
-      <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-    </button>
-  </div>
-</div>
-
-<!-- ── Header ──────────────────────────────────────────────────── -->
-<header id="header" aria-label="Site header">
-  <nav aria-label="Main navigation">
-    <div class="logo" aria-label="B&KERY Home">
-      <a href="/"><img src="Logo.png" width="140" alt="The B&KERY logo"></a>
-    </div>
-    <div class="nav-actions">
-      <button class="search-toggle" id="search-toggle" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.35-4.35"></path>
-        </svg>
-      </button>
-      <div class="search-container" id="search-container" aria-hidden="true">
-        <div class="search-input-wrapper">
-          <input
-            type="text"
-            id="search-input"
-            class="search-input"
-            placeholder="Search treats..."
-            autocomplete="off"
-            aria-label="Search bakery products"
-            aria-describedby="search-hint"
-            aria-autocomplete="list"
-            aria-controls="search-results"
-          />
-          <button class="search-clear" id="search-clear" aria-label="Clear search" type="button">×</button>
-        </div>
-        <div class="search-hint" id="search-hint">Type to find your favorite treats</div>
-        <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+<main id="main">
+  <!-- Hero -->
+  <div class="hero-wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <img class="hero-glow" src="assets/ui/hero-glow.svg" alt="" aria-hidden="true">
+      <p class="hero-pill"><img src="assets/ui/icon-heart.svg" alt="">You can taste the love!</p>
+      <h1 class="t-hero" id="hero-title">Enjoy freshly baked treats, made to bring families together!</h1>
+      <p class="t-lg">Warm breads, sweet treats, and homemade favorites baked with love, laughter, and just the right amount of butter.</p>
+      <div class="hero-ctas">
+        <a class="btn btn-primary" href="menu.html">Explore menu</a>
+        <a class="btn btn-secondary" href="process.html">How ordering works</a>
       </div>
-      <a href="#menu" class="btn btn-ghost">Menu</a>
-      <a href="#our-process" class="btn btn-ghost">Our Process</a>
-      <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-      <a href="cart.html" id="cart-link" class="btn btn-ghost" aria-label="View cart">Cart (<span id="cart-count" class="cart-count">0</span>)</a>
-      <a href="aboutus.html" class="btn btn-ghost">About Us</a>
-      <button class="btn btn-ghost" id="auth-toggle-btn">Sign In</button>
-    </div>
-    <div class="mobile-nav">
-        <button class="search-toggle mobile-search-toggle" id="search-toggle-mobile" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-        </button>
-        <button class="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu-panel">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-    </div>
-  </nav>
-    <div class="mobile-menu-panel" id="mobile-menu-panel" aria-hidden="true">
-    <button class="mobile-menu-close" aria-label="Close navigation">×</button>
-    <a href="#menu" class="btn btn-ghost">Menu</a>
-    <a href="#our-process" class="btn btn-ghost">Our Process</a>
-    <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-    <a href="cart.html" class="btn btn-ghost">Cart (<span class="cart-count">0</span>)</a>
-      <a href="aboutus.html" class="btn btn-ghost">About Us</a>
-      <button class="btn btn-ghost" id="auth-toggle-btn-mobile">Sign In</button>
-    </div>
-  <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
-</header>
+      <div class="hero-photo"><img src="assets/ui/hero-babka.png" alt="A braided chocolate babka loaf from The B&amp;KERY" width="1536" height="1024" fetchpriority="high"></div>
+    </section>
+  </div>
 
-<!-- ── Hero ───────────────────────────────────────────────────── -->
-<section id="hero" aria-label="Hero">
-  <div class="hero-text">
-    <div class="hero-badge">You can taste the love!💛</div>
-    <h1 class="hero-headline">Enjoy freshly baked treats,<br>made to bring families together!</h1>
-    <p class="hero-sub">Warm breads, sweet treats, and homemade favorites baked with love, laughter, and just the right amount of butter.</p>
-    <div class="hero-ctas">
-      <a href="#menu" class="btn btn-brown">Explore menu</a>
-      <!-- <a href="#footer-hero" class="btn btn-outline">Place order</a> -->
+  <!-- Ticker -->
+  <div class="ticker" aria-label="Our bakes">
+    <div class="ticker-inner">
+      <p>Babka</p><img src="assets/ui/dot.svg" alt=""><p>Challah</p><img src="assets/ui/dot.svg" alt=""><p>Bagels</p><img src="assets/ui/dot.svg" alt=""><p>Bialys</p><img src="assets/ui/dot.svg" alt=""><p>Rugelach</p><img src="assets/ui/dot.svg" alt=""><p>Macarons</p><img src="assets/ui/dot.svg" alt=""><p>Coffee cake</p>
     </div>
   </div>
 
-  <!-- <div class="hero-images" aria-label="Bakery photos">
-    <div class="hero-img-wrap" style="width:170px;height:278px">
-      <img src="images/Rugelach.jpg" alt="Bakery item" loading="eager"/>
+  <!-- Fan favourites -->
+  <section class="container section" aria-labelledby="fav-title">
+    <div class="section-head">
+      <div class="stack" style="gap:12px">
+        <p class="eyebrow">Fan favorites</p>
+        <h2 class="t-h2" id="fav-title">Treats loved by neighbors</h2>
+      </div>
+      <a class="btn btn-secondary btn-s" href="menu.html">View full menu</a>
     </div>
-    <div class="hero-img-wrap" style="width:200px;height:327px">
-      <img src="images/Bagels (2).jpg" alt="Bakery item" loading="eager"/>
+    <div class="fav-grid">
+      <article class="fav-card" data-product-id="babka" data-name="Babka" data-price="22">
+        <div class="fav-photo"><img src="images/Babka.jpg" alt="Babka loaf" width="352" height="248" loading="lazy"><span class="fav-tag eyebrow">Bread</span></div>
+        <div class="fav-body">
+          <h3 class="t-h4 menu-name">Babka</h3>
+          <p class="t-sm-m muted">$22.00 a loaf</p>
+          <p class="t-sm">As yummy as it looks, that's how great it tastes. I got this recipe and improvised on it. The filling is a combination of cocoa and chocolate chips, chopped just before the chips get really chipped and where you may not see them.</p>
+          <div class="fav-foot"><p class="price-m">$22.00</p><button type="button" class="btn btn-primary btn-s add-to-cart" aria-label="Add Babka to cart">Add to cart</button></div>
+        </div>
+      </article>
+      <article class="fav-card" data-product-id="challah" data-name="Challah" data-price="22">
+        <div class="fav-photo"><img src="images/Challah.jpg" alt="Braided challah loaf" width="352" height="248" loading="lazy"><span class="fav-tag eyebrow">Bread</span></div>
+        <div class="fav-body">
+          <h3 class="t-h4 menu-name">Challah</h3>
+          <p class="t-sm-m muted">$22.00 a loaf</p>
+          <p class="t-sm">Whole loaf of Challah (or sometimes called twisted egg loaf). This Challah was made from an old family recipe gotten from my friend's grandmother-in-law, who owned a Jewish restaurant.</p>
+          <div class="fav-foot"><p class="price-m">$22.00</p><button type="button" class="btn btn-primary btn-s add-to-cart" aria-label="Add Challah to cart">Add to cart</button></div>
+        </div>
+      </article>
+      <article class="fav-card" data-product-id="bagels" data-name="Bagels" data-price="26">
+        <div class="fav-photo"><img src="images/Bagels%20(2).jpg" alt="Fresh New York-style bagels" width="352" height="248" loading="lazy"><span class="fav-tag eyebrow">Bread</span></div>
+        <div class="fav-body">
+          <h3 class="t-h4 menu-name">Bagels</h3>
+          <p class="t-sm-m muted">Baker's dozen (13)</p>
+          <p class="t-sm">Fresh large bagels (kind of crispy bottom half) made by a born and bred New York Mom – Crispy bottoms, but soft and "textury" inside. You can actually taste the love.</p>
+          <div class="fav-foot"><p class="price-m">$26.00</p><a class="btn btn-primary btn-s" href="menu.html#bagels" aria-label="Choose a bagel type on the menu">Choose type</a></div>
+        </div>
+      </article>
     </div>
-    <div class="hero-img-wrap" style="width:236px;height:385px">
-      <img src="images/Babka.jpg" alt="Featured bakery item" loading="eager"/>
-    </div>
-    <div class="hero-img-wrap" style="width:200px;height:327px">
-      <img src="images/Challah.jpg" alt="Bakery item" loading="eager"/>
-    </div>
-    <div class="hero-img-wrap" style="width:170px;height:278px">
-      <img src="images/Macarons (2).png" alt="Bakery item" loading="eager"/>
-    </div>
-  </div> -->
-</section>
+  </section>
 
-<!-- ── Menu Section ────────────────────────────────────────────── -->
-<section id="menu" aria-label="Our Menu">
-  <h2 class="section-title">Our Menu</h2>
-  <div class="menu-items">
-
-    <!-- 1. BABKA -->
-    <article class="menu-item" aria-label="Babka" data-product-id="babka">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">1</div>
-          <div class="menu-titles">
-            <div class="menu-name">Babka</div>
-            <div class="menu-price">Price: $22.00 a loaf</div>
-          </div>
-        </div>
-        <p class="menu-desc">As yummy as it looks, that's how great it tastes. I got this recipe and improvised on it. The filling is a combination of cocoa and chocolate chips, chopped just before the chips get really chipped and where you may not see them. You can definitely see mine. Now take a look at the slices. they are light and airy and you can smell the yeast as it blends into the chocolate. It isn't your ordinary decadent gooey babka – it's perfect!</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
+  <!-- Our process -->
+  <div class="wave wave-top" aria-hidden="true"><img src="assets/ui/wave-top.svg" alt=""></div>
+  <section class="process-band" aria-labelledby="process-title">
+    <div class="container">
+      <div class="process-intro">
+        <p class="eyebrow">How ordering works</p>
+        <h2 class="t-h2" id="process-title">Our Process</h2>
+        <p class="t-lg">Welcome! Because I am a one-person micro-bakery, all items are baked-to-order on a first-come, first-served basis. To ensure the highest quality, I handcraft one order at a time. Because of this, I do not take advance calendar bookings or specific-date requests. Instead, ordering works on a rolling waitlist:</p>
       </div>
-      <div class="menu-images">
-        <div class="two-img">
-          <div class="img-col">
-            <p class="img-caption">This is a Babka loaf before slicing.</p>
-            <div class="img-card">
-              <img src="images/Babka.jpg" alt="Babka loaf before slicing" loading="eager"/>
-              <div class="price-badge" aria-label="Price $22.00">$22.00</div>
-            </div>
-          </div>
-          <div class="img-col">
-            <div class="img-card"><img src="images/Sliced Babka.jpg" alt="Babka loaf after slicing" loading="eager"/></div>
-            <p class="img-caption">This is a Babka loaf after slicing.</p>
-          </div>
-        </div>
+      <div class="steps">
+        <div class="step-card"><span class="step-num">1</span><h3 class="t-h4">Place Your Order</h3><p class="t-sm">Select from my 12 menu items and submit your request.</p></div>
+        <div class="step-card"><span class="step-num">2</span><h3 class="t-h4">Pre-Payment</h3><p class="t-sm">All orders must be paid in full to secure your spot on the baking schedule.</p></div>
+        <div class="step-card"><span class="step-num">3</span><h3 class="t-h4">Fulfillment</h3><p class="t-sm">Once your order is next in line, I will bake it and contact you to arrange a pickup between 11:00 AM and 4:00 PM.</p></div>
+        <div class="step-card"><span class="step-num">4</span><h3 class="t-h4">Local Delivery</h3><p class="t-sm">Deliveries within 0 to 6 miles of the bakery cost $10.00.</p></div>
       </div>
-    </article>
-
-    <!-- 2. CHALLAH -->
-    <article class="menu-item reverse" aria-label="Challah" data-product-id="challah">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">2</div>
-          <div class="menu-titles">
-            <div class="menu-name">Challah</div>
-            <div class="menu-price">Price: $22.00 a loaf</div>
-          </div>
-        </div>
-        <p class="menu-desc">Whole loaf of Challah (or sometimes called twisted egg loaf). This Challah was made from an old family recipe gotten from my friend's grandmother-in-law, who owned a Jewish restaurant. I buy the flour from Kansas – from their winter wheat. I tried to make this flour from King Arthur flour, but it never came out the same. It has a wonderful flavor, looks wonderful, browns wonderfully, and tastes fantastic. I am very proud of it. Above is a photo of some slices of the Challah (pronounced Hal-lah) – and then you have to "spit" the last syllable.</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images">
-        <div class="two-img">
-          <div class="img-col">
-            <p class="img-caption">This is a Challah loaf before slicing.</p>
-            <div class="img-card">
-              <img src="images/Challah.jpg" alt="Challah before slicing" loading="eager"/>
-              <div class="price-badge" aria-label="Price $22">$22</div>
-            </div>
-          </div>
-          <div class="img-col">
-            <div class="img-card"><img src="images/Sliced Challah.jpg" alt="Challah after slicing" loading="eager"/></div>
-            <p class="img-caption">This is a Challah loaf after slicing.</p>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 3. BAGELS -->
-    <article class="menu-item" aria-label="Bagels" data-product-id="bagels">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">3</div>
-          <div class="menu-titles">
-            <div class="menu-name">Bagels</div>
-            <div class="menu-price">Price: $26.00 for a Baker's dozen (13)</div>
-          </div>
-        </div>
-        <p class="menu-desc">Fresh large bagels (kind of crispy bottom half) made by a born and bred New York Mom – Crispy bottoms, but soft and "textury" inside. You can actually taste the love.<br><br>My bagels – I baked and baked and watched YouTube channels until I had created my own recipe. I wanted the bagels bigger than you can get in the bagel store with a crunchy bottom, that is different from your bagel store. I use more flour and ingredients so I can make the bagels bigger with a special softness inside. And yes, I am an old time native New Yorker and my bagels are dipped in boiling water before they are baked and this makes its consistency that of a perfect New York bagel.</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images single-img">
-        <div class="single-img-wrap">
-          <div class="img-card">
-            <img src="images/Bagels.jpg" alt="Fresh bagels" loading="eager" style="height:240px;object-fit:cover;width:100%"/>
-            <div class="price-badge" aria-label="Price $26">$26</div>
-          </div>
-          <p class="img-caption">Get a Baker's Dozen (13) for $26. Choose one bagel type for the full order, or order half and half: Half Multiseeded, Half Onion, Half Plain, or Half Salt and Half Plain. No other bagel varieties are available.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- 4. BIALYS -->
-    <article class="menu-item reverse" aria-label="Bialys" data-product-id="bialys">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">4</div>
-          <div class="menu-titles">
-            <div class="menu-name">Bialys</div>
-            <div class="menu-price">Price: $26.00 for a Baker's dozen (13)</div>
-          </div>
-        </div>
-        <p class="menu-desc">I  pronounce it "Bee-ah-lies". And yes! - They smell good with Roasted Shallots center. Fresh large bialys (kind of crispy bottom half) made by a born and bred New York Mom – Crispy bottoms, but soft and chewy inside. You can actually taste the love. My bialys (unlike my bagels) are not water boiled. They are baked perfectly from a basic Polish recipe.
-        <br><br>
-        I looked and tried many different recipes, and came up with one from a combination of YouTube videos and the King Arthur Flour site on the internet. I got it down people! I think you'll love them. Since I have a Cottage permit from the County of Santa Clara, my bagels cannot be made and fried with natural onions (they would be considered "perishable"). However, I have dehydrated shallots or sliced dehydrated onions, which work as well, and form a crispy oniony center on the bialy. I know you'll enjoy them as you spread them with cream cheese.</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images single-img">
-        <div class="single-img-wrap">
-          <div class="img-card">
-            <img src="images/Bialys.jpg" alt="Fresh bialys" loading="eager" style="height:240px;object-fit:cover;width:100%"/>
-            <div class="price-badge" aria-label="Price $26">$26</div>
-          </div>
-          <p class="img-caption">Get a Baker's Dozen (13) for $26. All bialys in a dozen must be the same type.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- 5. RUGELACH -->
-    <article class="menu-item" aria-label="Rugelach" data-product-id="rugelach">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">5</div>
-          <div class="menu-titles">
-            <div class="menu-name">Rugelach</div>
-            <div class="menu-price">Price: Rugelach in a box for $10.00 (A dozen)</div>
-          </div>
-        </div>
-        <p class="menu-desc">(I pronounce it as "Rug-a-luck").<br><br>Guilt-free Rugelach with no sugar added. Made with Raisins, Nuts and Cinnamon. My Rugelach is made with no sugar or alternative sugar which is blended so perfectly that you can taste its sweetness and absolutely no aftertaste. The dough is blended with natural cream cheese and refrigerated just enough, so it has a little crunch on the outside, and softness on the inside and they're yummy.</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images single-img">
-        <div class="single-img-wrap">
-          <div class="img-card">
-            <img src="images/Rugelach.jpg" alt="Rugelach cookies" loading="eager" style="height:240px;object-fit:cover;object-position:center bottom; width:100%"/>
-            <div class="price-badge" aria-label="Price $10">$10</div>
-          </div>
-          <p class="img-caption">Get a Dozen for $10.00. Choose chocolate or lemon ganache filling.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- 6. ALMOND THUMBPRINT COOKIES -->
-    <article class="menu-item reverse" aria-label="Almond Thumbprint Cookies" data-product-id="almond-thumbprint-cookies">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">6</div>
-          <div class="menu-titles">
-            <div class="menu-name">Almond Thumbprint Cookies</div>
-            <div class="menu-price">Price: $14.00 for a dozen</div>
-          </div>
-        </div>
-        <p class="menu-desc">I call them black-eyed Susans because of their chocolate center. These are so delicious. The Almond dough when it comes out of the oven and cools has a little salty-almond flavor (very unique). It is made with strictly almond flour which is non-gluten. The ingredients are Almond flour, pure grade A honey, and canola oil and a tiny bit of salt. The topping is a no-sugar-added chocolate chips and water. These 2 ingredients are warmed, blended and piped to make the delectable center. Perfect combination. The picture above was taken right from the oven and right after the centers were squeezed through the piping. I took the photo at that point so you can see the actual cookies. Enjoy!</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images single-img">
-        <div class="single-img-wrap">
-          <div class="img-card">
-            <img src="images/Almond Thumbprint Cookies.jpg" alt="Almond thumbprint cookies" loading="eager" style="height:240px;object-fit:cover;width:100%"/>
-            <div class="price-badge" aria-label="Price $14">$14</div>
-          </div>
-          <p class="img-caption">Get a Dozen for $14.00</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- 7. MANDELBROT -->
-    <article class="menu-item" aria-label="Mandelbrot" data-product-id="mandelbrot">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">7</div>
-          <div class="menu-titles">
-            <div class="menu-name">Mandelbrot</div>
-            <div class="menu-price">Price: Box of cookies for $10.00 (1 dozen)</div>
-          </div>
-        </div>
-        <p class="menu-desc">Similar to Biscotti – except maybe not as crunchy in the center. My daughter calls these cookies the perfect cookie snack – not too sweet, not salty, just crusty enough, guiltless - made with flour (of course) but egg whites, no sugar added, chocolate chips and just ½ cup of sugar used for about 20 2-4” bars of the Mandelbrot. These cookies are extremely tasty and satisfying. This recipe is a combination of ingredients from my mother (who was an artist and was 109-1/2 when she passed away - and I believe one of the Epicurious sites). Thank you mom!</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images single-img">
-        <div class="single-img-wrap">
-          <div class="img-card">
-            <img src="images/Mandelbrot.jpg" alt="Mandelbrot cookies" loading="eager" style="height:240px;object-fit:cover;width:100%"/>
-            <div class="price-badge" aria-label="Price $10">$10</div>
-          </div>
-          <p class="img-caption">Get a Dozen (12) for $10.00</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- 8. MACARONS -->
-    <article class="menu-item reverse" aria-label="Macarons" data-product-id="macarons">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">8</div>
-          <div class="menu-titles">
-            <div class="menu-name">Macarons</div>
-            <div class="menu-price">Price: $12.00 for 10 sandwich cookies</div>
-          </div>
-        </div>
-        <p class="menu-desc">Shredded Coconut, Whipped Egg Whites, No sugar added, lemon and/or chocolate ganache. Called “Coconut Guiltless Macarons” Your guiltless pleasure – I believe very low in calories. What is a Macaron - a small round cake or cookie with a meringue-like consistency, made with egg whites, sugar, and powdered almonds or coconut and consisting of two halves sandwiching a creamy filling. What is my“Ganache” - a whipped filling of chocolate or white chocolate and alternative sugar or no sugar added, used in desserts such as cakes and truffles.</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images">
-        <div class="two-img">
-          <div class="img-col">
-            <p class="img-caption">These are my lemon macarons after they were cooled and filled and sandwiched.</p>
-            <div class="img-card">
-              <img src="images/Macarons.jpg" alt="Lemon macarons" loading="eager"/>
-              <div class="price-badge" aria-label="Price $12">$12</div>
-            </div>
-          </div>
-          <div class="img-col">
-            <div class="img-card"><img src="images/Macarons 2.png" alt="Macarons display" loading="eager"/></div>
-            <p class="img-caption">Get 10 for $12.00</p>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 9. GREATER-CRUMB COFFEE CAKE -->
-    <article class="menu-item" aria-label="Coffee Cake" data-product-id="coffee-cake">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">9</div>
-          <div class="menu-titles">
-            <div class="menu-name">Greater-Crumb Coffee Cake</div>
-            <div class="menu-price">Price: $30.00</div>
-          </div>
-        </div>
-        <p class="menu-desc">THIS ONE IS MY SIGNATURE. I get so many compliments on this cake. It’s made with special combination flour (my secret), golden brown sugar blended with flour and butter until they are scrumptious lumps that you can bite into. This is my very own recipe, but I have to give initial credit to my friend Terry who worked in my law office where we were both legal secretaries (now they are called paralegals) and who introduced me to the “easiest” coffee crumb cake (and it was). And I made it much more complicated. But it was worth it. Can’t count your calories with this one!
-</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images">
-        <div class="two-img">
-          <div class="img-col">
-            <p class="img-caption">Below are photos of the actual crumb cake made about 1 week ago (August, 2025).</p>
-            <div class="img-card">
-              <img src="images/Greater-Crumbs Coffee Cake.jpg" alt="Coffee crumb cake" loading="eager"/>
-              <div class="price-badge" aria-label="Price $30">$30</div>
-            </div>
-          </div>
-          <div class="img-col">
-            <div class="img-card"><img src="images/Greater-Crumbs Coffee Cake 2.jpg" alt="Coffee crumb cake slice" loading="eager"/></div>
-            <p class="img-caption">Get this tasty cake for $30.00</p>
-          </div>
-        </div>
-      </div>
-    </article>
-
-    <!-- 10. HUNGARIAN SALT STICKS -->
-    <article class="menu-item reverse" aria-label="Hungarian Salt Sticks" data-product-id="salt-sticks">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">10</div>
-          <div class="menu-titles">
-            <div class="menu-name">Hungarian Salt Sticks</div>
-            <div class="menu-price">Price: $26.00 a dozen</div>
-          </div>
-        </div>
-        <p class="menu-desc">This Salt Sticks recipe was a work in progress, but I finally have what I feel are the same delicious salt sticks I made from scratch when I lived in New York. When I gave my daughter my first California version, she said, “Mom, it’s not the same—too bready; the crust is different.” I told her we’re not moving back to New York—maybe the water and air are different—but now I’ve got it: the perfect recipe in California, and it’s all yours to enjoy!<br><br>These salt sticks are perfect for breakfast dipped into whipped cream cheese, as an accompaniment for soup, or with any meal you desire.</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images single-img">
-        <div class="single-img-wrap">
-          <div class="img-card">
-            <img src="images/Hungarian Salt Sticks.jpg" alt="Freshly baked Hungarian salt sticks" loading="eager"/>
-            <div class="price-badge" aria-label="Price $26">$26</div>
-          </div>
-          <p class="img-caption">Freshly baked salt sticks, sold by the dozen.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- 11. BABKA BITES -->
-    <article class="menu-item" aria-label="Babka Bites" data-product-id="babka-bites">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">11</div>
-          <div class="menu-titles">
-            <div class="menu-name">Babka Bites</div>
-            <div class="menu-price">Price: $12.00 for 12 bites</div>
-          </div>
-        </div>
-        <p class="menu-desc">Made from the exact same recipe as my Babka loaf, shaped into delicious swirls. Enjoy a dozen Babka Bites for $12.00.</p>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images single-img">
-        <div class="single-img-wrap">
-          <div class="img-card">
-            <img src="images/Babka Bites.jpg" alt="Swirled chocolate Babka Bites" loading="eager"/>
-            <div class="price-badge" aria-label="Price $12">$12</div>
-          </div>
-          <p class="img-caption">A dozen Babka Bites for $12.00.</p>
-        </div>
-      </div>
-    </article>
-
-    <!-- 12. POTATO BAKER -->
-    <article class="menu-item reverse" aria-label="Baking Pouch" data-product-id="potato-baker">
-      <div class="menu-info">
-        <div class="menu-header">
-          <div class="menu-num" aria-hidden="true">12</div>
-          <div class="menu-titles">
-            <div class="menu-name">Baking Pouch</div>
-            <div class="menu-price">Price: $20.00</div>
-          </div>
-        </div>
-        <p class="menu-desc">Bake potatoes in your microwave (not the oven) and have them look and taste like they were made in the oven—no piercing needed. Wrap each potato in a napkin or paper towel and place it in the fabric baking envelope. Microwave for 6 to 12 minutes, depending on the size and number of potatoes. Carefully remove the potato; it will be very hot. Lightly squeeze it from the outside to check if it feels soft. If it does not, microwave it for a couple more minutes.<br><br>Use the pouch to warm or defrost frozen rye bread, bagels, cookies, cake, and tacos, too. Wrap the food in a paper towel or napkin and microwave it in the pouch for about 30 seconds. Rye bread can taste and smell as fresh as the day you bought it. Freeze bakery bargains, cookies, and cake for weeks or months, then warm them for 30–40 seconds when you’re ready to serve.<br><br>Have fun creating all kinds of uses for one pouch. <a href="https://www.youtube.com/watch?v=_kWv1ZLOJHQ" target="_blank" rel="noopener noreferrer">Watch the YouTube video to learn how to use it.</a></p>
-        <fieldset class="menu-option-field color-picker-field">
-          <legend>Choose a color</legend>
-          <div class="color-picker">
-            <label class="color-choice" title="Red"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Red" aria-label="Red" required><span class="color-swatch" style="--swatch-color:#dc2626"></span></label>
-            <label class="color-choice" title="Orange"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Orange" aria-label="Orange" required><span class="color-swatch" style="--swatch-color:#f97316"></span></label>
-            <label class="color-choice" title="Yellow"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Yellow" aria-label="Yellow" required><span class="color-swatch" style="--swatch-color:#facc15"></span></label>
-            <label class="color-choice" title="Green"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Green" aria-label="Green" required><span class="color-swatch" style="--swatch-color:#16a34a"></span></label>
-            <label class="color-choice" title="Light Blue"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Light Blue" aria-label="Light Blue" required><span class="color-swatch" style="--swatch-color:#7dd3fc"></span></label>
-            <label class="color-choice" title="Dark Blue"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Dark Blue" aria-label="Dark Blue" required><span class="color-swatch" style="--swatch-color:#1d4ed8"></span></label>
-            <label class="color-choice" title="Indigo"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Indigo" aria-label="Indigo" required><span class="color-swatch" style="--swatch-color:#4f46e5"></span></label>
-            <label class="color-choice" title="Violet"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Violet" aria-label="Violet" required><span class="color-swatch" style="--swatch-color:#8b5cf6"></span></label>
-            <label class="color-choice" title="Cyan"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Cyan" aria-label="Cyan" required><span class="color-swatch" style="--swatch-color:#06b6d4"></span></label>
-            <label class="color-choice" title="Magenta"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Magenta" aria-label="Magenta" required><span class="color-swatch" style="--swatch-color:#d946ef"></span></label>
-            <label class="color-choice" title="Black"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Black" aria-label="Black" required><span class="color-swatch" style="--swatch-color:#171717"></span></label>
-            <label class="color-choice" title="Brown"><input class="potato-baker-color" type="radio" name="potato-baker-color" value="Brown" aria-label="Brown" required><span class="color-swatch" style="--swatch-color:#8b5e3c"></span></label>
-          </div>
-          <p class="color-picker-selection" id="potato-baker-selected-color" aria-live="polite">Select a color</p>
-        </fieldset>
-        <button type="button" class="btn btn-brown add-to-cart" style="align-self:flex-start">Add to Cart</button>
-      </div>
-      <div class="menu-images">
-        <div class="two-img">
-          <div class="img-col">
-            <p class="img-caption">The fabric Baking Pouch.</p>
-            <div class="img-card">
-              <img src="images/Baking Pouch.png" alt="Floral fabric microwave baking pouch" loading="eager"/>
-              <div class="price-badge" aria-label="Price $20">$20</div>
-            </div>
-          </div>
-          <div class="img-col">
-            <div class="img-card">
-              <img src="images/Baking Pouch 2.png" alt="Bagel warmed on top of the Baking Pouch" loading="eager"/>
-            </div>
-            <p class="img-caption">A bagel warmed on top of the pouch.</p>
-          </div>
-        </div>
-      </div>
-    </article>
-
-  </div>
-</section>
-
-<section id="our-process" aria-label="Our Process">
-  <h2 class="section-title">Our Process</h2>
-  <div class="process-content">
-    <p>Welcome! Because I am a one-person micro-bakery, all items are baked-to-order on a first-come, first-served basis.
-    To ensure the highest quality, I handcraft one order at a time. Because of this, I do not take advance calendar bookings or specific-date requests. Instead, ordering works on a rolling waitlist:</p>
-    <div class="process-steps">
-      <div class="process-step">
-        <span class="step-num">1</span>
-        <div>
-          <strong>Place Your Order:</strong> Select from my 12 menu items and submit your request.
-        </div>
-      </div>
-      <div class="process-step">
-        <span class="step-num">2</span>
-        <div>
-          <strong>Pre-Payment:</strong> All orders must be paid in full to secure your spot on the baking schedule.
-        </div>
-      </div>
-      <div class="process-step">
-        <span class="step-num">3</span>
-        <div>
-          <strong>Fulfillment:</strong> Once your order is next in line, I will bake it and contact you to arrange a pickup between 11:00 AM and 4:00 PM.
-        </div>
-      </div>
-      <div class="process-step">
-        <span class="step-num">4</span>
-        <div>
-          <strong>Local Delivery:</strong> Deliveries within 0 to 6 miles of the bakery cost $10.00.
-        </div>
+      <p class="t-lg text-center">Thank you for your patience and for supporting our veteran-owned bakery business!</p>
+      <div class="process-foot">
+        <p class="ca-pill"><img src="assets/ui/icon-pin.svg" alt="">Currently serving customers within California only.</p>
+        <a class="btn btn-light" href="menu.html">Start your order</a>
       </div>
     </div>
-    <p>Thank you for your patience and for supporting our veteran-owned bakery business!</p>
-  </div>
-</section>
+  </section>
+  <div class="wave wave-bottom" aria-hidden="true"><img src="assets/ui/wave-bottom.svg" alt=""></div>
 
-<!-- ── About Us Section ───────────────────────────────────────── -->
-<!-- <section id="about-us" class="about-us" aria-label="About Bruce and Karen and the bakery">
-  <h2 class="section-title">Meet Bruce & Karen, the heart of The B&K Bakery</h2>
-  <div class="about-us-copy">
-    <p>Karen doesn’t mass-produce anything.
-
-      Every treat is handmade fresh to order because apparently she refuses to let machines have all the fun.
-
-      Bruce, on the other hand, has fully accepted his important role as the official taste tester, quality control manager, and chief morale officer. He takes his job very seriously, which mostly involves:
-      quality control, taste testing, and making sure nobody leaves hungry.
-      
-      Together, we've turned B&KERY into the kind of place where baked goods feel personal, conversations last a little longer, and “just one bite” becomes a very optimistic lie.
-      <br> <br>      
-
-    From buttery rugelach to rich babka and melt-in-your-mouth cookies, everything is made with care, experience, and the strong belief that nobody has ever been sad while holding a warm pastry.
-
-      Some orders take 30 minutes.
-      Some take a little longer.
-      Good things — especially baked things — deserve a little patience.
-
-      Also, fair warning:
-      Karen WILL encourage you to “keep some more for later.”
-      Bruce already knows you'll eat 'em all right at the spot.</p>
-  </div>
-  <div class="about-images" aria-label="About Bruce and Karen and bakery photos">
-    <img src="images/B&K1.jpg" alt="Bruce and Karen" loading="eager" />
-    <img src="images/B&K2.jpg" alt="Bruce and Karen" loading="eager" />
-    <img src="images/B&K3.jpg" alt="Bruce and Karen" loading="eager" />
-  </div>
-</section> -->
-<!-- ── Footer Hero ──────────────────────────────────────────────── -->
-<section id="footer-hero" aria-label="Contact and CTA">
-  <div class="fh-bg" aria-hidden="true"></div>
-  <div class="fh-overlay" aria-hidden="true"></div>
-
-  <!-- Left: Text + CTA -->
-  <div class="fh-left">
-    <div>
-      <h2 class="fh-headline">Thank you for being <span>part of our story!</span></h2>
-      <p class="fh-sub" style="margin-top:18px">Every order means the world to us. We can't wait to bake more joy for you.</p>
-    </div>
-    <a href="#menu" class="btn btn-yellow" style="align-self:flex-start">View menu</a>
-    <p class="fh-note">Currently serving customers within California only. Please allow 3-4 hours for preparation.</p>
-  </div>
-
-  <!-- Right: Contact Form -->
-  <div class="fh-right">
-    <div>
-      <h3 class="fh-form-title">Want to make an inquiry?</h3>
-      <p class="fh-form-sub" style="margin-top:8px">We're here for you! Send us a message and we'll get back to you as soon as possible.</p>
-    </div>
-    <div id="form-msg" class="form-msg" aria-live="polite"></div>
-    <div class="fh-form" id="contact-form">
-      <label class="visually-hidden" for="f-name">Name</label>
-      <input class="fh-input" id="f-name" name="name" type="text" placeholder="Name" autocomplete="name" required aria-required="true"/>
-      <label class="visually-hidden" for="f-email">Email address</label>
-      <input class="fh-input" id="f-email" name="email" type="email" placeholder="Email address" autocomplete="email" required aria-required="true"/>
-      <label class="visually-hidden" for="f-message">Your message</label>
-      <textarea class="fh-input" id="f-message" name="message" placeholder="Your message" rows="5" required aria-required="true"></textarea>
-      <div class="fh-form-actions">
-        <button class="btn btn-yellow" onclick="handleSubmit(event)" type="button" id="submit-btn">Send message</button>
-        <a href="mailto:bronxkaren1@gmail.com" class="fh-email-link" aria-label="Email bronxkaren1@gmail.com">
-          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
-          bronxkaren1@gmail.com
-        </a>
+  <!-- Story -->
+  <section class="container section" aria-labelledby="story-title">
+    <div class="story">
+      <div class="story-photo">
+        <img src="images/B%26K3.jpg" alt="Karen and Bruce Klein" width="520" height="560" loading="lazy">
+        <div class="story-sticker" aria-label="61 years married"><img src="assets/ui/sticker.svg" alt=""><span>61<br>years</span></div>
       </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── Footer ──────────────────────────────────────────────────── -->
-<footer id="footer" aria-label="Site footer">
-  <div class="footer-top">
-    <div class="footer-info">
-      <div class="footer-logo logo" aria-label="B&KERY">
-        <a href="/"><img src="Logo.png" width="140" alt="The B&KERY logo"></a>
-      </div>
-      <p class="footer-tagline">Homemade Bakery in Santa Clara</p>
-
-      <div class="footer-detail-block">
-        <p class="footer-label">Opening hours:</p>
-        <div class="footer-text">
-          <p>Tuesday - Sunday: 11:00 AM - 4:00 PM</p>
+      <div class="story-text">
+        <p class="eyebrow">Our story</p>
+        <h2 class="t-h2" id="story-title">Two Bronx kids, one California kitchen</h2>
+        <p class="t-lg">Karen and Bruce Klein grew up in the Bronx, met in 1963 and married in 1965. After moving to California in 1986, they began collecting recipes to bring the flavors of their favorite East Coast bakeries home.</p>
+        <p class="t-lg">Today Karen bakes every order by hand in their home kitchen, and Bruce, the bakery's veteran CFO, keeps everything running. Every order is made fresh, to be shared.</p>
+        <div class="stat-row">
+          <div class="stat"><p class="price-l">61</p><p class="t-sm-m">years married</p></div>
+          <div class="stat"><p class="price-l">12</p><p class="t-sm-m">handmade favorites</p></div>
+          <div class="stat"><p class="price-l">1</p><p class="t-sm-m">home kitchen</p></div>
         </div>
+        <a class="btn btn-secondary" href="aboutus.html">Read our full story</a>
       </div>
+    </div>
+  </section>
 
-      <div class="footer-detail-block">
-        <p class="footer-label">Phone:</p>
-        <p class="footer-text"><a href="tel:4088571968" style="color:inherit;text-decoration:none">(408) 857-1968</a></p>
+  <!-- Notary -->
+  <section class="container" style="padding-bottom:96px" aria-labelledby="notary-title">
+    <div class="notary-band">
+      <div class="notary-badge"><img src="assets/ui/icon-stamp.svg" alt=""></div>
+      <div class="notary-copy">
+        <p class="eyebrow">Also from Karen</p>
+        <h2 class="t-h2" id="notary-title">Need a signature notarized?</h2>
+        <p class="t-body">Karen Klein is a Notary Public for the State of California. The charge is $15.00 per signature and an extra $25.00 for local travels.</p>
       </div>
-
-      <div class="footer-detail-block">
-        <p class="footer-label">Location:</p>
-        <div class="footer-text">
-          <p>The B&K Bakery</p>
-          <p>Community Clubhouse</p>
-          <p>WOODBRIDGE MOBILE HOME PARK</p>
-          <p>3066 Oakbridge Drive, San Jose, CA 95121</p>
-        </div>
+      <div class="notary-price">
+        <div><p class="price-l">$15.00</p><p class="t-sm-m">per signature</p></div>
+        <div><p class="price-l">+ $25.00</p><p class="t-sm-m">extra for local travels</p></div>
+        <a class="btn btn-primary" href="tel:4088571968">Call (408) 857-1968</a>
       </div>
-
     </div>
+  </section>
 
-    <!-- Interactive Map -->
-    <div class="footer-map" aria-label="Map showing bakery location in San Jose, California">
-      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3173.5175968740527!2d-121.81802972519975!3d37.306565422107056!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x808e3281243bd9fd%3A0x6b04c7bf17222cc8!2s3066%20Oakbridge%20Dr%2C%20San%20Jose%2C%20CA%2095121%2C%20USA!5e0!3m2!1sen!2sng!4v1783189991058!5m2!1sen!2sng" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+  <!-- FAQ -->
+  <section class="container" style="padding-bottom:96px" aria-labelledby="faq-title">
+    <div class="faq-section">
+      <div class="faq-aside">
+        <p class="eyebrow">Good to know</p>
+        <h2 class="t-h2" id="faq-title">A few things you might wonder</h2>
+        <p class="t-body">Can't find your answer? Send us a message or give Karen a call.</p>
+        <a class="btn btn-secondary" href="#contact">Contact us</a>
+      </div>
+      <div class="faq-list">
+        <details class="faq" open>
+          <summary>Do I need to pre-order?<span class="faq-icon"><img class="i-plus" src="assets/ui/icon-plus.svg" alt=""><img class="i-minus" src="assets/ui/icon-minus.svg" alt=""></span></summary>
+          <p>Yes. Everything is baked to order, so please allow 2 days before pickup or delivery. Order from the menu and we will confirm your pickup time.</p>
+        </details>
+        <details class="faq">
+          <summary>Where do I pick up my order?<span class="faq-icon"><img class="i-plus" src="assets/ui/icon-plus.svg" alt=""><img class="i-minus" src="assets/ui/icon-minus.svg" alt=""></span></summary>
+          <p>Pickup is at our community clubhouse, 3066 Oakbridge Drive, San Jose, CA 95121, Tuesday to Sunday, 11:00 AM to 4:00 PM.</p>
+        </details>
+        <details class="faq">
+          <summary>Do you deliver?<span class="faq-icon"><img class="i-plus" src="assets/ui/icon-plus.svg" alt=""><img class="i-minus" src="assets/ui/icon-minus.svg" alt=""></span></summary>
+          <p>Yes, we offer local delivery for $10. We currently serve customers within California only.</p>
+        </details>
+        <details class="faq">
+          <summary>How do I pay?<span class="faq-icon"><img class="i-plus" src="assets/ui/icon-plus.svg" alt=""><img class="i-minus" src="assets/ui/icon-minus.svg" alt=""></span></summary>
+          <p>Payment is due in full when you order. Check out securely with PayPal and pay however works best for you.</p>
+        </details>
+      </div>
     </div>
-    </div>
+  </section>
 
-    <p style="max-width:980px;margin:18px auto 0;text-align:center;line-height:1.7;color:var(--brown);font-weight:500;font-size:14px;">The B&K Bakery, Bruce Klein as the Veteran CFO, and Karen Klein are registered and operate under Cottage Permit Class B issued by the County of Santa Clara under Permit # PT0505378.
-      <br><br>
-      Karen Klein is a Notary Public for the State of California. The charge is $15.00 per signature and an extra $25.00 for local travels.</p>
+  <!-- Thank you -->
+  <section class="container thanks" aria-labelledby="thanks-title">
+    <h2 class="t-h2" id="thanks-title">Thank you for being part of our story!</h2>
+    <p class="t-lg">Every order means the world to us. We can't wait to bake more joy for you.</p>
+    <a class="btn btn-primary" href="menu.html">View menu</a>
+    <p class="t-sm">Currently serving customers within California only. Please allow 2 days for preparation.</p>
+  </section>
 
-  <div class="footer-bottom">
-    <p class="footer-copy">©2026. The B&KERY | The B and K Bakery.</p>
-    <p class="footer-designer">Designed by <a href="https://www.linkedin.com/company/redanaagency/" target="_blank" rel="noopener">Redana</a></p>
-    <div class="footer-links">
-      <a href="privacypolicy">Privacy Policy</a>
-      <span>|</span>
-      <a href="termsandconditions">Terms &amp; Conditions</a>
+  <!-- Visit + inquiry -->
+  <section class="container contact-grid" id="contact" aria-label="Visit and contact">
+    <div class="visit-card">
+      <a class="visit-map" href="https://maps.google.com/?q=3066+Oakbridge+Dr,+San+Jose,+CA+95121" target="_blank" rel="noopener" aria-label="Open the bakery location in Google Maps">
+        <img src="assets/ui/map.png" alt="Map showing the bakery at 3066 Oakbridge Drive, San Jose" loading="lazy">
+      </a>
+      <div class="visit-body">
+        <h2 class="t-h3">Homemade Bakery in Santa Clara</h2>
+        <div class="info-row"><img src="assets/ui/icon-clock.svg" alt=""><div><p class="t-body">Opening hours: Tuesday - Sunday</p><p class="t-sm">11:00 AM - 4:00 PM</p></div></div>
+        <div class="info-row"><img src="assets/ui/icon-pin-brown.svg" alt=""><div><p class="t-body">The B&amp;K Bakery, Community Clubhouse</p><p class="t-sm">WOODBRIDGE MOBILE HOME PARK, 3066 Oakbridge Drive, San Jose, CA 95121</p></div></div>
+        <div class="info-row"><img src="assets/ui/icon-phone.svg" alt=""><div><p class="t-body"><a href="tel:4088571968">Phone: (408) 857-1968</a></p><p class="t-sm">Call or text for orders</p></div></div>
+      </div>
     </div>
-  </div>
-</footer>
- 
- <!-- ── Scripts ─────────────────────────────────────────────────── -->
+    <form class="inquiry-card" id="contact-form" novalidate>
+      <h2 class="t-h3">Want to make an inquiry?</h2>
+      <p class="t-body">We're here for you! Send us a message and we'll get back to you as soon as possible.</p>
+      <div class="field"><label for="f-name">Name</label><input class="input" id="f-name" name="name" type="text" placeholder="Your name" autocomplete="name" required></div>
+      <div class="field"><label for="f-email">Email address</label><input class="input" id="f-email" name="email" type="email" placeholder="you@example.com" autocomplete="email" required></div>
+      <div class="field"><label for="f-message">Your message</label><textarea class="input" id="f-message" name="message" placeholder="How can we help?" rows="3" required></textarea></div>
+      <div id="form-msg" class="form-msg" aria-live="polite"></div>
+      <button class="btn btn-primary" type="submit" id="submit-btn">Send message</button>
+      <a class="t-body mail" href="mailto:bronxkaren1@gmail.com">bronxkaren1@gmail.com</a>
+    </form>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+
 <script>
-// ── Toast persistence ──────────────────────────────────────────
-(function initToasts(){
-  const t1 = sessionStorage.getItem('toast-1-closed');
-  const t2 = sessionStorage.getItem('toast-2-closed');
-  if(t1) document.getElementById('toast-1').classList.add('hidden');
-  if(t2) document.getElementById('toast-2').classList.add('hidden');
-  updateHeader();
-})();
-
-function dismissToast(id){
-  const el = document.getElementById(id);
-  if(!el) return;
-  el.style.transition='opacity 250ms ease,transform 250ms ease';
-  el.style.opacity='0';
-  el.style.transform='translateY(-100%)';
-  setTimeout(()=>{
-    el.classList.add('hidden');
-    sessionStorage.setItem(id+'-closed','1');
-    updateHeader();
-  },260);
-}
-
-function updateHeader(){
-  const t1 = document.getElementById('toast-1');
-  const t2 = document.getElementById('toast-2');
-  const h = (t1.classList.contains('hidden')?0:48) + (t2.classList.contains('hidden')?0:48);
-  document.getElementById('header').style.top = h+'px';
-  // push hero down by toast height
-  document.getElementById('hero').style.paddingTop = (120 + h)+'px';
-}
-
-// ── Progress bar ───────────────────────────────────────────────
+// Contact form: posts to formsubmit.co, falls back to opening the visitor's mail app.
 (function(){
-  const bar = document.getElementById('progress-bar');
-  window.addEventListener('scroll',()=>{
-    const st = document.documentElement.scrollTop;
-    const dh = document.documentElement.scrollHeight - window.innerHeight;
-    bar.style.width = (dh>0?Math.min(100,(st/dh)*100):0)+'%';
-  },{passive:true});
-})();
-
-// ── Check for modal open parameter from external pages ─────────
-(function(){
-  const params = new URLSearchParams(window.location.search);
-  if(params.get('openOrder') === 'true'){
-    document.addEventListener('DOMContentLoaded',()=>{
-      const backdrop = document.getElementById('order-modal-backdrop');
-      if(backdrop){
-        backdrop.classList.add('open');
-        backdrop.setAttribute('aria-hidden','false');
-        document.body.classList.add('modal-open');
-        const modal = document.querySelector('.order-modal');
-        if(modal) modal.focus();
-      }
-    });
-  }
-})();
-
-// ── Contact Form ───────────────────────────────────────────────
-async function handleSubmit(e){
+  const form = document.getElementById('contact-form');
   const btn = document.getElementById('submit-btn');
   const msgEl = document.getElementById('form-msg');
-  const name = document.getElementById('f-name').value.trim();
-  const email = document.getElementById('f-email').value.trim();
-  const message = document.getElementById('f-message').value.trim();
+  const TO = 'bronxkaren1@gmail.com';
 
-  // Reset
-  ['f-name','f-email','f-message'].forEach(id=>document.getElementById(id).classList.remove('error-field'));
-  msgEl.className='form-msg';msgEl.textContent='';
-
-  // Validate
-  let valid = true;
-  if(!name){document.getElementById('f-name').classList.add('error-field');valid=false;}
-  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){document.getElementById('f-email').classList.add('error-field');valid=false;}
-  if(!message){document.getElementById('f-message').classList.add('error-field');valid=false;}
-  if(!valid){
-    msgEl.className='form-msg error';
-    msgEl.textContent='Please fill in all required fields correctly.';
-    return;
-  }
-
-  btn.textContent='Sending…';btn.disabled=true;
-
-  // Use mailto as fallback — opens default mail client
-  const subject = encodeURIComponent(`Bakery Inquiry from ${name}`);
-  const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
-  const mailtoUrl = `mailto:bronxkaren1@gmail.com?subject=${subject}&body=${body}`;
-
-  // Try EmailJS-style fetch; fall back to mailto
-  try{
-    // Using formsubmit.co (free, no account needed for mailto fallback)
-    const resp = await fetch(`https://formsubmit.co/ajax/bronxkaren1@gmail.com`,{
-      method:'POST',
-      headers:{'Content-Type':'application/json','Accept':'application/json'},
-      body:JSON.stringify({name,email,message,_subject:`Bakery Inquiry from ${name}`})
-    });
-    const data = await resp.json();
-    if(data.success==='true'||data.success===true||resp.ok){
-      msgEl.className='form-msg success';
-      msgEl.textContent='✓ Message sent! We\'ll get back to you within 24–48 hours.';
-      document.getElementById('f-name').value='';
-      document.getElementById('f-email').value='';
-      document.getElementById('f-message').value='';
-    } else {throw new Error('form error');}
-  } catch(err){
-    // Fallback: open mailto
-    window.location.href = mailtoUrl;
-    msgEl.className='form-msg success';
-    msgEl.textContent='✓ Your email client has been opened. Alternatively, email us at bronxkaren1@gmail.com';
-  }
-  btn.textContent='Send message';btn.disabled=false;
-}
-
-// Allow Enter to submit from inputs
-['f-name','f-email'].forEach(id=>{
-  document.getElementById(id).addEventListener('keydown',e=>{if(e.key==='Enter')handleSubmit(e);});
-});
-
-// ── Nav: smooth background on scroll ──────────────────────────
-window.addEventListener('scroll',()=>{
-  const nav = document.querySelector('nav');
-  nav.style.boxShadow = window.scrollY>200
-    ? '0 2px 20px rgba(82,47,28,.15)' : 'none';
-},{passive:true});
-
-// ── Hero image auto-scroll disabled so user scrolling remains stable ───────────
- (function initHeroCarousel(){
-   return;
- })();
- 
- // ── Mobile Menu ────────────────────────────────────────────────
- (function initMobileMenu(){
-  const toggle = document.querySelector('.mobile-menu-toggle');
-  const panel = document.getElementById('mobile-menu-panel');
-  const backdrop = document.getElementById('mobile-menu-backdrop');
-  const closeButton = document.querySelector('.mobile-menu-close');
-  if(!toggle || !panel || !backdrop || !closeButton) return;
-
-  const setOpen = open => {
-    panel.classList.toggle('open', open);
-    backdrop.classList.toggle('open', open);
-    toggle.setAttribute('aria-expanded', String(open));
-    panel.setAttribute('aria-hidden', String(!open));
-  };
-
-  const closeMenu = () => setOpen(false);
-  const toggleMenu = () => setOpen(!panel.classList.contains('open'));
-
-  toggle.addEventListener('click', toggleMenu);
-  closeButton.addEventListener('click', closeMenu);
-  backdrop.addEventListener('click', closeMenu);
-  panel.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
-})();
-
-(function initProductSearch(){
-  const searchToggles = Array.from(document.querySelectorAll('#search-toggle, #search-toggle-mobile'));
-  const searchContainer = document.getElementById('search-container');
-  const searchInput = document.getElementById('search-input');
-  const searchClear = document.getElementById('search-clear');
-  const searchResults = document.getElementById('search-results');
-  const searchHint = document.getElementById('search-hint');
-
-  if(searchToggles.length === 0 || !searchContainer || !searchInput || !searchResults) return;
-
-  // All bakery products from the menu
-  const bakeryProducts = [
-    { name: 'Babka', id: 'babka' },
-    { name: 'Challah', id: 'challah' },
-    { name: 'Bagels', id: 'bagels' },
-    { name: 'Bialys', id: 'bialys' },
-    { name: 'Rugelach', id: 'rugelach' },
-    { name: 'Almond Thumbprint Cookies', id: 'almond-cookies' },
-    { name: 'Mandelbrot', id: 'mandelbrot' },
-    { name: 'Macarons', id: 'macarons' },
-    { name: 'Greater-Crumb Coffee Cake', id: 'coffee-cake' }
-  ];
-
-  let selectedIndex = -1;
-  let currentResults = [];
-
-  const toggleSearch = () => {
-    const isOpen = searchContainer.getAttribute('aria-hidden') === 'false';
-    if(isOpen){
-      closeSearch();
-    } else {
-      openSearch();
-    }
-  };
-
-  const openSearch = () => {
-    positionSearchContainer();
-    searchContainer.setAttribute('aria-hidden', 'false');
-    searchToggles.forEach(toggle => toggle.setAttribute('aria-expanded', 'true'));
-    searchInput.focus();
-  };
-
-  const getVisibleSearchToggle = () => searchToggles.find(toggle => {
-    const style = getComputedStyle(toggle);
-    return style.display !== 'none' && style.visibility !== 'hidden' && toggle.getClientRects().length > 0;
-  }) || searchToggles[0];
-
-  const positionSearchContainer = () => {
-    const toggle = getVisibleSearchToggle();
-    if(!toggle) return;
-    const toggleRect = toggle.getBoundingClientRect();
-    const width = Math.min(320, Math.max(260, window.innerWidth - 16));
-    const left = Math.max(8, toggleRect.right - width);
-    searchContainer.style.position = 'fixed';
-    searchContainer.style.top = `${toggleRect.bottom + 8}px`;
-    searchContainer.style.width = `${width}px`;
-    searchContainer.style.left = `${left}px`;
-    searchContainer.style.right = 'auto';
-  };
-
-  const closeSearch = () => {
-    searchContainer.setAttribute('aria-hidden', 'true');
-    searchToggles.forEach(toggle => toggle.setAttribute('aria-expanded', 'false'));
-    searchResults.innerHTML = '';
-    selectedIndex = -1;
-  };
-
-  const filterProducts = (query) => {
-    if(!query.trim()){
-      searchResults.innerHTML = '';
-      searchHint.style.display = 'block';
-      selectedIndex = -1;
-      return;
-    }
-
-    const lowerQuery = query.toLowerCase().trim();
-    currentResults = bakeryProducts.filter(product =>
-      product.name.toLowerCase().includes(lowerQuery)
-    );
-
-    selectedIndex = -1;
-    renderResults();
-  };
-
-  const renderResults = () => {
-    searchHint.style.display = 'none';
-    searchResults.innerHTML = '';
-
-    if(currentResults.length === 0){
-      const emptyMsg = document.createElement('div');
-      emptyMsg.className = 'search-empty';
-      emptyMsg.textContent = 'No matching treats found.';
-      searchResults.appendChild(emptyMsg);
-      return;
-    }
-
-    currentResults.forEach((product, index) => {
-      const item = document.createElement('button');
-      item.type = 'button';
-      item.className = 'search-result-item';
-      item.textContent = product.name;
-      item.setAttribute('data-index', index);
-      item.addEventListener('click', () => selectResult(index));
-      searchResults.appendChild(item);
-    });
-  };
-
-  const selectResult = (index) => {
-    if(index < 0 || index >= currentResults.length) return;
-    scrollToProduct(currentResults[index]);
-    closeSearch();
-    searchInput.value = '';
-  };
-
-  const scrollToProduct = (product) => {
-    const safeName = product.name.replace(/"/g, '\\"');
-    const section = document.querySelector(`article[aria-label="${safeName}"]`);
-    const target = section || Array.from(document.querySelectorAll('.menu-item')).find(item => {
-      const menuName = item.querySelector('.menu-name');
-      return menuName && menuName.textContent.trim() === product.name;
-    });
-
-    if(target){
-      const headerOffset = document.getElementById('header')?.offsetHeight || 0;
-      const targetTop = target.getBoundingClientRect().top + window.scrollY - headerOffset - 16;
-      window.scrollTo({ top: targetTop, behavior: 'smooth' });
-      const originalBg = target.style.backgroundColor;
-      target.style.backgroundColor = 'rgba(249, 199, 95, .2)';
-      setTimeout(() => {
-        target.style.backgroundColor = originalBg;
-      }, 1500);
-    }
-  };
-
-  const updateSelection = (newIndex) => {
-    if(currentResults.length === 0) return;
-
-    // Constrain index
-    if(newIndex < 0) newIndex = currentResults.length - 1;
-    if(newIndex >= currentResults.length) newIndex = 0;
-
-    selectedIndex = newIndex;
-
-    // Remove previous selection
-    document.querySelectorAll('.search-result-item[data-selected]').forEach(item => {
-      item.removeAttribute('data-selected');
-    });
-
-    // Add selection to current
-    const selected = document.querySelector(
-      `.search-result-item[data-index="${selectedIndex}"]`
-    );
-    if(selected){
-      selected.setAttribute('data-selected', '');
-      selected.scrollIntoView({ block: 'nearest' });
-    }
-  };
-
-  searchToggles.forEach(toggle => toggle.addEventListener('click', toggleSearch));
-  window.addEventListener('resize', positionSearchContainer);
-
-  searchInput.addEventListener('input', (e) => {
-    filterProducts(e.target.value);
-  });
-
-  searchClear.addEventListener('click', (e) => {
+  form.addEventListener('submit', async (e) => {
     e.preventDefault();
-    searchInput.value = '';
-    searchResults.innerHTML = '';
-    searchHint.style.display = 'block';
-    selectedIndex = -1;
-    searchInput.focus();
-  });
+    const fields = { name: document.getElementById('f-name'), email: document.getElementById('f-email'), message: document.getElementById('f-message') };
+    const name = fields.name.value.trim();
+    const email = fields.email.value.trim();
+    const message = fields.message.value.trim();
+    Object.values(fields).forEach(el => el.removeAttribute('aria-invalid'));
+    msgEl.className = 'form-msg'; msgEl.textContent = '';
 
-  searchInput.addEventListener('keydown', (e) => {
-    if(e.key === 'Escape'){
-      closeSearch();
+    let valid = true;
+    if(!name){ fields.name.setAttribute('aria-invalid', 'true'); valid = false; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ fields.email.setAttribute('aria-invalid', 'true'); valid = false; }
+    if(!message){ fields.message.setAttribute('aria-invalid', 'true'); valid = false; }
+    if(!valid){
+      msgEl.className = 'form-msg error';
+      msgEl.textContent = 'Please fill in all required fields correctly.';
       return;
     }
 
-    if(e.key === 'ArrowDown'){
-      e.preventDefault();
-      updateSelection(selectedIndex + 1);
-      return;
-    }
-
-    if(e.key === 'ArrowUp'){
-      e.preventDefault();
-      updateSelection(selectedIndex - 1);
-      return;
-    }
-
-    if(e.key === 'Enter'){
-      e.preventDefault();
-      if(selectedIndex >= 0){
-        selectResult(selectedIndex);
-      }
-      return;
-    }
-  });
-
-  // Close search when clicking outside
-  document.addEventListener('click', (e) => {
-    if(!searchContainer.contains(e.target) && !searchToggles.some(toggle => toggle.contains(e.target))){
-      if(searchContainer.getAttribute('aria-hidden') === 'false'){
-        closeSearch();
-      }
-    }
-  });
-
-  // Close search on ESC key anywhere
-  document.addEventListener('keydown', (e) => {
-    if(e.key === 'Escape' && searchContainer.getAttribute('aria-hidden') === 'false'){
-      closeSearch();
-    }
-  });
-})();
-</script>
-<script>
-// Cart: simple localStorage-backed cart for Add to Cart buttons
-(function(){
-  const STORAGE_KEY = 'bk_cart';
-  const cartCountEls = Array.from(document.querySelectorAll('.cart-count'));
-  const bc = (typeof BroadcastChannel !== 'undefined') ? new BroadcastChannel('bk_cart_channel') : null;
-
-  function isDozenItem(id){
-    return id === 'bagels' || id === 'bialys' || id === 'salt-sticks';
-  }
-
-  function normalizeCartQuantities(cart){
-    return (cart || []).map(item => {
-      if(!item) return item;
-      if(item.id === 'bagels' || item.id === 'bialys'){
-        const qty = parseInt(item.quantity, 10) || 0;
-        if(qty > 1 && qty % 12 === 0){
-          item.quantity = Math.max(1, Math.round(qty / 12));
-        }
-      }
-      return item;
-    });
-  }
-
-  function loadCart(){
-    try{ return normalizeCartQuantities(JSON.parse(localStorage.getItem(STORAGE_KEY)||'[]')); }catch(e){ return []; }
-  }
-  function saveCart(cart){
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-    try{ if(bc) bc.postMessage({ type: 'cart_update', cart }); }catch(e){}
-  }
-  function getCount(cart){ return cart.reduce((s,i)=>s+(i.quantity||0),0); }
-  function updateCartBadge(anim=true){
-    const cart = loadCart();
-    const count = getCount(cart);
-    if(cartCountEls.length) {
-      cartCountEls.forEach((el,i)=>{
-        el.textContent = count;
-        if(anim && i===0){ // animate primary badge (first)
-          el.animate([
-            { transform: 'scale(1)' },
-            { transform: 'scale(1.4)' },
-            { transform: 'scale(1)' }
-          ], { duration: 300, easing: 'cubic-bezier(.2,.8,.2,1)' });
-        }
-      });
-    }
-  }
-
-  function getPlaceholderDataUrl(){
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300"><rect fill="%23f5e9db" width="100%" height="100%"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="%23b07a54" font-family="Arial, Helvetica, sans-serif" font-size="20">No image</text></svg>';
-    return 'data:image/svg+xml;utf8,' + svg;
-  }
-
-  function slugify(name){ return name.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }
-
-  function parsePriceFromNode(menuItem){
-    // Prefer .price-badge, else search for $ in menu-price
-    const badge = menuItem.querySelector('.price-badge');
-    if(badge && /\$/.test(badge.textContent)){
-      const m = badge.textContent.match(/\$(\d+(?:\.\d{1,2})?)/);
-      if(m) return parseFloat(m[1]);
-    }
-    const mp = menuItem.querySelector('.menu-price');
-    if(mp){ const m = mp.textContent.match(/\$(\d+(?:\.\d{1,2})?)/); if(m) return parseFloat(m[1]); }
-    console.warn('Warning: Unable to parse price for menu item. Defaulting to $0. Check .price-badge or .menu-price elements.');
-    return 0;
-  }
-
-  function showMiniToast(message){
-    const t = document.createElement('div');
-    t.className = 'mini-toast';
-    t.textContent = message;
-    Object.assign(t.style,{position:'fixed',right:'18px',top:'80px',background:'#fff6e0',color:'#5b3a28',padding:'10px 14px',borderRadius:'10px',boxShadow:'0 8px 24px rgba(82,47,28,.16)',zIndex:9999,fontWeight:700,letterSpacing:'0.01em'});
-    document.body.appendChild(t);
-    t.animate([{opacity:0,transform:'translateY(-12px)'},{opacity:1,transform:'translateY(0)'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'});
-    setTimeout(()=>{ t.animate([{opacity:1,transform:'translateY(0)'},{opacity:0,transform:'translateY(-12px)'}],{duration:240,easing:'cubic-bezier(.4,.0,.6,1)'}).onfinish=()=>t.remove(); },2200);
-  }
-
-  function getMenuItemId(menuItem){
-    // Prefer an explicit data-product-id attribute for stable ids across pages
-    const explicit = menuItem.getAttribute && menuItem.getAttribute('data-product-id');
-    if(explicit) return slugify(String(explicit));
-    const name = menuItem.querySelector('.menu-name')?.textContent.trim() || 'item';
-    return slugify(name);
-  }
-
-  function getMenuItemData(menuItem){
-    let name = menuItem.querySelector('.menu-name')?.textContent.trim() || 'Item';
-    const price = parsePriceFromNode(menuItem) || 0;
-    const rawImage = menuItem.querySelector('img')?.getAttribute('src') || '';
-    const image = rawImage || getPlaceholderDataUrl();
-    let id = getMenuItemId(menuItem);
-    if(id === 'potato-baker'){
-      const color = getSelectedPotatoBakerColor(menuItem);
-      if(!color){
-        menuItem.querySelector('.potato-baker-color')?.focus();
-        showMiniToast('Please choose a Baking Pouch color.');
-        return null;
-      }
-      id = `${id}-${slugify(color)}`;
-      name = `${name} (${color})`;
-    }
-    return { id, name, price, image };
-  }
-
-  function getCartQuantityById(id){
+    btn.textContent = 'Sending…'; btn.disabled = true;
     try{
-      const cart = loadCart();
-      const item = cart.find(i=>i.id===id);
-      return item ? (parseInt(item.quantity||0,10) || 0) : 0;
-    }catch(e){ return 0; }
-  }
-
-  function createQuantityBlock(menuItem){
-    const name = menuItem.querySelector('.menu-name')?.textContent.trim() || 'Item';
-    const id = getMenuItemId(menuItem);
-    const labelId = `quantity-label-${id}`;
-
-    const quantitySelector = document.createElement('div');
-    quantitySelector.className = 'quantity-selector';
-    quantitySelector.setAttribute('role', 'group');
-    quantitySelector.setAttribute('aria-labelledby', labelId);
-
-    const decrease = document.createElement('button');
-    decrease.type = 'button';
-    decrease.className = 'qty-btn qty-decrease';
-    const isDozen = isDozenItem(id);
-    decrease.setAttribute('aria-label', `Decrease ${isDozen ? 'dozens for' : 'quantity for'} ${name}`);
-    decrease.textContent = '-';
-
-    const value = document.createElement('span');
-    value.className = 'qty-value';
-    value.setAttribute('aria-live', 'polite');
-    value.setAttribute('aria-atomic', 'true');
-    // initialize to 1 by default; actual in-cart count shown separately
-    value.textContent = '1';
-
-    const increase = document.createElement('button');
-    increase.type = 'button';
-    increase.className = 'qty-btn qty-increase';
-    increase.setAttribute('aria-label', `Increase ${isDozen ? 'dozens for' : 'quantity for'} ${name}`);
-    increase.textContent = '+';
-
-    quantitySelector.append(decrease, value, increase);
-
-    const qtyBlock = document.createElement('div');
-    qtyBlock.className = 'quantity-block';
-
-    const labelEl = document.createElement('div');
-    labelEl.className = 'quantity-label';
-    labelEl.id = labelId;
-    labelEl.textContent = isDozen ? 'Quantity (dozens)' : 'Quantity';
-
-    qtyBlock.append(labelEl, quantitySelector);
-    return qtyBlock;
-  }
-
-  function getSelectedQuantity(menuItem){
-    const valueEl = menuItem.querySelector('.qty-value');
-    const quantity = parseInt(valueEl?.textContent || '1', 10);
-    return Number.isInteger(quantity) && quantity > 0 ? quantity : 1;
-  }
-
-  function updateSelectedQuantity(menuItem, quantity){
-    const valueEl = menuItem.querySelector('.qty-value');
-    if(valueEl){ valueEl.textContent = Math.max(1, quantity); }
-  }
-
-  function ensureMenuActions(menuItem){
-    const menuInfo = menuItem.querySelector('.menu-info');
-    let actions = menuInfo.querySelector('.menu-actions');
-    if(!actions){
-      actions = document.createElement('div');
-      actions.className = 'menu-actions';
-      menuInfo.append(actions);
+      const resp = await fetch(`https://formsubmit.co/ajax/${TO}`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify({ name, email, message, _subject: `Bakery Inquiry from ${name}` })
+      });
+      const data = await resp.json().catch(() => ({}));
+      if(!(resp.ok && (data.success === true || data.success === 'true'))) throw new Error('form error');
+      msgEl.className = 'form-msg success';
+      msgEl.textContent = "✓ Message sent! We'll get back to you within 24–48 hours.";
+      form.reset();
+    }catch(err){
+      const subject = encodeURIComponent(`Bakery Inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`);
+      window.location.href = `mailto:${TO}?subject=${subject}&body=${body}`;
+      msgEl.className = 'form-msg success';
+      msgEl.textContent = `✓ Your email app has been opened. You can also email us at ${TO}.`;
     }
-    const addBtn = menuInfo.querySelector('.add-to-cart');
-    if(addBtn && !actions.contains(addBtn)){
-      // Remove inline style and let CSS handle alignment
-      addBtn.removeAttribute('style');
-      addBtn.style.alignSelf = 'center';
-      const name = menuItem.querySelector('.menu-name')?.textContent.trim();
-      if(name){ addBtn.setAttribute('aria-label', `Add ${name} to cart`); }
-      actions.append(addBtn);
-    }
-    return actions;
-  }
-
-  function renderMenuItemControls(menuItem){
-    const actions = ensureMenuActions(menuItem);
-    if(!menuItem.querySelector('.quantity-block')){
-      const qtyBlock = createQuantityBlock(menuItem);
-      actions.insertBefore(qtyBlock, actions.firstChild);
-    }
-    // Ensure added-count reflects current cart quantity
-    const id = getMenuItemId(menuItem);
-    const existingQty = getCartQuantityById(getMenuItemCartId(menuItem));
-    let addedLabel = actions.querySelector('.added-count');
-    if(existingQty > 0){
-      if(!addedLabel){
-        addedLabel = document.createElement('div');
-        addedLabel.className = 'added-count';
-        actions.append(addedLabel);
-      }
-      addedLabel.textContent = `(${existingQty} already in cart)`;
-    } else if(addedLabel){
-      addedLabel.remove();
-    }
-  }
-
-  function renderAllMenuControls(){
-    document.querySelectorAll('.menu-item').forEach(renderMenuItemControls);
-  }
-
- function addToCartFromMenuItem(menuItem){
-     const quantity = getSelectedQuantity(menuItem);
-     const itemData = getMenuItemData(menuItem);
-     if(!itemData) return;
-     itemData.quantity = quantity;
-
-     const cart = loadCart();
-     const existing = cart.find(i=>i.id===itemData.id);
-
-     if(existing){
-       existing.quantity += itemData.quantity;
-     } else {
-       cart.push(itemData);
-     }
-
-     saveCart(cart);
-     updateCartBadge(true);
-     showMiniToast(formatAddedMessage(itemData));
-     updateSelectedQuantity(menuItem, 1);
-   }
-
-  function getMenuItemCartId(menuItem){
-     const id = getMenuItemId(menuItem);
-     if(id !== 'potato-baker') return id;
-     const color = getSelectedPotatoBakerColor(menuItem);
-     return color ? `${id}-${slugify(color)}` : id;
-  }
-
-  function getSelectedPotatoBakerColor(menuItem){
-     return menuItem.querySelector('.potato-baker-color:checked')?.value || '';
-  }
-
-  function formatAddedMessage(itemData){
-    if(isDozenItem(itemData.id)){
-      return `Added ${itemData.quantity} dozen${itemData.quantity === 1 ? '' : 's'} of ${itemData.name} to cart.`;
-    }
-    const name = itemData.quantity === 1 && itemData.name.endsWith('s') ? itemData.name.slice(0, -1) : itemData.name;
-    return `Added ${itemData.quantity} ${name} to cart.`;
-  }
-
-document.addEventListener('click', (e) => {
-     const button = e.target.closest('.qty-decrease, .qty-increase, .add-to-cart');
-     if(!button) return;
-     e.preventDefault();
-     const menuItem = button.closest('.menu-item');
-     if(!menuItem) return;
-
-      if(button.classList.contains('qty-decrease')){
-        const current = getSelectedQuantity(menuItem);
-        updateSelectedQuantity(menuItem, Math.max(1, current - 1));
-        return;
-      }
-
-     if(button.classList.contains('qty-increase')){
-       const current = getSelectedQuantity(menuItem);
-       updateSelectedQuantity(menuItem, current + 1);
-       return;
-     }
-
-     if(button.classList.contains('add-to-cart')){
-       addToCartFromMenuItem(menuItem);
-       return;
-     }
-   });
-
-  document.addEventListener('change', (e) => {
-    const colorChoice = e.target.closest('.potato-baker-color');
-    const menuItem = colorChoice?.closest('.menu-item');
-    if(menuItem){
-      const selectedColor = getSelectedPotatoBakerColor(menuItem);
-      const selectionLabel = menuItem.querySelector('#potato-baker-selected-color');
-      if(selectionLabel) selectionLabel.textContent = selectedColor ? `Selected: ${selectedColor}` : 'Select a color';
-      renderMenuItemControls(menuItem);
-    }
+    btn.textContent = 'Send message'; btn.disabled = false;
   });
 
-  // initial render
-  document.addEventListener('DOMContentLoaded', ()=> {
-    renderAllMenuControls();
-    updateCartBadge(false);
-  });
-
-  const getSubmittedOrderCount = () => {
-    try {
-      const orders = JSON.parse(localStorage.getItem('bk_orders') || '[]') || [];
-      return orders.filter(order => {
-        const status = `${order.status || ''} ${order.paymentStatus || ''}`.toLowerCase();
-        return !(status.includes('pending') || status.includes('draft') || status.includes('incomplete'));
-      }).length;
-    } catch (e) {
-      return 0;
-    }
-  };
-
-  const updateOrdersBadge = () => {
-    try {
-      document.querySelectorAll('.orders-count').forEach(el => el.textContent = getSubmittedOrderCount());
-    } catch (e) {}
-  };
-  updateOrdersBadge();
-  window.addEventListener('storage', (e) => { if(e.key === 'bk_orders' || e.key === 'bk_pending_orders') updateOrdersBadge(); });
-  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible') updateOrdersBadge(); });
-
-  // Sync menu UI when cart changes in other tabs/windows
-  window.addEventListener('storage', (e) => {
-    if(e.key === STORAGE_KEY){
-      renderAllMenuControls();
-      updateCartBadge(false);
-      updateOrdersBadge();
-    }
-  });
-
-  // When returning to page (back navigation) or focusing the tab, refresh UI
-  document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ renderAllMenuControls(); updateCartBadge(false); } });
-  window.addEventListener('focus', () => { renderAllMenuControls(); updateCartBadge(false); });
+  // Old links pointed at index.html#menu / #our-process; send them to the new pages.
+  if(location.hash === '#menu') location.replace('menu.html');
+  if(location.hash === '#our-process') location.replace('process.html');
 })();
 </script>
-
 </body>
 </html>

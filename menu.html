@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Our Menu | The B&amp;KERY | Babka, Challah, Bagels &amp; More in San Jose, CA</title>
+<meta name="description" content="Order handmade New York-style Babka, Challah, Bagels, Bialys, Rugelach, Mandelbrot, Macarons, coffee cake and more from The B&KERY in San Jose, CA. Baked to order.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Autour+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bk.css">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<script src="js/auth.js" defer></script>
+<script src="js/menu.js" defer></script>
+</head>
+<body data-page="menu">
+<header id="site-header"></header>
+<script src="js/layout.js"></script>
+
+<main id="main">
+  <div class="page-head">
+    <div class="menu-head">
+      <div class="menu-head-title">
+        <p class="eyebrow">Fresh from our oven</p>
+        <h1 class="t-hero">Our Menu</h1>
+      </div>
+      <div class="info-card">
+        <div class="info-row">
+          <img src="assets/ui/icon-clock-24.svg" alt="">
+          <div><p class="t-h5">Every order is freshly prepared for you</p><p class="t-sm">Please allow 2 days. Currently serving customers within California only.</p></div>
+        </div>
+        <div class="info-row">
+          <img src="assets/ui/icon-pin-24.svg" alt="">
+          <div><p class="t-h5">Pickup 11:00 AM - 4:00 PM</p><p class="t-sm">Local delivery 0 to 6 miles: $10.00</p></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="menu-toolbar">
+      <div class="chips" role="group" aria-label="Filter menu">
+        <button type="button" class="chip" data-filter="all" aria-pressed="true">All treats</button>
+        <button type="button" class="chip" data-filter="breads" aria-pressed="false">Breads</button>
+        <button type="button" class="chip" data-filter="cookies" aria-pressed="false">Cookies</button>
+        <button type="button" class="chip" data-filter="cakes" aria-pressed="false">Cakes and bites</button>
+        <button type="button" class="chip" data-filter="extras" aria-pressed="false">Extras</button>
+      </div>
+      <label class="search-pill">
+        <img src="assets/ui/icon-search.svg" alt="">
+        <span class="visually-hidden">Search the menu</span>
+        <input type="search" id="menu-search" placeholder="Type to find your favorite treats" autocomplete="off">
+      </label>
+    </div>
+
+    <div class="menu-list" id="menu-list">
+
+      <!-- 1. BABKA -->
+      <article class="product" id="babka" data-product-id="babka" data-name="Babka" data-price="22" data-category="breads" aria-labelledby="p-babka">
+        <div class="product-photos">
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Babka.jpg" alt="Babka loaf before slicing" width="236" height="300"></div>
+            <figcaption class="t-sm">This is a Babka loaf before slicing.</figcaption>
+          </figure>
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Sliced%20Babka.jpg" alt="Babka loaf after slicing" width="236" height="300"></div>
+            <figcaption class="t-sm">This is a Babka loaf after slicing.</figcaption>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">01</p>
+          <h2 class="t-h3 menu-name" id="p-babka">Babka</h2>
+          <p class="t-h5 menu-price">Price: $22.00 a loaf</p>
+          <div class="desc t-body">
+            <p>As yummy as it looks, that's how great it tastes. I got this recipe and improvised on it. The filling is a combination of cocoa and chocolate chips, chopped just before the chips get really chipped and where you may not see them. You can definitely see mine. Now take a look at the slices. They are light and airy and you can smell the yeast as it blends into the chocolate. It isn't your ordinary decadent gooey babka – it's perfect!</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$22.00</span><span class="note">a loaf</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Quantity for Babka"><button type="button" class="qty-decrease" aria-label="Decrease quantity"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase quantity"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2. CHALLAH -->
+      <article class="product" id="challah" data-product-id="challah" data-name="Challah" data-price="22" data-category="breads" aria-labelledby="p-challah">
+        <div class="product-photos">
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Challah.jpg" alt="Challah loaf before slicing" width="236" height="300" loading="lazy"></div>
+            <figcaption class="t-sm">This is a Challah loaf before slicing.</figcaption>
+          </figure>
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Sliced%20Challah.jpg" alt="Challah loaf after slicing" width="236" height="300" loading="lazy"></div>
+            <figcaption class="t-sm">This is a Challah loaf after slicing.</figcaption>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">02</p>
+          <h2 class="t-h3 menu-name" id="p-challah">Challah</h2>
+          <p class="t-h5 menu-price">Price: $22.00 a loaf</p>
+          <div class="desc t-body">
+            <p>Whole loaf of Challah (or sometimes called twisted egg loaf). This Challah was made from an old family recipe gotten from my friend's grandmother-in-law, who owned a Jewish restaurant. I buy the flour from Kansas – from their winter wheat. I tried to make this flour from King Arthur flour, but it never came out the same. It has a wonderful flavor, looks wonderful, browns wonderfully, and tastes fantastic. I am very proud of it. Above is a photo of some slices of the Challah (pronounced Hal-lah) – and then you have to "spit" the last syllable.</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$22.00</span><span class="note">a loaf</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Quantity for Challah"><button type="button" class="qty-decrease" aria-label="Decrease quantity"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase quantity"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3. BAGELS -->
+      <article class="product" id="bagels" data-product-id="bagels" data-name="Bagels" data-price="26" data-category="breads" aria-labelledby="p-bagels">
+        <div class="product-photos">
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Bagels%20(2).jpg" alt="Fresh New York-style bagels" width="236" height="300" loading="lazy"></div>
+          </figure>
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Bagels%203.jpg" alt="Bagels with crispy bottoms" width="236" height="300" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">03</p>
+          <h2 class="t-h3 menu-name" id="p-bagels">Bagels</h2>
+          <p class="t-h5 menu-price">Price: $26.00 for a Baker's dozen (13)</p>
+          <div class="desc t-body">
+            <p>Fresh large bagels (kind of crispy bottom half) made by a born and bred New York Mom – Crispy bottoms, but soft and "textury" inside. You can actually taste the love.</p>
+            <p>My bagels – I baked and baked and watched YouTube channels until I had created my own recipe. I wanted the bagels bigger than you can get in the bagel store with a crunchy bottom, that is different from your bagel store. I use more flour and ingredients so I can make the bagels bigger with a special softness inside. And yes, I am an old time native New Yorker and my bagels are dipped in boiling water before they are baked and this makes its consistency that of a perfect New York bagel.</p>
+            <p>Pick one bagel type for the whole dozen (Multiseeded, Plain, Salt or Onion), or go half and half. Want two different types? Add each one separately.</p>
+          </div>
+          <div class="field" style="max-width:360px">
+            <label for="bagel-type">Choose a bagel type <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select id="bagel-type" class="input product-option" data-option-name="bagel type" required>
+                <option value="">Select a bagel type</option>
+                <optgroup label="One type">
+                  <option>Multiseeded</option><option>Plain</option><option>Salt</option><option>Onion</option>
+                </optgroup>
+                <optgroup label="Half and half">
+                  <option>Half Multiseeded / Half Plain</option>
+                  <option>Half Multiseeded / Half Onion</option>
+                  <option>Half Salt / Half Plain</option>
+                  <option>Half Onion / Half Salt</option>
+                  <option>Half Onion / Half Plain</option>
+                </optgroup>
+              </select>
+            </div>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$26.00</span><span class="note">Baker's dozen (13)</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Dozens of Bagels"><button type="button" class="qty-decrease" aria-label="Decrease dozens"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase dozens"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. BIALYS -->
+      <article class="product" id="bialys" data-product-id="bialys" data-name="Bialys" data-price="26" data-category="breads" aria-labelledby="p-bialys">
+        <div class="product-photos">
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Macarons%20(2).png" alt="Freshly baked bialys" width="236" height="300" loading="lazy"></div>
+          </figure>
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Bialys.jpg" alt="Bialys with roasted shallot centers" width="236" height="300" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">04</p>
+          <h2 class="t-h3 menu-name" id="p-bialys">Bialys</h2>
+          <p class="t-h5 menu-price">Price: $26.00 for a Baker's dozen (13)</p>
+          <div class="desc t-body">
+            <p>I pronounce it "Bee-ah-lies". And yes! – They smell good with Roasted Shallots center. Fresh large bialys (kind of crispy bottom half) made by a born and bred New York Mom – Crispy bottoms, but soft and chewy inside. You can actually taste the love. My bialys (unlike my bagels) are not water boiled. They are baked perfectly from a basic Polish recipe.</p>
+            <p>I looked and tried many different recipes, and came up with one from a combination of YouTube videos and the King Arthur Flour site on the internet. I got it down people! I think you'll love them. Since I have a Cottage permit from the County of Santa Clara, my bagels cannot be made and fried with natural onions (they would be considered "perishable"). However, I have dehydrated shallots or sliced dehydrated onions, which work as well, and form a crispy oniony center on the bialy. I know you'll enjoy them as you spread them with cream cheese. All bialys in a dozen must be the same type.</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$26.00</span><span class="note">Baker's dozen (13)</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Dozens of Bialys"><button type="button" class="qty-decrease" aria-label="Decrease dozens"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase dozens"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5. RUGELACH -->
+      <article class="product" id="rugelach" data-product-id="rugelach" data-name="Rugelach" data-price="10" data-category="cookies" aria-labelledby="p-rugelach">
+        <div class="product-photos">
+          <figure class="product-photo single" style="margin:0">
+            <div class="frame"><img src="images/Rugelach.jpg" alt="Rugelach with raisins, nuts and cinnamon" width="360" height="340" loading="lazy" style="object-position:center bottom"></div>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">05</p>
+          <h2 class="t-h3 menu-name" id="p-rugelach">Rugelach</h2>
+          <p class="t-h5 menu-price">Price: Rugelach in a box for $10.00 (a dozen)</p>
+          <div class="desc t-body">
+            <p>(I pronounce it as "Rug-a-luck").</p>
+            <p>Guilt-free Rugelach with no sugar added. Made with Raisins, Nuts and Cinnamon. My Rugelach is made with no sugar or alternative sugar which is blended so perfectly that you can taste its sweetness and absolutely no aftertaste. The dough is blended with natural cream cheese and refrigerated just enough, so it has a little crunch on the outside, and softness on the inside and they're yummy.</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$10.00</span><span class="note">a dozen</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Quantity for Rugelach"><button type="button" class="qty-decrease" aria-label="Decrease quantity"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase quantity"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. ALMOND THUMBPRINT COOKIES -->
+      <article class="product" id="almond-thumbprint-cookies" data-product-id="almond-thumbprint-cookies" data-name="Almond Thumbprint Cookies" data-price="14" data-category="cookies" aria-labelledby="p-almond">
+        <div class="product-photos">
+          <figure class="product-photo single" style="margin:0">
+            <div class="frame"><img src="images/Almond%20Thumbprint%20Cookies.jpg" alt="Almond thumbprint cookies with chocolate centers" width="360" height="340" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">06</p>
+          <h2 class="t-h3 menu-name" id="p-almond">Almond Thumbprint Cookies</h2>
+          <p class="t-h5 menu-price">Price: $14.00 for a dozen</p>
+          <div class="desc t-body">
+            <p>I call them black-eyed Susans because of their chocolate center. These are so delicious. The Almond dough when it comes out of the oven and cools has a little salty-almond flavor (very unique). It is made with strictly almond flour which is non-gluten. The ingredients are Almond flour, pure grade A honey, and canola oil and a tiny bit of salt. The topping is a no-sugar-added chocolate chips and water. These 2 ingredients are warmed, blended and piped to make the delectable center. Perfect combination. The picture was taken right from the oven and right after the centers were squeezed through the piping. I took the photo at that point so you can see the actual cookies. Enjoy!</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$14.00</span><span class="note">a dozen</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Quantity for Almond Thumbprint Cookies"><button type="button" class="qty-decrease" aria-label="Decrease quantity"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase quantity"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. MANDELBROT -->
+      <article class="product" id="mandelbrot" data-product-id="mandelbrot" data-name="Mandelbrot" data-price="10" data-category="cookies" aria-labelledby="p-mandelbrot">
+        <div class="product-photos">
+          <figure class="product-photo single" style="margin:0">
+            <div class="frame"><img src="images/Mandelbrot.jpg" alt="Mandelbrot cookie bars" width="360" height="340" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">07</p>
+          <h2 class="t-h3 menu-name" id="p-mandelbrot">Mandelbrot</h2>
+          <p class="t-h5 menu-price">Price: Box of cookies for $10.00 (1 dozen)</p>
+          <div class="desc t-body">
+            <p>Similar to Biscotti – except maybe not as crunchy in the center. My daughter calls these cookies the perfect cookie snack – not too sweet, not salty, just crusty enough, guiltless – made with flour (of course) but egg whites, no sugar added, chocolate chips and just ½ cup of sugar used for about 20 2-4" bars of the Mandelbrot. These cookies are extremely tasty and satisfying. This recipe is a combination of ingredients from my mother (who was an artist and was 109-1/2 when she passed away – and I believe one of the Epicurious sites). Thank you mom!</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$10.00</span><span class="note">a dozen (12)</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Quantity for Mandelbrot"><button type="button" class="qty-decrease" aria-label="Decrease quantity"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase quantity"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 8. MACARONS -->
+      <article class="product" id="macarons" data-product-id="macarons" data-name="Macarons" data-price="12" data-category="cookies" aria-labelledby="p-macarons">
+        <div class="product-photos">
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Macarons%203.png" alt="Lemon coconut macarons" width="236" height="300" loading="lazy"></div>
+            <figcaption class="t-sm">These are my lemon macarons after they were cooled and filled and sandwiched.</figcaption>
+          </figure>
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Macarons%204.jpg" alt="Macarons display" width="236" height="300" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">08</p>
+          <h2 class="t-h3 menu-name" id="p-macarons">Macarons</h2>
+          <p class="t-h5 menu-price">Price: $12.00 for 10 sandwich cookies</p>
+          <div class="desc t-body">
+            <p>Shredded Coconut, Whipped Egg Whites, No sugar added, lemon and/or chocolate ganache. Called "Coconut Guiltless Macarons". Your guiltless pleasure – I believe very low in calories. What is a Macaron – a small round cake or cookie with a meringue-like consistency, made with egg whites, sugar, and powdered almonds or coconut and consisting of two halves sandwiching a creamy filling. What is my "Ganache" – a whipped filling of chocolate or white chocolate and alternative sugar or no sugar added, used in desserts such as cakes and truffles.</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$12.00</span><span class="note">10 sandwich cookies</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Quantity for Macarons"><button type="button" class="qty-decrease" aria-label="Decrease quantity"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase quantity"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. COFFEE CAKE -->
+      <article class="product" id="coffee-cake" data-product-id="coffee-cake" data-name="Greater-Crumb Coffee Cake" data-price="30" data-category="cakes" aria-labelledby="p-coffee">
+        <div class="product-photos">
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Coffee%20Cake%203.jpg" alt="Greater-Crumb Coffee Cake" width="236" height="300" loading="lazy"></div>
+          </figure>
+          <figure class="product-photo" style="margin:0">
+            <div class="frame"><img src="images/Coffee%20Cake%204.jpg" alt="Slice of crumb coffee cake" width="236" height="300" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">09</p>
+          <h2 class="t-h3 menu-name" id="p-coffee">Greater-Crumb Coffee Cake</h2>
+          <p class="t-h5 menu-price">Price: $30.00</p>
+          <div class="desc t-body">
+            <p>THIS ONE IS MY SIGNATURE. I get so many compliments on this cake. It's made with special combination flour (my secret), golden brown sugar blended with flour and butter until they are scrumptious lumps that you can bite into. This is my very own recipe, but I have to give initial credit to my friend Terry who worked in my law office where we were both legal secretaries (now they are called paralegals) and who introduced me to the "easiest" coffee crumb cake (and it was). And I made it much more complicated. But it was worth it. Can't count your calories with this one!</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$30.00</span><span class="note">per cake</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Quantity for Coffee Cake"><button type="button" class="qty-decrease" aria-label="Decrease quantity"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase quantity"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. HUNGARIAN SALT STICKS -->
+      <article class="product" id="salt-sticks" data-product-id="salt-sticks" data-name="Hungarian Salt Sticks" data-price="26" data-category="breads" aria-labelledby="p-salt">
+        <div class="product-photos">
+          <figure class="product-photo single" style="margin:0">
+            <div class="frame"><img src="images/Hungarian%20Salt%20Sticks.jpg" alt="Freshly baked Hungarian salt sticks" width="360" height="340" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">10</p>
+          <h2 class="t-h3 menu-name" id="p-salt">Hungarian Salt Sticks</h2>
+          <p class="t-h5 menu-price">Price: $26.00 a dozen</p>
+          <div class="desc t-body">
+            <p>This Salt Sticks recipe was a work in progress, but I finally have what I feel are the same delicious salt sticks I made from scratch when I lived in New York. When I gave my daughter my first California version, she said, "Mom, it's not the same—too bready; the crust is different." I told her we're not moving back to New York—maybe the water and air are different—but now I've got it: the perfect recipe in California, and it's all yours to enjoy!</p>
+            <p>These salt sticks are perfect for breakfast dipped into whipped cream cheese, as an accompaniment for soup, or with any meal you desire.</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$26.00</span><span class="note">a dozen</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Dozens of Hungarian Salt Sticks"><button type="button" class="qty-decrease" aria-label="Decrease dozens"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase dozens"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11. BABKA BITES -->
+      <article class="product" id="babka-bites" data-product-id="babka-bites" data-name="Babka Bites" data-price="12" data-category="cakes" aria-labelledby="p-bites">
+        <div class="product-photos">
+          <figure class="product-photo single" style="margin:0">
+            <div class="frame"><img src="images/Babka%20Bites.jpg" alt="Swirled chocolate Babka Bites" width="360" height="340" loading="lazy"></div>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">11</p>
+          <h2 class="t-h3 menu-name" id="p-bites">Babka Bites</h2>
+          <p class="t-h5 menu-price">Price: $12.00 for 12 bites</p>
+          <div class="desc t-body">
+            <p>Made from the exact same recipe as my Babka loaf, shaped into delicious swirls. Enjoy a dozen Babka Bites for $12.00.</p>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$12.00</span><span class="note">12 bites</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Quantity for Babka Bites"><button type="button" class="qty-decrease" aria-label="Decrease quantity"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase quantity"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <!-- 12. BAKING POUCH -->
+      <article class="product" id="baking-pouch" data-product-id="potato-baker" data-name="Baking Pouch" data-price="20" data-category="extras" aria-labelledby="p-pouch">
+        <div class="product-photos">
+          <figure class="product-photo" style="margin:0">
+            <div class="frame pouch" style="background:#bfbeaa"><img src="images/Baking%20Pouch.png" alt="Floral fabric microwave baking pouch" width="236" height="171" loading="lazy"></div>
+            <figcaption class="t-sm">The fabric Baking Pouch.</figcaption>
+          </figure>
+          <figure class="product-photo" style="margin:0">
+            <div class="frame" style="background:#898481"><img src="images/Baking%20Pouch%202.png" alt="Bagel warmed on top of the Baking Pouch" width="236" height="300" loading="lazy"></div>
+            <figcaption class="t-sm">A bagel warmed on top of the pouch.</figcaption>
+          </figure>
+        </div>
+        <div class="product-info">
+          <p class="eyebrow">12</p>
+          <h2 class="t-h3 menu-name" id="p-pouch">Baking Pouch</h2>
+          <p class="t-h5 menu-price">Price: $20.00</p>
+          <div class="desc t-body">
+            <p>Bake potatoes in your microwave (not the oven) and have them look and taste like they were made in the oven—no piercing needed. Wrap each potato in a napkin or paper towel and place it in the fabric baking envelope. Microwave for 6 to 12 minutes, depending on the size and number of potatoes. Carefully remove the potato; it will be very hot. Lightly squeeze it from the outside to check if it feels soft. If it does not, microwave it for a couple more minutes.</p>
+            <p>Use the pouch to warm or defrost frozen rye bread, bagels, cookies, cake, and tacos, too. Wrap the food in a paper towel or napkin and microwave it in the pouch for about 30 seconds. Rye bread can taste and smell as fresh as the day you bought it. Freeze bakery bargains, cookies, and cake for weeks or months, then warm them for 30–40 seconds when you're ready to serve.</p>
+            <p>Have fun creating all kinds of uses for one pouch. <a href="https://www.youtube.com/watch?v=_kWv1ZLOJHQ" target="_blank" rel="noopener noreferrer">Watch the YouTube video to learn how to use it.</a></p>
+          </div>
+          <div class="field" style="max-width:360px">
+            <label for="pouch-color">Choose a color <span class="req">*</span></label>
+            <div class="select-wrap">
+              <select id="pouch-color" class="input potato-baker-color product-option" data-option-name="color" required>
+                <option value="">Select a color</option>
+                <option>Red</option><option>Orange</option><option>Yellow</option><option>Green</option>
+                <option>Light Blue</option><option>Dark Blue</option><option>Indigo</option><option>Violet</option>
+                <option>Cyan</option><option>Magenta</option><option>Black</option><option>Brown</option>
+              </select>
+            </div>
+          </div>
+          <div class="buy-bar">
+            <div class="buy-price"><span class="amount">$20.00</span><span class="note">per pouch</span></div>
+            <div class="buy-actions">
+              <div class="stepper" role="group" aria-label="Quantity for Baking Pouch"><button type="button" class="qty-decrease" aria-label="Decrease quantity"><img src="assets/ui/icon-minus-16.svg" alt=""></button><span class="stepper-val" aria-live="polite">1</span><button type="button" class="qty-increase" aria-label="Increase quantity"><img src="assets/ui/icon-plus-16.svg" alt=""></button></div>
+              <button type="button" class="btn btn-primary btn-s add-to-cart">Add to Cart</button>
+            </div>
+            <p class="added-count" hidden></p>
+          </div>
+        </div>
+      </article>
+
+      <div class="menu-empty" id="menu-empty" role="status">
+        <p class="t-h4">No matching treats found.</p>
+        <p class="t-body muted">Try another word, or pick a different category.</p>
+      </div>
+    </div>
+
+    <section class="menu-cta" aria-label="Help choosing">
+      <div>
+        <h2 class="t-h2">Not sure what to order?</h2>
+        <p class="t-lg">Call or text Karen at (408) 857-1968 and she will help you choose.</p>
+      </div>
+      <div class="menu-cta-actions">
+        <a class="btn btn-accent" href="tel:4088571968">Call (408) 857-1968</a>
+        <a class="btn btn-light" href="cart.html">View your basket</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer id="site-footer"></footer>
+</body>
+</html>

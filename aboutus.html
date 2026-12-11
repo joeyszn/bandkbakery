@@ -1,814 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"/>
-<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>About Us | The B&KERY</title>
-<link rel="stylesheet" href="styles.css"/>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>About Us | Karen &amp; Bruce Klein | The B&amp;KERY, San Jose, CA</title>
+<meta name="description" content="Meet Karen and Bruce Klein, two Bronx kids married 61 years, who bake New York-style babka, challah, bagels and more by hand in their Santa Clara County cottage bakery.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap" rel="stylesheet">
-  <link rel="icon" type="image/x-icon" href="favicon.ico">
-  <script src="js/auth.js" defer></script>
-  <style>
-  .about-hero {
-    background: var(--beige);
-    padding: 165px 40px 70px;
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(320px, .95fr);
-    gap: 60px;
-    align-items: center;
-  }
-
-  .about-hero-copy {
-    max-width: 720px;
-  }
-
-  .about-kicker {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    background: var(--cream);
-    border: 1px solid rgba(82, 47, 28, .1);
-    padding: 9px 18px;
-    border-radius: 50px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--brown);
-    margin-bottom: 22px;
-  }
-
-  .about-headline {
-    font-family: "Alan Sans", sans-serif;
-    font-size: clamp(34px, 5vw, 58px);
-    line-height: 1.1;
-    color: var(--brown);
-    margin: 0;
-  }
-
-  .about-headline span {
-    color: #3d2113;
-  }
-
-  .about-sub {
-    margin-top: 20px;
-    font-size: 16px;
-    line-height: 1.8;
-    color: var(--lighter-black);
-    max-width: 620px;
-  }
-
-  .about-ctas {
-    display: flex;
-    gap: 14px;
-    flex-wrap: wrap;
-    margin-top: 28px;
-  }
-
-  .about-card {
-    background: #fff;
-    border: 1.5px solid rgba(82, 47, 28, .12);
-    border-radius: 24px;
-    padding: 22px;
-    box-shadow: 0 14px 36px rgba(82, 47, 28, .08);
-  }
-
-  .about-card-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-  }
-
-  .about-stat {
-    background: var(--cream);
-    border: 1px solid rgba(82, 47, 28, .08);
-    border-radius: 18px;
-    padding: 18px 16px;
-  }
-
-  .about-stat strong {
-    display: block;
-    font-size: 22px;
-    line-height: 1;
-    color: var(--brown);
-    margin-bottom: 6px;
-  }
-
-  .about-stat span {
-    font-size: 13px;
-    line-height: 1.5;
-    color: var(--lighter-black);
-  }
-
-  .about-section {
-    padding: 20px 40px 90px;
-    background: var(--beige);
-  }
-
-  .about-section-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    display: grid;
-    gap: 24px;
-  }
-
-  .about-section-title {
-    font-family: "Alan Sans", sans-serif;
-    font-size: clamp(28px, 3.8vw, 42px);
-    color: var(--brown);
-    line-height: 1.15;
-    margin: 0;
-  }
-
-  .about-section-sub {
-    color: var(--lighter-black);
-    line-height: 1.8;
-    font-size: 15px;
-    /* max-width: 780px; */
-  }
-
-  .about-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin-top: 8px;
-  }
-
-  .info-tile {
-    background: #fff;
-    border: 1.5px solid rgba(82, 47, 28, .12);
-    border-radius: 20px;
-    padding: 22px;
-    box-shadow: 0 12px 28px rgba(82, 47, 28, .06);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    min-height: 100%;
-  }
-
-  .info-tile-num {
-    width: 50px;
-    height: 50px;
-    border-radius: 50%;
-    background: var(--yellow);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 900;
-    color: var(--brown);
-    font-size: 20px;
-    border: 2px solid #fff;
-  }
-
-  .info-tile h3 {
-    font-size: 20px;
-    line-height: 1.2;
-    color: var(--brown);
-    margin: 0;
-  }
-
-  .info-tile p {
-    font-size: 14px;
-    line-height: 1.75;
-    color: var(--lighter-black);
-  }
-
-  .about-photos {
-    display: grid;
-    grid-template-columns: 1.1fr .9fr;
-    gap: 18px;
-    margin-top: 8px;
-    align-items: stretch;
-  }
-
-  .about-images {
-    display: grid;
-    gap: 16px;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    margin-top: 24px;
-  }
-
-  .about-images img {
-    width: 100%;
-    height: auto;
-    object-fit: contain;
-    border-radius: 22px;
-    box-shadow: 0 14px 28px rgba(82, 47, 28, .12);
-  }
-
-  .photo-panel {
-    background: #fff;
-    border-radius: 24px;
-    border: 1.5px solid rgba(82, 47, 28, .12);
-    overflow: hidden;
-    box-shadow: 0 14px 36px rgba(82, 47, 28, .08);
-  }
-
-  .photo-panel img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .photo-stack {
-    display: grid;
-    gap: 18px;
-  }
-
-  .photo-caption {
-    padding: 16px 18px 18px;
-    font-size: 13px;
-    line-height: 1.6;
-    color: var(--brown);
-    background: var(--cream);
-    border-top: 1px solid rgba(82, 47, 28, .08);
-  }
-
-  .quote-box {
-    background: var(--brown);
-    color: #fff;
-    border-radius: 24px;
-    padding: 26px;
-    display: grid;
-    gap: 14px;
-    box-shadow: 0 16px 34px rgba(82, 47, 28, .18);
-  }
-
-  .quote-box p {
-    font-size: 16px;
-    line-height: 1.8;
-    color: rgba(255,255,255,.92);
-  }
-
-  .quote-box strong {
-    color: var(--yellow);
-  }
-
-  .quote-signoff {
-    font-size: 14px;
-    font-weight: 600;
-    color: rgba(255,255,255,.82);
-  }
-
-  .about-cta-band {
-    margin-top: 12px;
-    background: var(--cream);
-    border: 1.5px solid rgba(82, 47, 28, .12);
-    border-radius: 24px;
-    padding: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-
-  .about-cta-band h3 {
-    font-family: "Alan Sans", sans-serif;
-    font-size: 26px;
-    color: var(--brown);
-    margin: 0 0 8px;
-  }
-
-  .about-cta-band p {
-    margin: 0;
-    font-size: 14px;
-    line-height: 1.75;
-    color: var(--lighter-black);
-    max-width: 700px;
-  }
-
-  .about-cta-band .btn {
-    flex-shrink: 0;
-  }
-
-  @media (max-width: 1100px) {
-    .about-hero {
-      grid-template-columns: 1fr;
-      gap: 28px;
-    }
-
-    .about-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .about-photos {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .about-hero {
-      padding: 120px 20px 56px;
-    }
-
-    .about-section {
-      padding: 10px 20px 76px;
-    }
-
-    .about-card-grid {
-      grid-template-columns: 1fr 1fr;
-    }
-
-    .about-cta-band {
-      padding: 22px;
-    }
-  }
-
-  @media (max-width: 480px) {
-    .about-hero {
-      padding: 114px 16px 48px;
-    }
-
-    .about-card-grid {
-      grid-template-columns: 1fr;
-    }
-
-    .about-ctas {
-      flex-direction: column;
-      width: 100%;
-    }
-
-    .about-ctas .btn {
-      width: 100%;
-    }
-
-    .about-cta-band {
-      padding: 18px;
-    }
-
-    .about-cta-band .btn {
-      width: 100%;
-    }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Autour+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/bk.css">
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<script src="js/auth.js" defer></script>
 </head>
-<body class="alan-sans">
+<body data-page="about">
+<header id="site-header"></header>
+<script src="js/layout.js"></script>
 
-<div id="progress-bar" role="progressbar" aria-label="Page scroll progress"></div>
-
-<header id="header" aria-label="Site header">
-  <nav aria-label="Main navigation">
-    <div class="logo" aria-label="B&KERY Home">
-      <a href="/"><img src="Logo.png" width="140" alt="The B&KERY logo"></a>
-    </div>
-    <div class="nav-actions">
-      <button class="search-toggle" id="search-toggle" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="11" cy="11" r="8"></circle>
-          <path d="m21 21-4.35-4.35"></path>
-        </svg>
-      </button>
-      <div class="search-container" id="search-container" aria-hidden="true">
-        <div class="search-input-wrapper">
-          <input
-            type="text"
-            id="search-input"
-            class="search-input"
-            placeholder="Search treats..."
-            autocomplete="off"
-            aria-label="Search bakery products"
-            aria-describedby="search-hint"
-            aria-autocomplete="list"
-            aria-controls="search-results"
-          />
-          <button class="search-clear" id="search-clear" aria-label="Clear search" type="button">×</button>
-        </div>
-        <div class="search-hint" id="search-hint">Type to find your favorite treats</div>
-        <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
+<main id="main">
+  <div class="container">
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero-text">
+        <p class="eyebrow">Handmade with love since day one</p>
+        <h1 class="t-hero" id="about-title">About<br>The B&amp;KERY</h1>
+        <p class="t-lg">We’re a Santa Clara cottage bakery creating warm breads, nostalgic Jewish pastries, and sweet treats with the kind of care you can taste. Every loaf, cookie, and cake is made fresh, by hand, and with a whole lot of love.</p>
+        <p class="t-lg">Our goal is simple: bake food that feels homemade, comforting, and memorable — whether you’re ordering a baker’s dozen of bagels or a special cake for family and friends.</p>
+        <a class="btn btn-primary" href="menu.html">Explore menu</a>
       </div>
-      <a href="index.html#menu" class="btn btn-ghost">Menu</a>
-      <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-      <a href="cart.html" id="cart-link" class="btn btn-ghost" aria-label="View cart">Cart (<span id="cart-count" class="cart-count">0</span>)</a>
-        <a href="aboutus" class="btn btn-ghost">About Us</a>
-        <button class="btn btn-ghost" id="auth-toggle-btn">Sign In</button>
+      <div class="photo-grid">
+        <img src="images/B%26K3.jpg" alt="Karen and Bruce Klein" width="210" height="240">
+        <img src="images/Babka.jpg" alt="A loaf of chocolate babka" width="210" height="240">
+        <img src="images/Bagels%20(2).jpg" alt="Fresh bagels" width="210" height="240" loading="lazy">
+        <img src="images/B%26K1.jpg" alt="Karen and Bruce together" width="210" height="240" loading="lazy">
       </div>
-    <div class="mobile-nav">
-        <button class="search-toggle mobile-search-toggle" id="search-toggle-mobile" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-        </button>
-        <button class="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu-panel">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-    </div>
-  </nav>
-  <div class="mobile-menu-panel" id="mobile-menu-panel" aria-hidden="true">
-    <button class="mobile-menu-close" aria-label="Close navigation">×</button>
-    <a href="index.html#menu" class="btn btn-ghost">Menu</a>
-    <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-    <a href="cart.html" class="btn btn-ghost">Cart (<span class="cart-count">0</span>)</a>
-      <a href="aboutus" class="btn btn-ghost">About Us</a>
-      <button class="btn btn-ghost" id="auth-toggle-btn-mobile">Sign In</button>
+    </section>
+
+    <section class="figures" aria-label="Key figures">
+      <div><p class="t-h2">9+</p><p class="t-body">signature bakery favorites made fresh for customers.</p></div>
+      <div><p class="t-h2">CA</p><p class="t-body">Serving customers within California only.</p></div>
+      <div><p class="t-h2">2 days</p><p class="t-body">Typical preparation window for handmade orders.</p></div>
+      <div><p class="t-h2">100%</p><p class="t-body">Small-batch baking with a personal touch.</p></div>
+    </section>
+
+    <section class="about-story" aria-labelledby="story-title">
+      <div class="about-story-text">
+        <h2 class="t-h2" id="story-title">Our Story</h2>
+        <p class="t-lg">Both Bruce and I were born in the Bronx, one of the boroughs of New York City. Bruce grew up on the West Side and I grew up on the South, and we were connected by the Cross Bronx Expressway.</p>
+        <p class="t-lg">We met in 1963 and married in 1965. We both loved home baked bread and goodies from the bakeries near our homes — Snowflake Bakery for Bruce and Zarro’s for me. We moved to California in 1986 and missed the taste of East Coast bakeries so much that I began collecting recipes to mirror those flavors at home. And it worked — pretty successfully.</p>
+        <p class="t-lg">We have two married adult children who luckily live in northern California right now, and we are able to see them.</p>
+        <p class="t-lg">We bake all our goods in our home kitchen. I am the baker while Bruce works with me as the Veteran CFO of our bakery and assists me. We are registered with the County of Santa Clara and complied with all the health and a myriad of other requirements to be a Cottage bakery.</p>
+        <p class="t-lg">We have been married for 61 years. Not all our years were happy, but we both laugh and communicate a lot. Some years were terrible, some were okay, some were really great and others were very challenging. But we worked at it (we are soooo different) and still have chemistry; that helped us pull through. After 61 years, we are still together, and this past year we decided my baking was good enough to sell to the public and hopefully bring in extra cash. Hence, the B &amp; K Bakery was born.</p>
       </div>
-  <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
-</header>
-
-<main id="about">
-  <section class="about-hero" aria-label="About The B&KERY">
-    <div class="about-hero-copy">
-      <div class="about-kicker">Handmade with love since day one</div>
-      <h1 class="about-headline">About <span>The B&KERY</span></h1>
-      <p class="about-sub">
-        We’re a Santa Clara cottage bakery creating warm breads, nostalgic Jewish pastries, and sweet treats with the kind of care you can taste. Every loaf, cookie, and cake is made fresh, by hand, and with a whole lot of love.
-      </p>
-      <p class="about-sub">
-        Our goal is simple: bake food that feels homemade, comforting, and memorable — whether you’re ordering a baker’s dozen of bagels or a special cake for family and friends.
-      </p>
-      <div class="about-ctas">
-        <a href="index.html#menu" class="btn btn-brown" style="align-self:flex-start">Explore menu</a>
+      <div class="about-story-photos">
+        <div class="ph"><img src="images/B%26K5.jpg" alt="Karen and Bruce Klein" width="420" height="300" loading="lazy"></div>
+        <div class="ph"><img class="crop" src="images/B%26K3.jpg" alt="Karen and Bruce at home" width="420" height="560" loading="lazy"></div>
       </div>
-    </div>
+    </section>
 
-    <div class="about-card">
-      <div class="about-card-grid">
-        <div class="about-stat">
-          <strong>9+</strong>
-          <span>signature bakery favorites made fresh for customers.</span>
-        </div>
-        <div class="about-stat">
-          <strong>CA</strong>
-          <span>Serving customers within California only.</span>
-        </div>
-        <div class="about-stat">
-          <strong>3–4 hrs</strong>
-          <span>Typical preparation window for handmade orders.</span>
-        </div>
-        <div class="about-stat">
-          <strong>100%</strong>
-          <span>Small-batch baking with a personal touch.</span>
-        </div>
+    <section class="brand-statement" aria-label="What we believe">
+      <p class="t-lg">Rich, homemade babka is one of the bakery favorites and reflects the style we bring to every recipe: classic, comforting, and generously filled.</p>
+      <p class="t-h3">“You can taste the love!” is more than a slogan to us. It describes how we bake — with patience, pride, and ingredients chosen to make every bite feel special.</p>
+      <p class="t-lg">From braided challah to rugelach, our menu brings together tradition and the joy of sharing something homemade.</p>
+      <p class="t-h5">— The B&amp;KERY</p>
+    </section>
+
+    <section class="section" aria-labelledby="diff-title">
+      <div class="diff-head">
+        <h2 class="t-h2" id="diff-title">What Makes Us Different</h2>
+        <p class="t-lg">We’re not a factory bakery. We bake in small batches, pay attention to the little details, and keep things personal from the first inquiry to the final box.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="about-section" aria-label="Our story">
-    <div class="about-section-inner">
-      <h2 class="about-section-title">Our Story</h2>
-      <p class="about-section-sub">
-        Both Bruce and I were born in the Bronx, one of the boroughs of New York City. Bruce grew up on the West Side and I grew up on the South, and we were connected by the Cross Bronx Expressway.
-      </p>
-      <p class="about-section-sub">
-        We met in 1963 and married in 1965. We both loved home baked bread and goodies from the bakeries near our homes — Snowflake Bakery for Bruce and Zarro’s for me. We moved to California in 1986 and missed the taste of East Coast bakeries so much that I began collecting recipes to mirror those flavors at home. And it worked — pretty successfully.
-      </p>
-      <p class="about-section-sub">
-        We have two married adult children who luckily live in northern California right now, and we are able to see them.
-      </p>
-      <p class="about-section-sub">
-        We have been married for 61 years. Not all our years were happy, but we both laugh and communicate a lot. Some years were terrible, some were okay, some were really great and others were very challenging. But we worked at it (we are soooo different) and still have chemistry; that helped us pull through. After 61 years, we are still together, and this past year we decided my baking was good enough to sell to the public and hopefully bring in extra cash. Hence, the B & K Bakery was born.
-      </p>
-      <p class="about-section-sub">
-        We bake all our goods in our home kitchen. I am the baker while Bruce works with me as the Veteran CFO of our bakery and assists me. We are registered with the County of Santa Clara and complied with all the health and a myriad of other requirements to be a Cottage bakery.
-      </p>
-
-      <div class="about-images" aria-label="About Bruce and Karen and bakery photos">
-        <img src="images/B&K1.jpg" alt="Bruce & Karen" loading="eager" />
-        <img src="images/B&K5.jpg" alt="Bruce and Karen wedding" loading="eager" />
+      <div class="diff-grid">
+        <div class="diff-card"><span class="step-num">1</span><h3 class="t-h4">Fresh, handmade baking</h3><p class="t-body">Every order is prepared from scratch, so flavors stay bright, textures stay tender, and each tray feels like it was made just for you.</p></div>
+        <div class="diff-card"><span class="step-num">2</span><h3 class="t-h4">Traditional favorites</h3><p class="t-body">Our menu features babka, challah, bagels, bialys, rugelach, cookies, macarons, and coffee cake — baked with care and plenty of character.</p></div>
+        <div class="diff-card"><span class="step-num">3</span><h3 class="t-h4">Made for sharing</h3><p class="t-body">Whether it’s a family gathering, a holiday table, or a treat for yourself, our bakery is built around food that brings people together.</p></div>
       </div>
+    </section>
 
-      <div class="about-photos">
-        <div class="photo-panel">
-          <img src="images/Babka.jpg" alt="Fresh babka loaf from The B&KERY" loading="eager">
-          <div class="photo-caption">
-            Rich, homemade babka is one of the bakery favorites and reflects the style we bring to every recipe: classic, comforting, and generously filled.
-          </div>
-        </div>
-
-        <div class="photo-stack">
-          <div class="quote-box">
-            <p>
-              <strong>“You can taste the love!”</strong> is more than a slogan to us. It describes how we bake — with patience, pride, and ingredients chosen to make every bite feel special.
-            </p>
-            <p>
-              From braided challah to rugelach, our menu brings together tradition and the joy of sharing something homemade.
-            </p>
-            <div class="quote-signoff">— The B&KERY</div>
-          </div>
-
-          <div class="photo-panel">
-            <img src="images/Bagels.jpg" alt="Fresh bagels from The B&KERY" loading="eager">
-            <div class="photo-caption">
-              Our bagels are inspired by classic New York texture and boiled before baking for that authentic bite.
-            </div>
-          </div>
-        </div>
+    <section class="cta-brown" aria-labelledby="cta-title">
+      <div>
+        <h2 class="t-h2" id="cta-title">Ready to taste the love?</h2>
+        <p class="t-lg" style="margin-top:12px;max-width:560px">Browse the menu, choose your favorites, and send an order request. We’ll take care of the rest.</p>
       </div>
-    </div>
-  </section>
+      <a class="btn btn-accent" href="menu.html">View menu</a>
+    </section>
 
-  <section class="about-section" aria-label="What makes us different">
-    <div class="about-section-inner">
-      <h2 class="about-section-title">What Makes Us Different</h2>
-      <p class="about-section-sub">
-        We’re not a factory bakery. We bake in small batches, pay attention to the little details, and keep things personal from the first inquiry to the final box.
-      </p>
-
-      <div class="about-grid">
-        <article class="info-tile">
-          <div class="info-tile-num" aria-hidden="true">1</div>
-          <h3>Fresh, handmade baking</h3>
-          <p>
-            Every order is prepared from scratch, so flavors stay bright, textures stay tender, and each tray feels like it was made just for you.
-          </p>
-        </article>
-
-        <article class="info-tile">
-          <div class="info-tile-num" aria-hidden="true">2</div>
-          <h3>Traditional favorites</h3>
-          <p>
-            Our menu features babka, challah, bagels, bialys, rugelach, cookies, macarons, and coffee cake — baked with care and plenty of character.
-          </p>
-        </article>
-
-        <article class="info-tile">
-          <div class="info-tile-num" aria-hidden="true">3</div>
-          <h3>Made for sharing</h3>
-          <p>
-            Whether it’s a family gathering, a holiday table, or a treat for yourself, our bakery is built around food that brings people together.
-          </p>
-        </article>
+    <section class="notary-card" aria-labelledby="notary-title">
+      <img src="assets/ui/icon-stamp-40.svg" alt="">
+      <div class="notary-copy">
+        <h2 class="t-h3" id="notary-title">Notary Public</h2>
+        <p class="t-body">Karen Klein is a Notary Public for the State of California. The charge is $15.00 per signature and an extra $25.00 for local travels.</p>
       </div>
-
-      <div class="about-cta-band">
-        <div>
-          <h3>Ready to taste the love?</h3>
-          <p>
-            Browse the menu, choose your favorites, and send an order request. We’ll take care of the rest.
-          </p>
-        </div>
-        <a href="index.html#menu" class="btn btn-yellow">View menu</a>
-      </div>
-    </div>
-  </section>
+      <a class="btn btn-primary" href="tel:4088571968">Call (408) 857-1968</a>
+    </section>
+  </div>
 </main>
 
-<footer id="footer" aria-label="Site footer">
-  <div class="footer-top">
-    <div class="footer-info">
-      <div class="footer-logo logo" aria-label="B&KERY">
-        <a href="/"><img src="Logo.png" width="160" alt="The B&KERY logo"></a>
-      </div>
-      <p class="footer-tagline">Homemade Bakery in Santa Clara</p>
-
-      <div class="footer-detail-block">
-        <p class="footer-label">Opening hours:</p>
-        <div class="footer-text">
-          <p>Tuesday - Sunday: 11:00 AM - 4:00 PM</p>
-        </div>
-      </div>
-
-      <div class="footer-detail-block">
-        <p class="footer-label">Phone:</p>
-        <p class="footer-text"><a href="tel:4088571968" style="color:inherit;text-decoration:none">(408) 857-1968</a></p>
-      </div>
-
-      <div class="footer-detail-block">
-        <p class="footer-label">Location:</p>
-        <div class="footer-text">
-          <p>The B&K Bakery</p>
-          <p>Community Clubhouse</p>
-          <p>WOODBRIDGE MOBILE HOME PARK</p>
-          <p>3051 Towers Lane&comma; San Jose&comma; CA 95121</p>
-        </div>
-      </div>
-    </div>
-
-    <div class="footer-map" aria-label="Map showing bakery location in San Jose, California">
-      <iframe
-        title="B&KERY Location Map"
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3165.8000000!2d-121.8180063!3d37.3066031!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1sWoodbridge+Mobile+Homes!2s0x808e328115011a4f%3A0xe65d52bbbcc88e3!5e0!3m2!1sen!2sus!4v1716048000000!5m2!1sen!2sus"
-        allowfullscreen
-        loading="eager"
-        referrerpolicy="no-referrer-when-downgrade">
-      </iframe>
-    </div>
-  </div>
-
-  <p style="max-width:980px;margin:18px auto 0;text-align:center;line-height:1.7;color:var(--brown);font-weight:500;font-size:14px;">The B&K Bakery, Bruce Klein as the Veteran CFO, and Karen Klein are registered and operate under Cottage Permit Class B issued by the County of Santa Clara under Permit # PT0505378.</p>
-
-  <div class="footer-bottom">
-    <p class="footer-copy">©2026. The B&KERY | The B and K Bakery.</p>
-    <p class="footer-designer">Designed by <a href="https://www.linkedin.com/company/redanaagency/" target="_blank" rel="noopener">Redana</a></p>
-    <div class="footer-links">
-      <a href="privacypolicy">Privacy Policy</a>
-      <span>|</span>
-      <a href="termsandconditions">Terms &amp; Conditions</a>
-    </div>
-  </div>
-</footer>
-
-<script>
-(function initMobileMenu(){
-   const toggle = document.querySelector('.mobile-menu-toggle');
-   const panel = document.getElementById('mobile-menu-panel');
-   const backdrop = document.getElementById('mobile-menu-backdrop');
-   const closeButton = document.querySelector('.mobile-menu-close');
-   if(!toggle || !panel || !backdrop || !closeButton) return;
-
-   const setOpen = open => {
-     panel.classList.toggle('open', open);
-     backdrop.classList.toggle('open', open);
-     toggle.setAttribute('aria-expanded', String(open));
-     panel.setAttribute('aria-hidden', String(!open));
-   };
-
-   toggle.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
-   closeButton.addEventListener('click', () => setOpen(false));
-   backdrop.addEventListener('click', () => setOpen(false));
-   panel.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
-})();
-</script>
-<script>
-(function initProductSearch(){
-   const searchToggles = Array.from(document.querySelectorAll('#search-toggle, #search-toggle-mobile'));
-   const searchContainer = document.getElementById('search-container');
-   const searchInput = document.getElementById('search-input');
-   const searchClear = document.getElementById('search-clear');
-   const searchResults = document.getElementById('search-results');
-   const searchHint = document.getElementById('search-hint');
-
-   if(searchToggles.length === 0 || !searchContainer || !searchInput || !searchResults) return;
-
-   const bakeryProducts = [
-     { name: 'Babka', id: 'babka' },
-     { name: 'Challah', id: 'challah' },
-     { name: 'Bagels', id: 'bagels' },
-     { name: 'Bialys', id: 'bialys' },
-     { name: 'Rugelach', id: 'rugelach' },
-     { name: 'Almond Thumbprint Cookies', id: 'almond-cookies' },
-     { name: 'Mandelbrot', id: 'mandelbrot' },
-     { name: 'Macarons', id: 'macarons' },
-     { name: 'Greater-Crumb Coffee Cake', id: 'coffee-cake' }
-   ];
-
-   let selectedIndex = -1;
-   let currentResults = [];
-
-   const toggleSearch = () => {
-     const isOpen = searchContainer.getAttribute('aria-hidden') === 'false';
-     if(isOpen){
-       closeSearch();
-     } else {
-       openSearch();
-     }
-   };
-
-   const openSearch = () => {
-     positionSearchContainer();
-     searchContainer.setAttribute('aria-hidden', 'false');
-     searchToggles.forEach(toggle => toggle.setAttribute('aria-expanded', 'true'));
-     searchInput.focus();
-   };
-
-   const getVisibleSearchToggle = () => searchToggles.find(toggle => {
-     const style = getComputedStyle(toggle);
-     return style.display !== 'none' && style.visibility !== 'hidden' && toggle.getClientRects().length > 0;
-   }) || searchToggles[0];
-
-   const positionSearchContainer = () => {
-     const toggle = getVisibleSearchToggle();
-     if(!toggle) return;
-     const toggleRect = toggle.getBoundingClientRect();
-     const width = Math.min(320, Math.max(260, window.innerWidth - 16));
-     const left = Math.max(8, toggleRect.right - width);
-     searchContainer.style.position = 'fixed';
-     searchContainer.style.top = `${toggleRect.bottom + 8}px`;
-     searchContainer.style.width = `${width}px`;
-     searchContainer.style.left = `${left}px`;
-     searchContainer.style.right = 'auto';
-   };
-
-   const closeSearch = () => {
-     searchContainer.setAttribute('aria-hidden', 'true');
-     searchToggles.forEach(toggle => toggle.setAttribute('aria-expanded', 'false'));
-     searchResults.innerHTML = '';
-     selectedIndex = -1;
-   };
-
-   const filterProducts = (query) => {
-     if(!query.trim()){
-       searchResults.innerHTML = '';
-       searchHint.style.display = 'block';
-       selectedIndex = -1;
-       return;
-     }
-
-     const lowerQuery = query.toLowerCase().trim();
-     currentResults = bakeryProducts.filter(product =>
-       product.name.toLowerCase().includes(lowerQuery)
-     );
-
-     selectedIndex = -1;
-     renderResults();
-   };
-
-   const renderResults = () => {
-     searchHint.style.display = 'none';
-     searchResults.innerHTML = '';
-
-     if(currentResults.length === 0){
-       const emptyMsg = document.createElement('div');
-       emptyMsg.className = 'search-empty';
-       emptyMsg.textContent = 'No matching treats found.';
-       searchResults.appendChild(emptyMsg);
-       return;
-     }
-
-     currentResults.forEach((product, index) => {
-       const item = document.createElement('button');
-       item.type = 'button';
-       item.className = 'search-result-item';
-       item.textContent = product.name;
-       item.setAttribute('data-index', index);
-       item.addEventListener('click', () => selectResult(index));
-       searchResults.appendChild(item);
-     });
-   };
-
-   const selectResult = (index) => {
-     if(index < 0 || index >= currentResults.length) return;
-     window.location.href = 'index.html#menu';
-     closeSearch();
-     searchInput.value = '';
-   };
-
-   searchToggles.forEach(toggle => toggle.addEventListener('click', toggleSearch));
-   window.addEventListener('resize', positionSearchContainer);
-
-   searchInput.addEventListener('input', (e) => {
-     filterProducts(e.target.value);
-   });
-
-   searchClear.addEventListener('click', (e) => {
-     e.preventDefault();
-     searchInput.value = '';
-     searchResults.innerHTML = '';
-     searchHint.style.display = 'block';
-     selectedIndex = -1;
-     searchInput.focus();
-   });
-
-   searchInput.addEventListener('keydown', (e) => {
-     if(e.key === 'Escape'){
-       closeSearch();
-       return;
-     }
-
-     if(e.key === 'ArrowDown'){
-       e.preventDefault();
-       updateSelection(selectedIndex + 1);
-       return;
-     }
-
-     if(e.key === 'ArrowUp'){
-       e.preventDefault();
-       updateSelection(selectedIndex - 1);
-       return;
-     }
-
-     if(e.key === 'Enter'){
-       e.preventDefault();
-       if(selectedIndex >= 0){
-         selectResult(selectedIndex);
-       }
-       return;
-     }
-   });
-
-   document.addEventListener('click', (e) => {
-     if(!searchContainer.contains(e.target) && !searchToggles.some(toggle => toggle.contains(e.target))){
-       if(searchContainer.getAttribute('aria-hidden') === 'false'){
-         closeSearch();
-       }
-     }
-   });
-
-   document.addEventListener('keydown', (e) => {
-     if(e.key === 'Escape' && searchContainer.getAttribute('aria-hidden') === 'false'){
-       closeSearch();
-     }
-   });
-})();
-</script>
-<script>
-document.addEventListener('DOMContentLoaded', ()=>{
-  try{
-  const orders = JSON.parse(localStorage.getItem('bk_orders') || '[]').filter(order => {
-    const status = `${order.status || ''} ${order.paymentStatus || ''}`.toLowerCase();
-    return !(status.includes('pending') || status.includes('draft') || status.includes('incomplete'));
-  });
-  document.querySelectorAll('.orders-count').forEach(el=>el.textContent = orders.length);
-  }catch(e){}
-  try{
-    const cart = JSON.parse(localStorage.getItem('bk_cart')||'[]');
-    const count = cart.reduce((sum,item)=>sum + (item.quantity||0),0);
-    document.querySelectorAll('.cart-count').forEach(el=>el.textContent = count);
-  }catch(e){}
-});
-</script>
+<footer id="site-footer"></footer>
 </body>
 </html>

@@ -1,283 +1,121 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Your Cart | The B&KERY</title>
-  <link rel="stylesheet" href="styles.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>Your Basket | The B&amp;KERY</title>
+  <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alan+Sans:wght@300..900&family=Autour+One&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/bk.css" />
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <script src="js/auth.js"></script>
-  <style>
-    /* Cart card – premium bakery aesthetic */
-    .cart-wrap{max-width:1100px;margin:28px auto;padding:20px;padding-top:100px;display:grid;grid-template-columns:1fr 360px;gap:24px}
-
-    .cart-items{background:transparent;border-radius:16px;padding: 0}
-
-    .cart-item{background:#fff;border-radius:16px;box-shadow:0 10px 30px rgba(82,47,28,0.08);display:block;padding:18px;margin-bottom:16px;transition:transform .22s ease,box-shadow .22s ease}
-    .cart-item:hover{transform:translateY(-4px);box-shadow:0 18px 40px rgba(82,47,28,0.12)}
-
-    .cart-item-inner{display:grid;grid-template-columns:120px 1fr 110px;gap:18px;align-items:center}
-
-    .cart-left img{width:120px;height:120px;object-fit:cover;border-radius:14px;display:block}
-
-    .cart-center{display:flex;flex-direction:column;gap:8px}
-    .item-name{font-size:1.05rem;font-weight:800;color:var(--brown);line-height:1.1}
-    .item-unit{font-size:0.92rem;color:rgba(0,0,0,0.6)}
-
-    .item-controls{display:flex;justify-content:flex-start;align-items:center;gap:16px;margin-top:6px;flex-wrap:wrap}
-    .qty-label-group{display:flex;align-items:center;gap:12px}
-    .qty-label{font-weight:600;color:var(--brown);font-size:0.95rem}
-    .qty-controls{display:flex;align-items:center;gap:10px}
-    .qty-btn{width:40px;height:40px;border-radius:10px;border:1px solid rgb(146 146 146 / 50%);background:transparent;font-size:1.05rem;cursor:pointer;transition:background .18s ease,transform .18s ease}
-    .qty-btn:hover{background:rgba(249,199,95,0.08);transform:translateY(-1px)}
-    .qty-value{min-width:36px;text-align:center;font-weight:700}
-
-    .remove-btn{background:transparent;border:none;color:var(--brown);font-weight:700;cursor:pointer;padding:6px}
-    .remove-btn:hover{text-decoration:underline}
-
-    .cart-right{text-align:right}
-    .item-total{font-size:1.12rem;font-weight:800;color:var(--brown)}
-
-    .empty-cart{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:48px 0px; gap: 16px;text-align:center}
-
-    .summary{background:#fff;border-radius:12px;padding:18px;box-shadow:0 6px 20px rgba(82,47,28,.06);height:max-content}
-    .summary-row{display:flex;justify-content:space-between;margin-bottom:10px;color:var(--brown)}
-    .checkout-btn{display:block;width:100%;margin-top:12px}
-
-    @media(max-width:900px){
-      .cart-wrap{grid-template-columns:1fr;padding:14px;padding-top: 80px}
-      .summary-sticky{position:static}
-      .cart-item-inner{grid-template-columns:1fr;grid-auto-rows:auto}
-      .cart-left img{width:100%;height:200px;border-radius:12px}
-      .cart-right{text-align:left;margin-top:12px}
-      .item-controls{flex-direction:row;flex-wrap:wrap;gap:12px}
-      .qty-btn{width:44px;height:44px;border-radius:12px}
-    }
-
-    /* PayPal disabled visual state */
-    .paypal-wrapper{position:relative}
-    .paypal-overlay{position:absolute;inset:0;background:rgba(255,255,255,0.6);backdrop-filter:blur(2px);z-index:20;border-radius:8px;display:none}
-    .paypal-disabled .paypal-overlay{display:block}
-    .paypal-disabled #paypal-button-container{filter:grayscale(60%);opacity:0.6}
-    .payment-helper{font-size:0.95rem;color:#6b4a38;margin-top:8px}
-  </style>
-  <!-- Supabase client -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script>
-      const _supabase = supabase.createClient(
-        'https://iqwhjqpwhmwipgtfrzoe.supabase.co',
-        'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlxd2hqcXB3aG13aXBndGZyem9lIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODEwMzYzNzIsImV4cCI6MjA5NjYxMjM3Mn0.Qb3xv38v0LcGolhh87PrKMn7SJY4E-0MV-pij8IxYys'
-      );
-    </script>
 </head>
-<body class="alan-sans">
-  <header id="header" aria-label="Site header">
-    <nav aria-label="Main navigation">
-      <div class="logo" aria-label="B&KERY Home">
-        <a href="/"><img src="Logo.png" width="140" alt="The B&KERY logo"></a>
-      </div>
-      <div class="nav-actions">
-        <button class="search-toggle" id="search-toggle" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-        </button>
-        <div class="search-container" id="search-container" aria-hidden="true">
-          <div class="search-input-wrapper">
-            <input
-              type="text"
-              id="search-input"
-              class="search-input"
-              placeholder="Search treats..."
-              autocomplete="off"
-              aria-label="Search bakery products"
-              aria-describedby="search-hint"
-              aria-autocomplete="list"
-              aria-controls="search-results"
-            />
-            <button class="search-clear" id="search-clear" aria-label="Clear search" type="button">×</button>
-          </div>
-          <div class="search-hint" id="search-hint">Type to find your favorite treats</div>
-          <div class="search-results" id="search-results" role="listbox" aria-label="Search results"></div>
-        </div>
-      <a href="index.html#menu" class="btn btn-ghost">Menu</a>
-      <a href="index.html#our-process" class="btn btn-ghost">Our Process</a>
-      <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-      <a href="cart.html" class="btn btn-ghost">Cart (<span class="cart-count">0</span>)</a>
-      <a href="aboutus.html" class="btn btn-ghost">About Us</a>
-      <button class="btn btn-ghost" id="auth-toggle-btn">Sign In</button>
-      </div>
-      <div class="mobile-nav">
-        <button class="search-toggle mobile-search-toggle" id="search-toggle-mobile" aria-label="Toggle product search" aria-expanded="false" aria-controls="search-container">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8"></circle>
-            <path d="m21 21-4.35-4.35"></path>
-          </svg>
-        </button>
-        <button class="mobile-menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobile-menu-panel">
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-          <span class="hamburger-line"></span>
-        </button>
-      </div>
-    </nav>
-    <div class="mobile-menu-panel" id="mobile-menu-panel" aria-hidden="true">
-      <button class="mobile-menu-close" aria-label="Close navigation">×</button>
-      <a href="index.html#menu" class="btn btn-ghost">Menu</a>
-      <a href="index.html#our-process" class="btn btn-ghost">Our Process</a>
-      <a href="orders.html" class="btn btn-ghost">Orders (<span class="orders-count">0</span>)</a>
-      <a href="cart.html" class="btn btn-ghost">Cart (<span class="cart-count">0</span>)</a>
-      <a href="aboutus" class="btn btn-ghost">About Us</a>
-      <button class="btn btn-ghost" id="auth-toggle-btn-mobile">Sign In</button>
+<body data-page="cart">
+  <header id="site-header"></header>
+  <script src="js/layout.js"></script>
+
+  <main id="main">
+    <div class="page-head">
+      <p class="eyebrow">Almost there</p>
+      <h1 class="t-hero">Your Basket</h1>
     </div>
-    <div class="mobile-menu-backdrop" id="mobile-menu-backdrop"></div>
-  </header>
 
-  <script>
-    (function initMobileMenu(){
-      const toggle = document.querySelector('.mobile-menu-toggle');
-      const panel = document.getElementById('mobile-menu-panel');
-      const backdrop = document.getElementById('mobile-menu-backdrop');
-      const closeButton = document.querySelector('.mobile-menu-close');
-      if(!toggle || !panel || !backdrop || !closeButton) return;
+    <div class="container cart-layout">
+      <div class="cart-main">
+        <section class="panel" id="cart-items-section" aria-labelledby="items-title">
+          <h2 class="t-h3" id="items-title">Items</h2>
+          <div id="cart-items"></div>
+        </section>
 
-      const setOpen = open => {
-        panel.classList.toggle('open', open);
-        backdrop.classList.toggle('open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        panel.setAttribute('aria-hidden', String(!open));
-      };
+        <form id="customer-form" class="cart-main" novalidate>
+          <section class="panel" aria-labelledby="details-title">
+            <div class="panel-head">
+              <h2 class="t-h3" id="details-title">Your details</h2>
+              <p class="t-sm muted">Required fields are marked with an asterisk (<span class="req">*</span>).</p>
+            </div>
+            <div class="form-grid">
+              <div class="field full"><label for="cust-name">Full name <span class="req">*</span></label><input id="cust-name" class="input order-input" autocomplete="name" placeholder="Enter your name" required></div>
+              <div class="field"><label for="cust-phone">Phone number <span class="req">*</span></label><input id="cust-phone" class="input order-input" type="tel" autocomplete="tel" placeholder="e.g. 415-555-1234" aria-describedby="phone-help" required><p class="field-help" id="phone-help">California phone numbers only</p></div>
+              <div class="field"><label for="cust-email">Email address <span class="req">*</span></label><input id="cust-email" class="input order-input" type="email" autocomplete="email" placeholder="you@example.com" required></div>
+            </div>
 
-      toggle.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
-      closeButton.addEventListener('click', () => setOpen(false));
-      backdrop.addEventListener('click', () => setOpen(false));
-      panel.querySelectorAll('a').forEach(link => link.addEventListener('click', () => setOpen(false)));
-    })();
-  </script>
-
-  <main>
-    <div class="cart-wrap">
-      <section class="cart-items" id="cart-items-section">
-        <h2 style="margin-top:0; margin-bottom:16px">Your Basket</h2>
-        <div id="cart-items"></div>
-      </section>
-
-      <aside class="summary summary-sticky" id="order-summary">
-        <h3 style="margin-bottom:10px;">Order Summary</h3>
-        <div class="summary-row"><span>Items</span><span id="summary-items">0</span></div>
-        <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">$0.00</span></div>
-        <div class="summary-row"><span>Delivery fee</span><span id="summary-delivery">$0.00</span></div>
-        <div class="summary-row" style="font-size:1.05rem;font-weight:700"><span>Total</span><span id="summary-total">$0.00</span></div>
-
-        <hr style="border:none;border-top:1px solid #f2e9e0;margin:12px 0" />
-
-<form id="customer-form">
-           <div style="margin-bottom:8px">
-             <label>Full name<span style="color:#dc2626;font-weight:700">*</span></label>
-              <input id="cust-name" autocomplete="name" required class="order-input" />
-           </div>
-           <div style="margin-bottom:8px">
-             <label>Phone number<span style="color:#dc2626;font-weight:700">*</span></label>
-              <input id="cust-phone" type="tel" placeholder="e.g. 415-555-1234" autocomplete="tel" required class="order-input" />
-             <small style="display:block;color:rgba(0,0,0,0.6);margin-top:6px;font-size:0.92rem;">California phone numbers only</small>
-           </div>
-           <div style="margin-bottom:8px">
-             <label>Email address<span style="color:#dc2626;font-weight:700">*</span></label>
-              <input id="cust-email" type="email" autocomplete="email" required class="order-input" />
-           </div>
-
-
-          <div id="pickup-delivery-block" style="margin-bottom:8px">
-            <div style="margin-bottom:8px">
-              <label>Pickup or Delivery</label>
-              <div class="radio-group">
-                <label><input type="radio" name="method" value="Pickup" checked /> Pickup</label>
-                <label><input type="radio" name="method" value="Delivery" /> Delivery</label>
+            <div id="pickup-delivery-block" class="option-block">
+              <p class="field-label" id="method-label">Pickup or delivery</p>
+              <div class="chips" role="radiogroup" aria-labelledby="method-label">
+                <label class="chip chip-radio"><input type="radio" name="method" value="Pickup" class="visually-hidden" checked> Pickup</label>
+                <label class="chip chip-radio"><input type="radio" name="method" value="Delivery" class="visually-hidden"> Delivery</label>
+              </div>
+              <div id="pickup-location-block" class="pickup-box">
+                <img src="assets/ui/icon-home.svg" alt="">
+                <div class="pickup-body">
+                  <label class="field-label" for="cust-pickup-location"><span class="req">*</span> Select a pickup location</label>
+                  <div class="select-wrap">
+                    <select id="cust-pickup-location" autocomplete="off" class="input order-input">
+                      <option value="" disabled>Select a pickup location</option>
+                      <option value="The B&amp;K Bakery, Community Clubhouse, WOODBRIDGE MOBILE HOME PARK, 3066 Oakbridge Drive, San Jose, CA 95121" selected>The B&amp;K Bakery — Community Clubhouse, WOODBRIDGE MOBILE HOME PARK, 3066 Oakbridge Drive, San Jose, CA 95121</option>
+                    </select>
+                  </div>
+                  <p class="t-sm muted">Pickup Tuesday - Sunday, 11:00 AM - 4:00 PM. We will contact you when your order is ready.</p>
+                </div>
               </div>
             </div>
-<div id="pickup-location-block">
-                <select id="cust-pickup-location" autocomplete="off" class="order-input">
-                 <option value="" disabled selected>Select a pickup location</option>
-                 <option value="The B&K Bakery, Community Clubhouse, WOODBRIDGE MOBILE HOME PARK, 3066 Oakbridge Drive, San Jose, CA 95121">The B&K Bakery — Community Clubhouse, WOODBRIDGE MOBILE HOME PARK, 3066 Oakbridge Drive, San Jose, CA 95121</option>
-               </select>
-             </div>
-             <div id="bagel-type-block" style="display:none;margin-top:8px">
-               <div style="margin-bottom:8px">
-                  <label>Bagel Type</label>
-                   <select id="cust-bagel-type" autocomplete="off" class="order-input">
-                    <option value="" selected>Multiseeded (default)</option>
-                    <option value="Plain Bagels">Plain Bagels</option>
-                    <option value="Salt Bagels">Salt Bagels</option>
-                    <option value="Half Multiseeded / Half Plain">Half Multiseeded / Half Plain</option>
-                    <option value="Half Multiseeded / Half Onion">Half Multiseeded / Half Onion</option>
-                    <option value="Half Salt / Half Plain">Half Salt / Half Plain</option>
-                    <option value="All Onion">All Onion</option>
-                    <option value="Half Onion / Half Salt">Half Onion / Half Salt</option>
-                    <option value="Half Onion / Half Plain">Half Onion / Half Plain</option>
+          </section>
 
-                  </select>
-               </div>
-             </div>
-             <div id="delivery-address-block" style="display:none;margin-top:8px">
-               <div style="margin-bottom:8px">
-                  <label>Address<span style="color:#dc2626;font-weight:700">*</span></label>
-                  <input id="cust-address" autocomplete="address-line1" class="order-input" />
-               </div>
-               <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;">
-                 <div>
-                    <label>City<span style="color:#dc2626;font-weight:700">*</span></label>
-                   <input id="cust-city" autocomplete="address-level2" class="order-input" />
-                 </div>
-                 <div>
-                    <label>State<span style="color:#dc2626;font-weight:700">*</span></label>
-                   <input id="cust-state" autocomplete="off" class="order-input" />
-                 </div>
-                 <div>
-                    <label>ZIP Code</label>
-                   <input id="cust-zip" autocomplete="postal-code" class="order-input" />
-                 </div>
-               </div>
-             </div>
-<div id="macaron-type-block" style="display:none;margin-top:8px">
-                 <div style="margin-bottom:8px">
-                   <label>Macaron Type</label>
-                    <select id="cust-macaron-type" autocomplete="off" class="order-input">
-                     <option value="" selected>Select a macaron type</option>
-                     <option value="Chocolate Macarons">Chocolate Macarons</option>
-                     <option value="Lemon Macarons">Lemon Macarons</option>
-                   </select>
-                 </div>
-                </div>
+          <section class="panel" id="delivery-address-block" style="display:none" aria-labelledby="address-title">
+            <div class="panel-head">
+              <h2 class="t-h3" id="address-title">Delivery address</h2>
+              <p class="t-sm muted">Local delivery within 0 to 6 miles of the bakery: $10.00.</p>
+            </div>
+            <div class="field"><label for="cust-address">Address <span class="req">*</span></label><input id="cust-address" class="input order-input" autocomplete="address-line1" placeholder="Street address"></div>
+            <div class="form-grid-3">
+              <div class="field"><label for="cust-city">City <span class="req">*</span></label><input id="cust-city" class="input order-input" autocomplete="address-level2"></div>
+              <div class="field"><label for="cust-state">State <span class="req">*</span></label><input id="cust-state" class="input order-input" autocomplete="address-level1" placeholder="CA"></div>
+              <div class="field"><label for="cust-zip">ZIP Code <span class="req">*</span></label><input id="cust-zip" class="input order-input" autocomplete="postal-code" inputmode="numeric"></div>
+            </div>
+          </section>
 
-             </div>
-
-            <div style="margin-bottom:8px">
-              <label>Special instructions (optional)</label>
-               <textarea id="cust-notes" autocomplete="off" class="order-textarea" rows="3"></textarea>
-           </div>
+          <section class="panel" aria-labelledby="options-title">
+            <h2 class="t-h3" id="options-title">Make it yours</h2>
+            <!-- Bagel type and Baking Pouch colour are chosen on the menu card and show in the item name. -->
+            <div class="field">
+              <label for="cust-notes">Special instructions (optional)</label>
+              <textarea id="cust-notes" autocomplete="off" class="input order-textarea" rows="3" placeholder="Anything we should know?"></textarea>
+            </div>
+          </section>
         </form>
+      </div>
 
-        <div class="paypal-section" style="margin-top:18px">
-          <p style="margin-bottom:8px;color:rgba(0,0,0,0.72);font-size:0.98rem;">When your order details are complete, pay securely.</p>
-          <div id="paypal-wrapper" class="paypal-wrapper paypal-disabled" style="margin-top:6px">
+      <aside class="summary-card" id="order-summary" aria-labelledby="summary-title">
+        <h2 class="t-h3" id="summary-title">Order summary</h2>
+        <div class="summary-rows">
+          <div class="summary-row"><span>Items</span><span id="summary-items">0</span></div>
+          <div class="summary-row"><span>Subtotal</span><span id="summary-subtotal">$0.00</span></div>
+          <div class="summary-row"><span>Delivery fee</span><span id="summary-delivery">$0.00</span></div>
+        </div>
+        <div class="summary-divider"></div>
+        <div class="summary-total"><span class="t-h4">Total</span><span class="price-l" id="summary-total">$0.00</span></div>
+        <div class="paypal-section stack" style="gap:12px">
+          <p class="summary-note">When your order details are complete, pay securely.</p>
+          <div id="paypal-wrapper" class="paypal-wrapper paypal-disabled">
             <div id="paypal-button-container"></div>
             <div class="paypal-overlay" id="paypal-overlay" aria-hidden="true"></div>
           </div>
-          <div id="payment-helper" class="payment-helper">Please complete all required information before proceeding to payment.</div>
-          <div id="save-pending-indicator" style="display:none;margin-top:10px;padding:8px 12px;border-radius:8px;background:rgba(249,199,95,0.15);color:var(--brown);font-size:0.85rem;font-weight:600">Your order is being saved...</div>
+          <div id="payment-helper" class="payment-helper" aria-live="polite">Please complete all required information before proceeding to payment.</div>
+          <div id="save-pending-indicator" class="saving-box" style="display:none"><img src="assets/ui/icon-check.svg" alt=""><span>Your order is being saved...</span></div>
+          <p class="secure-line"><img src="assets/ui/icon-lock-16.svg" alt="">Secure checkout with PayPal</p>
         </div>
       </aside>
     </div>
   </main>
 
+  <footer id="site-footer"></footer>
+
   <div class="bk-modal-overlay" id="bk-modal-overlay" aria-hidden="true">
     <div class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="bk-modal-title" aria-describedby="bk-modal-message" tabindex="-1">
-      <button type="button" class="bk-modal-close" id="bk-modal-close" aria-label="Close dialog">×</button>
-      <div class="bk-modal-icon" id="bk-modal-icon">⚠️</div>
+      <button type="button" class="bk-modal-close" id="bk-modal-close" aria-label="Close dialog">&times;</button>
+      <div class="bk-modal-icon is-error" id="bk-modal-icon" aria-hidden="true">!</div>
       <h2 id="bk-modal-title">Oops!</h2>
       <div class="bk-modal-message" id="bk-modal-message">Something went wrong. Please try again.</div>
       <div class="bk-modal-buttons">
@@ -288,48 +126,29 @@
   </div>
 
   <div class="bk-modal-overlay" id="auth-modal-overlay" aria-hidden="true">
-    <div class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" tabindex="-1" style="max-width:420px">
-      <button type="button" class="bk-modal-close" id="auth-modal-close" aria-label="Close dialog">×</button>
+    <div class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" tabindex="-1">
+      <button type="button" class="bk-modal-close" id="auth-modal-close" aria-label="Close dialog">&times;</button>
       <div class="auth-modal-inner">
         <div class="auth-header">
-          <div class="auth-header-icon">👤</div>
+          <div class="auth-header-icon" aria-hidden="true">B</div>
           <h2 id="auth-modal-title">Sign In</h2>
-          <p id="auth-modal-subtitle">Welcome back! Sign in to your B&KERY account.</p>
+          <p id="auth-modal-subtitle">Welcome back! Sign in to your B&amp;KERY account.</p>
         </div>
         <div id="auth-forms">
           <div id="auth-signin-form">
-            <div class="auth-field">
-              <label for="auth-email">Email</label>
-              <input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" />
-            </div>
-            <div class="auth-field">
-              <label for="auth-password">Password</label>
-              <input id="auth-password" type="password" autocomplete="current-password" placeholder="••••••••" />
-            </div>
+            <div class="auth-field"><label for="auth-email">Email</label><input id="auth-email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+            <div class="auth-field"><label for="auth-password">Password</label><input id="auth-password" type="password" autocomplete="current-password" placeholder="Enter your password" /></div>
             <button type="button" class="auth-submit" id="auth-signin-btn">Sign In</button>
             <div class="auth-error" id="auth-signin-error"></div>
-            <div class="auth-footer">
-              Don't have an account? <a id="auth-show-signup">Sign Up</a>
-            </div>
+            <div class="auth-footer">Don't have an account? <a id="auth-show-signup" href="#">Sign Up</a></div>
           </div>
           <div id="auth-signup-form" style="display:none">
-            <div class="auth-field">
-              <label for="auth-name">Full Name</label>
-              <input id="auth-name" type="text" autocomplete="name" placeholder="Karen Smith" />
-            </div>
-            <div class="auth-field">
-              <label for="auth-signup-email">Email</label>
-              <input id="auth-signup-email" type="email" autocomplete="email" placeholder="you@example.com" />
-            </div>
-            <div class="auth-field">
-              <label for="auth-signup-password">Password</label>
-              <input id="auth-signup-password" type="password" autocomplete="new-password" placeholder="••••••••" />
-            </div>
-            <button type="button" class="auth-submit" id="auth-signup-btn">Create Account</button>
+            <div class="auth-field"><label for="auth-name">Full Name</label><input id="auth-name" type="text" autocomplete="name" placeholder="Your name" /></div>
+            <div class="auth-field"><label for="auth-signup-email">Email</label><input id="auth-signup-email" type="email" autocomplete="email" placeholder="you@example.com" /></div>
+            <div class="auth-field"><label for="auth-signup-password">Password</label><input id="auth-signup-password" type="password" autocomplete="new-password" placeholder="At least 8 characters" /></div>
+            <button type="button" class="auth-submit" id="auth-signup-btn">Create account</button>
             <div class="auth-error" id="auth-signup-error"></div>
-            <div class="auth-footer">
-              Already have an account? <a id="auth-show-signin">Sign In</a>
-            </div>
+            <div class="auth-footer">Already have an account? <a id="auth-show-signin" href="#">Sign In</a></div>
           </div>
         </div>
       </div>
@@ -337,22 +156,70 @@
   </div>
 
   <div class="bk-modal-overlay" id="profile-modal-overlay" aria-hidden="true">
-    <div class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" tabindex="-1" style="max-width:360px">
-      <button type="button" class="bk-modal-close" id="profile-modal-close" aria-label="Close dialog">×</button>
+    <div class="bk-modal" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title" tabindex="-1">
+      <button type="button" class="bk-modal-close" id="profile-modal-close" aria-label="Close dialog">&times;</button>
       <div class="auth-modal-inner">
         <div class="auth-header">
-          <div class="auth-header-icon">👤</div>
+          <div class="auth-header-icon" aria-hidden="true">B</div>
           <h2 id="profile-modal-title">My Account</h2>
-          <p id="profile-modal-subtitle"></p>
+          <p id="profile-modal-subtitle">Signed in to your B&amp;KERY account.</p>
         </div>
-        <div style="text-align:center;margin-bottom:16px">
-          <p id="profile-user-name" style="font-weight:700;color:#522f1c;margin:0 0 4px"></p>
-          <p id="profile-user-email" style="margin:0;color:#6b4a38;font-size:0.92rem"></p>
+        <div>
+          <p id="profile-user-name" class="profile-name"></p>
+          <p id="profile-user-email" class="profile-email"></p>
         </div>
-        <button type="button" class="auth-submit" id="profile-logout-btn" style="background:#c53030">Sign Out</button>
+        <a class="btn btn-secondary btn-block" href="orders.html">My Orders</a>
+        <button type="button" class="auth-submit" id="profile-logout-btn">Sign Out</button>
       </div>
     </div>
   </div>
+
+  <script>
+    // Chip pickers for <select data-chips>: the select stays the source of truth for the checkout script.
+    (function(){
+      document.querySelectorAll('select[data-chips]').forEach(select => {
+        select.classList.add('visually-hidden');
+        select.tabIndex = -1;
+        select.setAttribute('aria-hidden', 'true');
+        const group = document.createElement('div');
+        group.className = 'chips';
+        group.setAttribute('role', 'radiogroup');
+        const label = document.querySelector(`label[for="${select.id}"]`);
+        if(label){ label.id = label.id || `${select.id}-label`; group.setAttribute('aria-labelledby', label.id); label.removeAttribute('for'); }
+        const paint = () => group.querySelectorAll('.chip').forEach(c => {
+          const on = c.dataset.value === select.value;
+          c.setAttribute('aria-checked', String(on));
+          c.tabIndex = on ? 0 : -1;
+        });
+        Array.from(select.options).forEach((opt, i) => {
+          const chip = document.createElement('button');
+          chip.type = 'button';
+          chip.className = 'chip';
+          chip.setAttribute('role', 'radio');
+          chip.dataset.value = opt.value;
+          chip.textContent = opt.textContent;
+          chip.addEventListener('click', () => {
+            select.value = opt.value;
+            select.dispatchEvent(new Event('change', { bubbles: true }));
+            select.dispatchEvent(new Event('input', { bubbles: true }));
+            paint();
+          });
+          chip.addEventListener('keydown', (e) => {
+            const chips = Array.from(group.querySelectorAll('.chip'));
+            const idx = chips.indexOf(chip);
+            let next = null;
+            if(e.key === 'ArrowRight' || e.key === 'ArrowDown') next = chips[(idx + 1) % chips.length];
+            if(e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = chips[(idx - 1 + chips.length) % chips.length];
+            if(next){ e.preventDefault(); next.click(); next.focus(); }
+          });
+          group.appendChild(chip);
+        });
+        select.insertAdjacentElement('afterend', group);
+        select.addEventListener('change', paint);
+        paint();
+      });
+    })();
+  </script>
 
   <script>
     (function(){
@@ -366,7 +233,7 @@
       const cartCountEls = document.querySelectorAll('.cart-count');
 
       function isDozenItem(id){
-        return id === 'bagels' || id === 'bialys' || id === 'salt-sticks';
+        return ['bagels', 'bialys', 'salt-sticks'].some(d => id === d || String(id).startsWith(d + '-'));
       }
 
       function normalizeCartQuantities(cart){
@@ -408,6 +275,8 @@
           }
         } catch(e){ console.error('Failed to load cart from API:', e); }
       }
+      // js/auth.js calls this after a sign-in.
+      window.BK_loadCartFromApi = loadCartFromApi;
       function saveLastOrder(order){ localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(order)); }
       function getSubmittedOrderCount(){
         try {
@@ -431,46 +300,36 @@
           console.error('Failed to save orders locally', e);
         }
 
-        // Now insert directly into Supabase
+        // Send to the server, which re-prices the order, confirms the payment with PayPal,
+        // saves it and emails the confirmation. Returns 'saved', 'unverified' or 'failed'.
+          const post = () => {
+            const token = typeof window.BK_getAuthToken === 'function' ? window.BK_getAuthToken() : null;
+            return fetch('/api/orders', {
+              method: 'POST',
+              headers: {
+                'Content-Type': 'application/json',
+                ...(token ? { 'Authorization': `Bearer ${token}` } : {})
+              },
+              body: JSON.stringify(orderRecord)
+            });
+          };
           try {
-            const { data, error } = await _supabase
-              .from('orders')
-              .insert([{
-                order_id:              orderRecord.orderId,
-                user_id: (typeof window.BK_getAuthUser === 'function' ? window.BK_getAuthUser()?.id : null) || null,
-                name:                  orderRecord.name,
-                email:                 orderRecord.email,
-                phone:                 orderRecord.phone,
-                method:                orderRecord.method,
-                address:               orderRecord.address,
-                pickup_location:       orderRecord.pickupLocation || '',
-                city:                  orderRecord.city || '',
-                state:                 orderRecord.state || '',
-                zip:                   orderRecord.zip || '',
-                notes:                 orderRecord.notes || '',
-                items:                 JSON.stringify(orderRecord.items),
-                subtotal:              orderRecord.subtotal,
-                delivery_fee:          orderRecord.deliveryFee,
-                total:                 orderRecord.total,
-                paypal_transaction_id: orderRecord.paypalTransactionId || '',
-                payment_status:        orderRecord.paymentStatus || 'COMPLETED',
-                admin_status:          'pending',
-                captured_at:           orderRecord.capturedAt,
-                created_at:            orderRecord.createdAt
-              }]);
-
-            if (error) {
-              console.error('Supabase insert error:', error);
-              showMiniToast('⚠️ Order saved locally. Contact the bakery to confirm.');
-              return false;
+            let resp = await post();
+            // The sign-in may have expired while the PayPal window was open: refresh it and retry once.
+            if (resp.status === 401 && typeof window.BK_refreshSession === 'function' && (await window.BK_refreshSession()) === 'ok') {
+              resp = await post();
             }
 
-            console.log('Order saved to Supabase ✓', data);
-            return true;
+            if (!resp.ok) {
+              console.error('Order save failed:', resp.status);
+              return 'failed';
+            }
+
+            const result = await resp.json().catch(() => ({}));
+            return result && result.verified === false ? 'unverified' : 'saved';
           } catch (e) {
-            console.error('Supabase insert failed:', e);
-            showMiniToast('⚠️ Connection issue. Order saved locally. Please contact the bakery to confirm.');
-            return false;
+            console.error('Order save failed:', e);
+            return 'failed';
           }
         }
        
@@ -510,29 +369,8 @@
       function setAuthUser(user){ localStorage.setItem(AUTH_USER_KEY, JSON.stringify(user)); }
       function clearAuth(){ localStorage.removeItem(AUTH_TOKEN_KEY); localStorage.removeItem(AUTH_USER_KEY); }
 
-      async function apiAuth(action, body = {}){
-        const resp = await fetch('/api/auth', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action, ...body })
-        });
-        const json = await resp.json();
-        if(!resp.ok) throw new Error(json.error || 'Auth request failed');
-        return json;
-      }
-
-      async function apiGetMe(){
-        const token = getAuthToken();
-        if(!token) return null;
-        const resp = await fetch('/api/auth/me', {
-          headers: { 'Authorization': `Bearer ${token}` }
-        });
-        if(!resp.ok) return null;
-        const json = await resp.json();
-        return json.user || null;
-      }
-
       function updateAuthUI(){
+        if(typeof window.BK_updateAllAuthUI === 'function') return window.BK_updateAllAuthUI();
         const user = getAuthUser();
         const setBtn = (b) => {
           if(!b) return;
@@ -586,15 +424,9 @@
         const name = document.getElementById('auth-name').value.trim();
         if(!email || !password){ showAuthError('signup', 'Email and password are required'); return; }
         try {
-          const result = await apiAuth('signup', { email, password, name });
-          if(result.session?.access_token){
-            localStorage.setItem(AUTH_TOKEN_KEY, result.session.access_token);
-            setAuthUser(result.user);
-            updateAuthUI();
-            closeAuthModal();
-            await loadCartFromApi();
-            showMiniToast('Account created! Welcome to B&KERY.');
-          }
+          // js/auth.js stores the session (including the refresh token) and reloads the saved cart.
+          const ok = await window.BK_signUp(name, email, password);
+          if(!ok) showAuthError('signup', 'Account created. Please check your email to confirm it, then sign in.');
         } catch(e){
           showAuthError('signup', e.message || 'Sign up failed');
         }
@@ -606,31 +438,17 @@
         const password = document.getElementById('auth-password').value;
         if(!email || !password){ showAuthError('signin', 'Email and password are required'); return; }
         try {
-          const result = await apiAuth('login', { email, password });
-          if(result.session?.access_token){
-            localStorage.setItem(AUTH_TOKEN_KEY, result.session.access_token);
-            setAuthUser(result.user);
-            updateAuthUI();
-            closeAuthModal();
-            await loadCartFromApi();
-            showMiniToast(`Welcome back, ${result.user?.name || result.user?.email || 'friend'}!`);
-          }
+          const ok = await window.BK_signIn(email, password);
+          if(!ok) showAuthError('signin', 'Sign in failed. Please try again.');
         } catch(e){
           showAuthError('signin', e.message || 'Login failed');
         }
       }
 
       async function signOut(){
-        const token = getAuthToken();
-        if(token){
-          try { await apiAuth('logout'); } catch(e){}
-        }
-        clearAuth();
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem('bk_pending_orders');
-        updateAuthUI();
+        // Ends the session on the server, clears the cart and drafts, and updates the header.
+        await window.BK_signOut();
         renderCart();
-        showMiniToast('You have been signed out.');
       }
 
       function openAuthModal(){
@@ -661,12 +479,15 @@
       }
 
       function renderEmpty(){
-        cartItemsEl.innerHTML = `<div class="empty-cart"><h3>Looks like your basket is empty. Let's fix that.</h3><p style="color:var(--brown)">Freshly baked treats are waiting.</p><a href="index.html#menu" class="btn btn-yellow" style="margin-top:14px">Return to Menu</a></div>`;
+        cartItemsEl.innerHTML = `<div class="empty-cart"><img src="assets/ui/icon-bag-36.svg" alt=""><p class="t-h4">Looks like your basket is empty. Let's fix that.</p><p class="t-body muted">Freshly baked treats are waiting.</p><a href="menu.html" class="btn btn-primary">Browse the menu</a></div>`;
       }
 
          try {
            document.querySelectorAll('.orders-count').forEach(el => el.textContent = getSubmittedOrderCount());
          } catch (e) {}
+
+      function escapeText(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+      const escapeAttr = escapeText;
 
        function renderCart(){
         const cart = loadCart();
@@ -677,29 +498,18 @@
           row.className = 'cart-item';
           const _src = item.image || getPlaceholderDataUrl();
           row.innerHTML = `
-            <div class="cart-item-inner">
-              <div class="cart-left">
-                <img src="${_src}" alt="${item.name}">
-              </div>
-              <div class="cart-center">
-                <div class="item-name">${item.name}</div>
-                <div class="item-unit">${item.id === 'salt-sticks' ? 'Price per dozen' : item.id === 'bagels' || item.id === 'bialys' ? "Price per baker's dozen" : 'Unit price'}: ${formatMoney(item.price)}</div>
-                <div class="item-controls">
-                    <div class="qty-label-group">
-                    <label class="qty-label">${isDozenItem(item.id) ? 'Quantity (dozens)' : 'Quantity'}</label>
-                    <div class="qty-controls">
-                      <button class="qty-btn qty-decrease" data-id="${item.id}" aria-label="Decrease">-</button>
-                      <div class="qty-value">${item.quantity}</div>
-                      <button class="qty-btn qty-increase" data-id="${item.id}" aria-label="Increase">+</button>
-                    </div>
-                  </div>
-                  <button class="remove-btn" data-id="${item.id}">Remove</button>
-                </div>
-              </div>
-              <div class="cart-right">
-                <div class="item-total">${formatMoney(item.price * item.quantity)}</div>
-              </div>
+            <img class="cart-thumb" src="${escapeAttr(_src)}" alt="">
+            <div class="cart-item-info">
+              <p class="t-h5">${escapeText(item.name)}</p>
+              <p class="t-sm">${item.id === 'salt-sticks' ? 'Price per dozen' : isDozenItem(item.id) ? "Price per baker's dozen" : 'Unit price'}: ${formatMoney(item.price)}</p>
+              <button type="button" class="remove-btn" data-id="${escapeAttr(item.id)}">Remove</button>
             </div>
+            <div class="stepper" role="group" aria-label="${isDozenItem(item.id) ? 'Dozens' : 'Quantity'} of ${escapeAttr(item.name)}">
+              <button type="button" class="qty-btn qty-decrease" data-id="${escapeAttr(item.id)}" aria-label="Decrease"><img src="assets/ui/icon-minus-16.svg" alt=""></button>
+              <span class="stepper-val qty-value">${item.quantity}</span>
+              <button type="button" class="qty-btn qty-increase" data-id="${escapeAttr(item.id)}" aria-label="Increase"><img src="assets/ui/icon-plus-16.svg" alt=""></button>
+            </div>
+            <p class="price-m cart-item-total">${formatMoney(item.price * item.quantity)}</p>
           `;
           cartItemsEl.appendChild(row);
         });
@@ -710,11 +520,17 @@
         } catch (e) {}
       }
 
-      function updateSummary(cart,deliveryFee=0){
+      // Always taken from the selected method, so re-rendering the cart can't drop the fee.
+      function currentDeliveryFee(){
+        const checked = document.querySelector('#customer-form input[name="method"]:checked');
+        return checked && checked.value === 'Delivery' ? DELIVERY_FEE : 0;
+      }
+
+      function updateSummary(cart){
         cart = cart || loadCart();
         const items = cart.reduce((s,i)=>s+(i.quantity||0),0);
         const subtotal = cart.reduce((s,i)=>s + (i.price||0)*(i.quantity||0),0);
-        const delivery = deliveryFee || 0;
+        const delivery = items > 0 ? currentDeliveryFee() : 0;
         const total = subtotal + delivery;
         summaryItems.textContent = items;
         summarySubtotal.textContent = formatMoney(subtotal);
@@ -771,7 +587,8 @@
         lastFocusedElement = document.activeElement;
         modalTitle.textContent = title;
         modalMessage.innerHTML = String(message).replace(/\n/g, '<br>');
-        modalIcon.textContent = type === 'success' ? '🍞' : type === 'error' ? '⚠️' : '🥐';
+        modalIcon.textContent = type === 'success' ? '✓' : '!';
+        modalIcon.className = 'bk-modal-icon ' + (type === 'success' ? 'is-success' : 'is-error');
         modalPrimary.textContent = buttonText || 'Okay';
         modalSecondary.style.display = secondaryText ? 'inline-flex' : 'none';
         modalSecondary.textContent = secondaryText || '';
@@ -824,9 +641,10 @@
                method,
                address: method === 'Delivery' ? document.getElementById('cust-address').value.trim() : '',
                pickupLocation: method === 'Pickup' ? document.getElementById('cust-pickup-location').value.trim() : '',
-               city: document.getElementById('cust-city').value.trim(),
-               state: document.getElementById('cust-state').value.trim(),
-               zip: document.getElementById('cust-zip').value.trim(),
+               // Only delivery orders have a city/state/ZIP; pickup orders used to carry stray values.
+               city: method === 'Delivery' ? document.getElementById('cust-city').value.trim() : '',
+               state: method === 'Delivery' ? document.getElementById('cust-state').value.trim() : '',
+               zip: method === 'Delivery' ? document.getElementById('cust-zip').value.trim() : '',
                notes: document.getElementById('cust-notes').value.trim(),
                bagelType: bagelType,
                macaronType: macaronType
@@ -1115,14 +933,14 @@ function validateCheckoutForm(){
           const cart = loadCart();
           const hasBagels = cart.some(item => item.id === 'bagels' || item.id === 'bialys');
           const bagelBlock = document.getElementById('bagel-type-block');
-          if(bagelBlock) bagelBlock.style.display = hasBagels ? 'block' : 'none';
+          if(bagelBlock) bagelBlock.style.display = hasBagels ? '' : 'none';
         }
 
 function setMacaronTypeVisibility(){
             const cart = loadCart();
             const hasMacarons = cart.some(item => item.id === 'macarons');
             const macaronBlock = document.getElementById('macaron-type-block');
-             if(macaronBlock) macaronBlock.style.display = hasMacarons ? 'block' : 'none';
+             if(macaronBlock) macaronBlock.style.display = hasMacarons ? '' : 'none';
            }
 
 
@@ -1154,6 +972,26 @@ function savePendingOrder(checkout){
            localStorage.setItem('bk_pending_orders', JSON.stringify(existing));
          } catch(e) { console.error('Failed to save pending order', e); }
        }
+
+      // Once paid, the saved draft for this checkout must not linger under "Pending" on the Orders page.
+      function clearPendingDrafts(email){
+        if(saveTimeout){ clearTimeout(saveTimeout); saveTimeout = null; }
+        try {
+          const existing = JSON.parse(localStorage.getItem('bk_pending_orders') || '[]');
+          const kept = existing.filter(o => o.customerEmail !== email);
+          if(kept.length === existing.length) return;
+          localStorage.setItem('bk_pending_orders', JSON.stringify(kept));
+          const token = getAuthToken();
+          if(token){
+            fetch('/api/pending-orders', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${token}` },
+              body: JSON.stringify({ orders: kept }),
+              keepalive: true
+            }).catch(() => {});
+          }
+        } catch(e){ console.error('Failed to clear saved draft', e); }
+      }
 
 function areRequiredFieldsValid(){
           const v = getCheckoutValues();
@@ -1193,9 +1031,9 @@ function validateAndTogglePayPal(){
 
 function setDeliveryVisibility(){
            const isDelivery = form.querySelector('input[name="method"]:checked').value === 'Delivery';
-           document.getElementById('pickup-location-block').style.display = isDelivery ? 'none' : 'block';
-           document.getElementById('delivery-address-block').style.display = isDelivery ? 'block' : 'none';
-           updateSummary(null, isDelivery ? 10 : 0);
+           document.getElementById('pickup-location-block').style.display = isDelivery ? 'none' : '';
+           document.getElementById('delivery-address-block').style.display = isDelivery ? '' : 'none';
+           updateSummary(null);
             setBagelTypeVisibility();
             setMacaronTypeVisibility();
           }
@@ -1286,45 +1124,26 @@ if(bc){
           document.addEventListener('visibilitychange', () => { if(document.visibilityState === 'visible'){ renderCart(); updateSummary(); validateAndTogglePayPal(); setBagelTypeVisibility(); setMacaronTypeVisibility(); } });
           window.addEventListener('focus', () => { renderCart(); updateSummary(); validateAndTogglePayPal(); setBagelTypeVisibility(); setMacaronTypeVisibility(); });
 
-      // ─── Email confirmation ───────────────────────────────────────────────────
-      async function sendOrderEmails(orderRecord){
-        try{
-          await fetch('/api/send-confirmation-email', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              email: orderRecord.email,
-              name: orderRecord.name,
-              orderData: orderRecord,
-              total: orderRecord.total.toFixed(2)
-            })
-          });
-        }catch(e){
-          // intentionally silent: server handles logging and retries
-        }
-      }
+      // Confirmation emails are now sent by the server after it verifies the payment.
 
       // ─── Order record builder ─────────────────────────────────────────────────
+      function newOrderId(){
+        const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        const bytes = new Uint8Array(8);
+        crypto.getRandomValues(bytes);
+        let suffix = '';
+        bytes.forEach(b => { suffix += alphabet[b % alphabet.length]; });
+        return `BK-${new Date().getFullYear()}-${suffix}`;
+      }
+
       async function buildOrderRecord(captureDetails, cart, checkout){
         const subtotal = cart.reduce((sum,item)=>sum + (parseFloat(item.price)||0)*(parseInt(item.quantity)||0),0);
         const deliveryFee = checkout.method === 'Delivery' ? 10 : 0;
         const total = subtotal + deliveryFee;
         const notes = checkout.notes || '';
-        const orderId = `BK-${new Date().getFullYear()}-${Math.floor(Math.random()*9000)+1000}`;
-        const existingLocal = JSON.parse(localStorage.getItem('bk_orders') || '[]');
-        let totalExisting = existingLocal.length;
-        try {
-          const resp = await fetch('/api/orders');
-          if (resp.ok) {
-            const data = await resp.json();
-            totalExisting += Array.isArray(data) ? data.length : 0;
-          }
-        } catch (e) {
-          console.error('Failed to count global orders', e);
-        }
+        const orderId = newOrderId();
         const orderRecord = {
            orderId,
-           orderNumber: String(totalExisting + 1),
            name: checkout.name,
            phone: checkout.phone,
            email: checkout.email,
@@ -1391,7 +1210,8 @@ if(bc){
           // ── Validate before opening PayPal popup ──────────────────────────────
           onClick: async (data, actions) => {
             // Require authentication for payment
-            if(!window.BK_getAuthUser()){
+            // Also check the sign-in is still valid: an expired one would make the server reject the paid order.
+            if(!window.BK_getAuthUser() || !(await window.BK_ensureSession())){
               await showWarning('Sign In Required', 'Please sign in to your B&KERY account before completing your order.\n\nSigning in saves your order history and helps us process your order.');
               window.BK_openAuthModal();
               return actions.reject();
@@ -1465,8 +1285,10 @@ if(bc){
               const checkout = JSON.parse(localStorage.getItem('bk_checkout') || 'null') || {};
               const orderRecord = await buildOrderRecord(captureDetails, cart, checkout);
               saveLastOrder(orderRecord);
-              await saveOrderToOrders(orderRecord);
-              await sendOrderEmails(orderRecord);
+              const saveStatus = await saveOrderToOrders(orderRecord);
+              // The success page tells the customer if the bakery didn't receive the order automatically.
+              saveLastOrder({ ...orderRecord, saveStatus });
+              clearPendingDrafts(checkout.email);
               saveCart([]);
               window.location.href = `success.html?orderId=${encodeURIComponent(orderRecord.orderId)}`;
             } catch(err) {
@@ -1662,38 +1484,42 @@ if(bc){
         }
       } catch (e) {}
 
+      // "Complete order" on the Orders page hands over the saved draft's details here.
+      try {
+        const saved = JSON.parse(sessionStorage.getItem('bk_checkout') || 'null');
+        if (saved) {
+          sessionStorage.removeItem('bk_checkout');
+          const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.value = v; };
+          set('cust-name', saved.name);
+          set('cust-phone', saved.phone);
+          set('cust-email', saved.email);
+          set('cust-notes', saved.notes);
+          if (saved.method === 'Delivery') {
+            const radio = form.querySelector('input[name="method"][value="Delivery"]');
+            if (radio) radio.checked = true;
+            // Drafts store the full "street, city, state zip"; the street field only wants the first part.
+            let street = saved.address || '';
+            const cut = saved.city ? street.indexOf(', ' + saved.city) : -1;
+            if (cut > 0) street = street.slice(0, cut);
+            set('cust-address', street);
+            set('cust-city', saved.city);
+            set('cust-state', saved.state);
+            set('cust-zip', saved.zip);
+          }
+          setDeliveryVisibility();
+          validateAndTogglePayPal();
+        }
+      } catch (e) {}
+
       loadPayPalSdk();
 
       // ─── Auth Init ─────────────────────────────────────────────────────────
+      // js/auth.js checks (and refreshes) the stored sign-in on load.
       updateAuthUI();
-      (async function refreshAuthSession(){
-        try {
-          const user = await apiGetMe();
-          if(user){
-            setAuthUser(user);
-            updateAuthUI();
-          }
-        } catch(e){
-          console.error('Auth session refresh failed:', e);
-        }
-      })();
 
       if(window.location.hash === '#auth' && !getAuthUser()){
         openAuthModal();
       }
-
-      document.getElementById('auth-toggle-btn')?.addEventListener('click', () => {
-        const user = getAuthUser();
-        if(!user){
-          openAuthModal();
-        }
-      });
-      document.getElementById('auth-toggle-btn-mobile')?.addEventListener('click', () => {
-        const user = getAuthUser();
-        if(!user){
-          openAuthModal();
-        }
-      });
 
       document.getElementById('auth-modal-close')?.addEventListener('click', closeAuthModal);
       document.getElementById('auth-modal-overlay')?.addEventListener('click', (e) => {

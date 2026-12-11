@@ -1,51 +1,14 @@
-import { createClient } from '@supabase/supabase-js';
-
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
-
-if (!supabaseUrl || !supabaseKey) {
-  console.error('FATAL: Missing Supabase environment variables. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_ANON_KEY) in Vercel.');
-}
-
-const supabase = supabaseUrl && supabaseKey
-  ? createClient(supabaseUrl, supabaseKey)
-  : null;
-
-function getAuthHeader(req){
-  const header = req.headers['authorization'] || req.headers['Authorization'] || '';
-  const match = header.match(/^Bearer\s+(.+)$/i);
-  return match ? match[1].trim() : null;
-}
-
-async function getUserFromToken(token){
-  if(!supabase || !token) return null;
-  try {
-    const { data, error } = await supabase.auth.getUser(token);
-    if(error || !data?.user) return null;
-    return data.user;
-  } catch(e){
-    return null;
-  }
-}
+import { getAdminClient, getUserFromRequest, applyCors, notConfigured } from './_lib/supabase.js';
 
 export default async function handler(req, res){
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  applyCors(req, res, 'GET, POST');
+  if (req.method === 'OPTIONS') return res.status(204).end();
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).json({});
-  }
-
-  if (!supabase) {
-    return res.status(500).json({ error: 'Supabase not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ANON_KEY in Vercel.' });
-  }
+  const supabase = getAdminClient();
+  if (!supabase) return notConfigured(res);
 
   try {
-    const token = getAuthHeader(req);
-    const user = await getUserFromToken(token);
-
+    const user = await getUserFromRequest(req);
     if (!user) {
       return res.status(401).json({ error: 'Not authenticated' });
     }
@@ -69,12 +32,15 @@ export default async function handler(req, res){
 
     if (req.method === 'POST') {
       const { items } = req.body || {};
+      if (items !== undefined && !Array.isArray(items)) {
+        return res.status(400).json({ error: 'items must be a list' });
+      }
 
       const { data, error } = await supabase
         .from('carts')
         .upsert({
           user_id: user.id,
-          items: items || [],
+          items: (items || []).slice(0, 100),
           updated_at: new Date().toISOString()
         }, {
           onConflict: 'user_id'
@@ -93,6 +59,6 @@ export default async function handler(req, res){
     return res.status(405).json({ error: 'Method not allowed' });
   } catch (error) {
     console.error('Cart API error:', error?.message || error);
-    return res.status(500).json({ error: 'Failed to process cart request', details: error?.message || 'Unknown error' });
+    return res.status(500).json({ error: 'Failed to process cart request' });
   }
 }

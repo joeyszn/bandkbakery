@@ -1,0 +1,9 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="30" height="30" viewBox="0 0 30 30" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g id="icon/truck">
+<path id="Vector" d="M17.5 22.5V7.5C17.5 6.83696 17.2366 6.20107 16.7678 5.73223C16.2989 5.26339 15.663 5 15 5H5C4.33696 5 3.70107 5.26339 3.23223 5.73223C2.76339 6.20107 2.5 6.83696 2.5 7.5V21.25C2.5 21.5815 2.6317 21.8995 2.86612 22.1339C3.10054 22.3683 3.41848 22.5 3.75 22.5H6.25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#522F1C"/>
+<path id="Vector_2" d="M18.75 22.5H11.25" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#522F1C"/>
+<path id="Vector_3" d="M23.75 22.5H26.25C26.5815 22.5 26.8995 22.3683 27.1339 22.1339C27.3683 21.8995 27.5 21.5815 27.5 21.25V16.625C27.5 16.3545 27.4123 16.0914 27.25 15.875L23 10.5C22.8836 10.3448 22.7326 10.2188 22.559 10.132C22.3854 10.0452 22.1941 10 22 10H17.5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#522F1C"/>
+<path id="Vector_4" d="M23.75 22.5C23.75 23.8807 22.6307 25 21.25 25C19.8693 25 18.75 23.8807 18.75 22.5C18.75 21.1193 19.8693 20 21.25 20C22.6307 20 23.75 21.1193 23.75 22.5Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#522F1C"/>
+<path id="Vector_5" d="M11.25 22.5C11.25 23.8807 10.1307 25 8.75 25C7.36929 25 6.25 23.8807 6.25 22.5C6.25 21.1193 7.36929 20 8.75 20C10.1307 20 11.25 21.1193 11.25 22.5Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#522F1C"/>
+</g>
+</svg>

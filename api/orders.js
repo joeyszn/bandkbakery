@@ -1,186 +1,159 @@
-import { createClient } from '@supabase/supabase-js';
+import { getAdminClient, getUserFromRequest, applyCors, notConfigured } from './_lib/supabase.js';
+import { priceOrder } from './_lib/catalog.js';
+import { verifyCapture } from './_lib/paypal.js';
+import { sendOrderEmails } from './_lib/email.js';
+import { randomBytes } from 'node:crypto';
 
-const supabaseUrl = process.env.SUPABASE_URL;
-const supabaseKey = process.env.SUPABASE_SERVICE_ROLE_KEY || process.env.SUPABASE_ANON_KEY;
+const ORDER_ID_PATTERN = /^BK-\d{4}-[A-Z0-9]{4,12}$/;
 
-if (!supabaseUrl || !supabaseKey) {
-  console.error('FATAL: Missing Supabase environment variables. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY (or SUPABASE_ANON_KEY) in Vercel.');
+function text(value, max = 200){
+  if (value === undefined || value === null) return null;
+  const s = String(value).trim();
+  return s ? s.slice(0, max) : null;
 }
 
-const supabase = supabaseUrl && supabaseKey
-  ? createClient(supabaseUrl, supabaseKey)
-  : null;
-
-const FIELD_MAP = {
-  orderId: 'order_id',
-  pickupLocation: 'pickup_location',
-  paypalTransactionId: 'paypal_transaction_id',
-  paymentStatus: 'payment_status',
-  deliveryFee: 'delivery_fee',
-  capturedAt: 'captured_at',
-  createdAt: 'created_at'
-};
-
-const REVERSE_FIELD_MAP = Object.fromEntries(
-  Object.entries(FIELD_MAP).map(([clientKey, dbKey]) => [dbKey, clientKey])
-);
-
-function getAuthHeader(req){
-  const header = req.headers['authorization'] || req.headers['Authorization'] || '';
-  const match = header.match(/^Bearer\s+(.+)$/i);
-  return match ? match[1].trim() : null;
+function newOrderId(){
+  const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+  const bytes = randomBytes(8);
+  let suffix = '';
+  for (const b of bytes) suffix += alphabet[b % alphabet.length];
+  return `BK-${new Date().getFullYear()}-${suffix}`;
 }
 
-async function getUserFromToken(token){
-  if(!supabase || !token) return null;
-  try {
-    const { data, error } = await supabase.auth.getUser(token);
-    if(error || !data?.user) return null;
-    return data.user;
-  } catch(e){
-    return null;
-  }
-}
-
-function toNumber(value, fallback = 0){
-  const n = Number(value);
-  return Number.isFinite(n) ? n : fallback;
-}
-
-function getItems(order){
-  return Array.isArray(order?.items)
-    ? order.items
-    : Array.isArray(order?.purchasedItems)
-      ? order.purchasedItems
-      : [];
-}
-
-function calculateTotals(order){
-  const items = getItems(order);
-  const itemSubtotal = items.reduce((sum, item) => sum + toNumber(item?.price || item?.unitPrice) * toNumber(item?.quantity || item?.qty || 1), 0);
-  const subtotal = items.length ? itemSubtotal : toNumber(order?.subtotal ?? order?.subTotal, 0);
-  const deliveryFee = String(order?.method || order?.pickupOrDelivery || '').toLowerCase() === 'delivery' ? 10 : 0;
-  const total = items.length ? subtotal + deliveryFee : toNumber(order?.total ?? order?.totalPaid ?? order?.amount, subtotal + deliveryFee);
-  return { subtotal, deliveryFee, total };
-}
-
-function normalizeForSupabase(order = {}, userId = null){
-  const { subtotal, deliveryFee, total } = calculateTotals(order);
-
+function toClient(row = {}){
   return {
-    order_id: order.orderId || order.order_id || order.orderNumber || null,
-    name: order.name || order.customerName || null,
-    email: order.email || order.customerEmail || null,
-    phone: order.phone || order.customerPhone || null,
-    method: order.method || order.pickupOrDelivery || 'Pickup',
-    address: order.address || null,
-    pickup_location: order.pickupLocation || order.pickup_location || null,
-    city: order.city || null,
-    state: order.state || null,
-    zip: order.zip || null,
-    schedule: order.schedule || null,
-    notes: order.notes || order.specialInstructions || null,
-    items: getItems(order),
-    subtotal,
-    delivery_fee: deliveryFee,
-    total,
-    paypal_transaction_id: order.paypalTransactionId || order.paypal_transaction_id || order.paymentId || order.transactionId || null,
-    payment_status: order.paymentStatus || order.payment_status || order.status || 'COMPLETED',
-    admin_status: order.adminStatus || order.admin_status || 'pending',
-    captured_at: order.capturedAt || order.captured_at || null,
-    created_at: order.createdAt || order.created_at || new Date().toISOString(),
-    user_id: userId
+    orderId: row.order_id || null,
+    name: row.name || null,
+    email: row.email || null,
+    phone: row.phone || null,
+    method: row.method || 'Pickup',
+    address: row.address || null,
+    pickupLocation: row.pickup_location || null,
+    city: row.city || null,
+    state: row.state || null,
+    zip: row.zip || null,
+    schedule: row.schedule || null,
+    notes: row.notes || null,
+    items: typeof row.items === 'string' ? safeJson(row.items) : (row.items || []),
+    subtotal: Number(row.subtotal) || 0,
+    deliveryFee: Number(row.delivery_fee) || 0,
+    total: Number(row.total) || 0,
+    paypalTransactionId: row.paypal_transaction_id || null,
+    paymentStatus: row.payment_status || null,
+    adminStatus: row.admin_status || 'pending',
+    capturedAt: row.captured_at || null,
+    createdAt: row.created_at || null
   };
 }
 
-function normalizeFromSupabase(row = {}){
-  const order = {};
-
-  for (const [clientKey, dbKey] of Object.entries(FIELD_MAP)){
-    if (row[dbKey] !== undefined && row[dbKey] !== null) {
-      order[clientKey] = row[dbKey];
-    }
-  }
-
-  for (const [key, value] of Object.entries(row)){
-    if (order[key] === undefined && !Object.values(FIELD_MAP).includes(key)) {
-      order[key] = value;
-    }
-  }
-
-  if (row.order_id && !order.orderId) order.orderId = row.order_id;
-  if (row.pickup_location && !order.pickupLocation) order.pickupLocation = row.pickup_location;
-  if (row.paypal_transaction_id && !order.paypalTransactionId) order.paypalTransactionId = row.paypal_transaction_id;
-  if (row.payment_status && !order.paymentStatus) order.paymentStatus = row.payment_status;
-  if (row.delivery_fee !== undefined) order.deliveryFee = row.delivery_fee;
-  if (row.captured_at && !order.capturedAt) order.capturedAt = row.captured_at;
-  if (row.created_at && !order.createdAt) order.createdAt = row.created_at;
-  if (row.items) order.items = row.items;
-
-  const totals = calculateTotals(order);
-  if (order.subtotal === undefined || order.subtotal === null) order.subtotal = totals.subtotal;
-  if (order.deliveryFee === undefined || order.deliveryFee === null) order.deliveryFee = totals.deliveryFee;
-  if (order.total === undefined || order.total === null) order.total = totals.total;
-
-  return order;
+function safeJson(s){
+  try { return JSON.parse(s); } catch (e) { return []; }
 }
 
 export default async function handler(req, res) {
-  res.setHeader('Content-Type', 'application/json');
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-  res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization');
+  applyCors(req, res, 'GET, POST');
+  if (req.method === 'OPTIONS') return res.status(204).end();
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).json({});
-  }
-
-  if (!supabase) {
-    return res.status(500).json({ error: 'Supabase not configured. Set SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY or SUPABASE_ANON_KEY in Vercel.' });
-  }
+  const supabase = getAdminClient();
+  if (!supabase) return notConfigured(res);
 
   try {
-    const token = getAuthHeader(req);
-    const currentUser = await getUserFromToken(token);
+    const user = await getUserFromRequest(req);
+    if (!user) return res.status(401).json({ error: 'Please sign in to view or place orders.' });
 
+    // A signed-in customer only ever sees their own orders.
     if (req.method === 'GET') {
-      let query = supabase
-        .from('orders')
-        .select('*');
-
-      if (currentUser) {
-        query = query.eq('user_id', currentUser.id);
+      let query = supabase.from('orders').select('*');
+      if (user.email && user.email_confirmed_at) {
+        // Also include orders placed with the same (verified) email before accounts were linked.
+        const email = String(user.email).replace(/"/g, '');
+        query = query.or(`user_id.eq.${user.id},email.eq."${email}"`);
+      } else {
+        query = query.eq('user_id', user.id);
       }
-
-      const email = req.query?.email;
-      if (email && !currentUser) {
-        query = query.eq('email', email);
-      }
-
       const { data, error } = await query.order('created_at', { ascending: false });
-
       if (error) throw error;
-      return res.status(200).json((data || []).map(normalizeFromSupabase));
+      return res.status(200).json((data || []).map(toClient));
     }
 
     if (req.method === 'POST') {
-      const order = normalizeForSupabase(req.body || {}, currentUser?.id || null);
+      const body = req.body || {};
+      const captureId = text(body.paypalTransactionId, 40);
+      const method = String(body.method || '').toLowerCase() === 'delivery' ? 'Delivery' : 'Pickup';
 
-      const { data, error } = await supabase
-        .from('orders')
-        .insert(order)
-        .select();
+      // Same PayPal payment submitted twice (e.g. a retry or a replay): return the existing order.
+      // Returns true when a response was sent.
+      const answerWithExisting = async () => {
+        const { data: existing, error: findError } = await supabase
+          .from('orders').select('*').eq('paypal_transaction_id', captureId).limit(1);
+        if (findError) throw findError;
+        if (!existing?.length) return false;
+        if (existing[0].user_id && existing[0].user_id !== user.id) {
+          res.status(409).json({ error: 'This payment is already attached to another order.' });
+        } else {
+          res.status(200).json({ success: true, data: toClient(existing[0]) });
+        }
+        return true;
+      };
+      if (captureId && await answerWithExisting()) return;
 
+      // Prices come from the server's catalog, never from the browser.
+      const priced = priceOrder(body.items, method);
+      const verification = priced.problems.length
+        ? { ok: false, reason: priced.problems.join('; ') }
+        : await verifyCapture(captureId, priced.total);
+
+      if (!verification.ok) {
+        console.warn('Order payment NOT verified:', verification.reason);
+      }
+
+      const clientOrderId = text(body.orderId, 40);
+      const row = {
+        order_id: clientOrderId && ORDER_ID_PATTERN.test(clientOrderId) ? clientOrderId : newOrderId(),
+        user_id: user.id,
+        name: text(body.name, 120),
+        email: text(body.email, 200) || user.email || null,
+        phone: text(body.phone, 40),
+        method,
+        address: text(body.address, 300),
+        pickup_location: text(body.pickupLocation, 200),
+        city: text(body.city, 100),
+        state: text(body.state, 50),
+        zip: text(body.zip, 20),
+        schedule: text(body.schedule, 100),
+        notes: text(body.notes, 1000),
+        items: priced.items,
+        subtotal: priced.subtotal,
+        delivery_fee: priced.deliveryFee,
+        total: priced.total,
+        paypal_transaction_id: captureId,
+        // Orders whose payment can't be confirmed with PayPal are still saved (the customer may
+        // really have paid), but flagged so the bakery checks PayPal before baking.
+        payment_status: verification.ok ? 'COMPLETED' : 'UNVERIFIED',
+        admin_status: 'pending',
+        captured_at: verification.ok ? new Date().toISOString() : null,
+        created_at: new Date().toISOString()
+      };
+
+      const { data, error } = await supabase.from('orders').insert(row).select();
+      // 23505 = unique violation: a simultaneous request saved this payment first (see the unique
+      // index in supabase_security.sql). Answer with that order instead of failing.
+      if (error?.code === '23505' && captureId && await answerWithExisting()) return;
       if (error) throw error;
+      const saved = Array.isArray(data) ? data[0] : data;
+
+      if (verification.ok) await sendOrderEmails(saved || row);
+
       return res.status(200).json({
         success: true,
-        data: normalizeFromSupabase(Array.isArray(data) ? data[0] : data)
+        verified: verification.ok,
+        data: toClient(saved || row)
       });
     }
 
     return res.status(405).json({ error: 'Method not allowed' });
   } catch (error) {
     console.error('Orders error:', error?.message || error);
-    return res.status(500).json({ error: 'Failed to process order', details: error?.message || 'Unknown error' });
+    return res.status(500).json({ error: 'Failed to process order' });
   }
 }
