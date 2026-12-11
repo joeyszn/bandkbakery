@@ -1,0 +1,6 @@
+# Files that are for the developers only and shouldn't be downloadable from the website.
+*.md
+*.sql
+template.txt
+.kilo
+.vscode

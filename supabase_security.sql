@@ -6,6 +6,10 @@
 
 drop policy if exists "Allow public read" on orders;
 drop policy if exists "Allow public insert" on orders;
+-- Older names for the same open policies (found on the live project on 2026-12-11).
+drop policy if exists "Allow anon order inserts" on orders;
+drop policy if exists "Allow authenticated order inserts" on orders;
+drop policy if exists "Allow users to read own orders" on orders;
 
 -- Keep RLS on. The service role bypasses RLS, so the API keeps working.
 alter table orders enable row level security;
