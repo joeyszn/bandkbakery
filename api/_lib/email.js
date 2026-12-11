@@ -93,21 +93,28 @@ function bakeryEmailHTML(order){
 </body></html>`;
 }
 
-async function sendViaSendGrid(to, subject, html){
-  const resp = await fetch('https://api.sendgrid.com/v3/mail/send', {
+// Sends through Brevo's transactional email API. BAKERY_EMAIL must be a verified sender in Brevo.
+async function sendEmail(to, subject, html){
+  const resp = await fetch('https://api.brevo.com/v3/smtp/email', {
     method: 'POST',
     headers: {
-      'Authorization': `Bearer ${process.env.SENDGRID_API_KEY}`,
-      'Content-Type': 'application/json'
+      'api-key': process.env.BREVO_API_KEY,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
     },
     body: JSON.stringify({
-      personalizations: [{ to: [{ email: to }] }],
-      from: { email: BAKERY_EMAIL, name: BAKERY_NAME },
+      sender: { email: BAKERY_EMAIL, name: BAKERY_NAME },
+      to: [{ email: to }],
       subject,
-      content: [{ type: 'text/html', value: html }]
+      htmlContent: html
     })
   });
-  if (!resp.ok) throw new Error(`SendGrid error: ${resp.status}`);
+  if (!resp.ok) {
+    // Brevo explains the problem (e.g. an unverified sender) in the response body; log only that message.
+    let detail = '';
+    try { detail = (await resp.json())?.message || ''; } catch (e) {}
+    throw new Error(`Brevo error ${resp.status}${detail ? `: ${detail}` : ''}`);
+  }
 }
 
 // What the customer is told when the admin moves their order to a new stage.
@@ -176,12 +183,12 @@ function statusEmailHTML(order, msg){
 export async function sendStatusEmail(order, status){
   const msg = statusMessage(status, order);
   if (!msg || !order?.email) return false;
-  if (!process.env.SENDGRID_API_KEY) {
+  if (!process.env.BREVO_API_KEY) {
     console.log('Email service not configured; skipping status email.');
     return false;
   }
   try {
-    await sendViaSendGrid(order.email, msg.subject, statusEmailHTML(order, msg));
+    await sendEmail(order.email, msg.subject, statusEmailHTML(order, msg));
     return true;
   } catch (e) {
     console.error('Status email failed:', e?.message || e);
@@ -191,14 +198,14 @@ export async function sendStatusEmail(order, status){
 
 // `order` is a row as stored in Supabase (snake_case). Errors are logged, never thrown.
 export async function sendOrderEmails(order){
-  if (!process.env.SENDGRID_API_KEY) {
+  if (!process.env.BREVO_API_KEY) {
     console.log('Email service not configured; skipping confirmation emails.');
     return;
   }
   try {
     // Customer and bakery get separate emails, so the customer never sees the internal copy.
-    if (order.email) await sendViaSendGrid(order.email, `Order Confirmation - ${BAKERY_NAME}`, customerEmailHTML(order));
-    await sendViaSendGrid(BAKERY_EMAIL, `New order ${order.order_id}`, bakeryEmailHTML(order));
+    if (order.email) await sendEmail(order.email, `Order Confirmation - ${BAKERY_NAME}`, customerEmailHTML(order));
+    await sendEmail(BAKERY_EMAIL, `New order ${order.order_id}`, bakeryEmailHTML(order));
   } catch (e) {
     console.error('Order email failed:', e?.message || e);
   }
