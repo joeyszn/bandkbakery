@@ -287,6 +287,7 @@
             <div class="auth-field">
               <label for="auth-password">Password</label>
               <input id="auth-password" type="password" autocomplete="current-password" placeholder="••••••••" />
+              <a class="forgot-link" href="reset-password.html">Forgot password?</a>
             </div>
             <button type="button" class="auth-submit" id="auth-signin-btn">Sign In</button>
             <div class="auth-error" id="auth-signin-error"></div>
