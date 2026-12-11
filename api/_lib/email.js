@@ -110,6 +110,85 @@ async function sendViaSendGrid(to, subject, html){
   if (!resp.ok) throw new Error(`SendGrid error: ${resp.status}`);
 }
 
+// What the customer is told when the admin moves their order to a new stage.
+// Pending (the starting stage) and Completed (they already have their order) send nothing.
+function statusMessage(status, order){
+  const isDelivery = order.method === 'Delivery';
+  switch (status) {
+    case 'preparing':
+      return {
+        subject: `We're baking your order - ${BAKERY_NAME}`,
+        heading: 'Your order is in the oven!',
+        body: `Karen &amp; Bruce have started preparing your order. We'll email you again when it's ready.`
+      };
+    case 'ready':
+      return isDelivery
+        ? {
+            subject: `Your order is ready - ${BAKERY_NAME}`,
+            heading: 'Your order is ready!',
+            body: `Your treats are packed and will be on their way to <strong>${escapeHtml(deliveryAddress(order))}</strong> soon.`
+          }
+        : {
+            subject: `Your order is ready for pickup - ${BAKERY_NAME}`,
+            heading: 'Your order is ready for pickup!',
+            body: `Your treats are packed and waiting for you at Karen &amp; Bruce's bakery.`
+          };
+    case 'cancelled':
+      return {
+        subject: `Your order was cancelled - ${BAKERY_NAME}`,
+        heading: 'Your order was cancelled',
+        body: `Your order has been cancelled. If you paid for it, your refund will be sent through PayPal. If you didn't expect this, please reply to this email or contact us at ${escapeHtml(BAKERY_EMAIL)}.`
+      };
+    default:
+      return null;
+  }
+}
+
+export const STATUS_EMAIL_STAGES = ['preparing', 'ready', 'cancelled'];
+
+function statusEmailHTML(order, msg){
+  return `<!DOCTYPE html>
+<html><head><meta charset="UTF-8"></head>
+<body style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif; color: #522f1c; line-height: 1.6;">
+  <div style="max-width: 600px; margin: 0 auto; padding: 20px;">
+    <div style="text-align: center; padding: 30px 0; border-bottom: 3px solid #f9c75f;">
+      <p style="font-size: 28px; font-weight: 700; margin: 0;">${BAKERY_NAME}</p>
+      <p style="font-size: 14px; color: #f9c75f; margin: 8px 0 0;">You can taste the love! 💛</p>
+    </div>
+    <h2 style="font-size: 18px;">${msg.heading}</h2>
+    <p>Dear ${escapeHtml(order.name || 'customer')},</p>
+    <p>${msg.body}</p>
+    <table style="width: 100%; border-collapse: collapse; margin: 15px 0;">
+      <thead><tr style="background: #fff5e1;"><th style="padding: 12px; text-align: left;">Item</th><th style="padding: 12px;">Qty</th><th style="padding: 12px; text-align: right;">Price</th></tr></thead>
+      <tbody>${itemsRows(Array.isArray(order.items) ? order.items : [])}</tbody>
+    </table>
+    <p><strong>Order Number:</strong> ${escapeHtml(order.order_id)}</p>
+    <div style="border-top: 1px solid #e8e8e8; padding-top: 20px; text-align: center; font-size: 12px; color: #9a9a9a;">
+      <p>&copy; ${new Date().getFullYear()} ${BAKERY_NAME}. All treats are handmade with love.</p>
+      <p>Questions? Contact us at ${escapeHtml(BAKERY_EMAIL)}</p>
+    </div>
+  </div>
+</body></html>`;
+}
+
+// Emails the customer about their order's new stage. Returns true only if an email was sent.
+// `order` is a Supabase row (snake_case). Errors are logged, never thrown.
+export async function sendStatusEmail(order, status){
+  const msg = statusMessage(status, order);
+  if (!msg || !order?.email) return false;
+  if (!process.env.SENDGRID_API_KEY) {
+    console.log('Email service not configured; skipping status email.');
+    return false;
+  }
+  try {
+    await sendViaSendGrid(order.email, msg.subject, statusEmailHTML(order, msg));
+    return true;
+  } catch (e) {
+    console.error('Status email failed:', e?.message || e);
+    return false;
+  }
+}
+
 // `order` is a row as stored in Supabase (snake_case). Errors are logged, never thrown.
 export async function sendOrderEmails(order){
   if (!process.env.SENDGRID_API_KEY) {
