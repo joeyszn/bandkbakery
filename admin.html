@@ -298,9 +298,12 @@ async function changeStatus(el, event){
   const select = el.tagName === 'SELECT' ? el : null;
   const current = select ? select.dataset.current : null;
   if(select && newStatus === current) return;
+  // Matches STATUS_EMAIL_STAGES in api/_lib/email.js.
+  const emailNote = ['preparing', 'ready', 'cancelled'].includes(newStatus)
+    ? ' The customer will get an email about it.' : '';
   const question = newStatus === 'cancelled'
-    ? `Cancel order ${orderId}? The customer will see it as Cancelled. Refunds still need to be issued in PayPal.`
-    : `Change order ${orderId} to ${stageLabel(newStatus)}?`;
+    ? `Cancel order ${orderId}? The customer will see it as Cancelled. Refunds still need to be issued in PayPal.${emailNote}`
+    : `Change order ${orderId} to ${stageLabel(newStatus)}?${emailNote}`;
   if(!confirm(question)){ if(select) select.value = current; return; }
   const box = el.closest('.status-control');
   box?.classList.add('is-busy');
