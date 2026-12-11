@@ -194,6 +194,10 @@
       footerLink.textContent = user ? 'My Account' : 'Sign In';
       footerLink.href = user ? 'orders.html' : 'signin.html';
     }
+    // Lets a page react to signing in or out (the basket uses it to show or hide payment).
+    if(typeof window.BK_onAuthChange === 'function'){
+      try { window.BK_onAuthChange(user); } catch(e){ console.error('Auth change handler failed:', e); }
+    }
   };
 
   // ─── Profile Modal ──────────────────────────────────────────────

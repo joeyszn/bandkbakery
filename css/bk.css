@@ -421,6 +421,11 @@ textarea.input{resize:vertical;min-height:56px}
 .paypal-disabled .paypal-overlay{display:block}
 .paypal-disabled #paypal-button-container{filter:grayscale(60%);opacity:.6}
 .payment-helper{font-size:14px;line-height:22px;color:var(--lighter-black)}
+.paypal-section[hidden],.signin-gate[hidden]{display:none}
+.signin-gate{background:var(--cream);border-radius:var(--r-20);padding:20px;gap:12px;text-align:center}
+.signin-gate-btn{width:100%}
+.signin-gate-alt{font-size:14px;line-height:22px;color:var(--lighter-black)}
+.signin-gate-alt a{color:var(--brown);font-weight:600}
 .saving-box{background:var(--success-bg);color:var(--success);border-radius:var(--r-20);padding:14px;display:flex;gap:10px;align-items:center;font-size:14px;line-height:22px;font-weight:500}
 .saving-box img{width:20px;height:20px}
 .secure-line{display:flex;align-items:center;justify-content:center;gap:8px;font-size:14px;line-height:22px;color:var(--lighter-black)}
