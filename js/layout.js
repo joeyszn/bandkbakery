@@ -135,7 +135,7 @@
           <p class="eyebrow">Visit us</p>
           <div class="footer-row"><img src="${ICON}icon-clock-light.svg" alt=""><div><strong>Opening hours: Tuesday - Sunday</strong>11:00 AM - 4:00 PM</div></div>
           <div class="footer-row"><img src="${ICON}icon-pin-light.svg" alt=""><div><strong>The B&amp;K Bakery</strong>Community Clubhouse<br>WOODBRIDGE MOBILE HOME PARK<br>3066 Oakbridge Drive, San Jose, CA 95121</div></div>
-          <div class="footer-row"><img src="${ICON}icon-phone-light.svg" alt=""><div><strong><a href="tel:4088571968">Phone: (408) 857-1968</a></strong>Call or text for orders</div></div>
+          <div class="footer-row"><img src="${ICON}icon-phone-light.svg" alt=""><div><strong><a href="tel:4088571968">Phone: (408) 857-1968</a></strong></div></div>
         </div>
         <div class="footer-notary">
           <div class="footer-notary-head"><img src="${ICON}icon-stamp-small.svg" alt=""><p class="t-h4">Notary Public</p></div>
